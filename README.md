@@ -1,16 +1,34 @@
-# React + Vite
+# قريب Qareeb
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Landing page where service providers register. React 19, Vite, plain CSS. Arabic (Egyptian), RTL.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev       # local server
+npm run build     # output in dist/
+npm run lint
+npm run preview   # serve dist/
+```
 
-## React Compiler
+## Registration (Supabase)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`): in `.env.local`
+locally, and in Vercel for production. Use only the public anon / publishable key. The values are
+read at build time, so redeploy after changing them. Database setup steps are in
+`docs/team/04-backend.md`.
 
-## Expanding the Oxlint configuration
+Without the two values the page still works: the form is replaced by a notice with a WhatsApp link.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Deploy
+
+Vercel builds `main`; a push to `main` goes to production.
+
+## Layout
+
+- `src/components/` page sections and the form
+- `src/lib/registrations.js` data client; `src/lib/whatsapp.js` WhatsApp links
+- `src/data/categories.js` sector list
+- `src/styles/` `tokens.css` (design values) and `app.css`
+- `docs/team/` product, UX, design and engineering notes

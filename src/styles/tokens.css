@@ -1,0 +1,88 @@
+/* Qareeb design tokens. Source: logos in src/assets. Rules: docs/team/03-design.md */
+:root {
+  color-scheme: light;
+
+  /* brand (logo) */
+  --color-navy: #031a39;
+  --color-brand-green: #138b46; /* decoration and large graphics only */
+
+  /* surfaces */
+  --color-bg: #ffffff;
+  --color-surface: #f5f8f6;
+  --color-surface-green: #e8f4ed;
+  --color-bg-inverse: var(--color-navy);
+
+  /* text */
+  --color-text: var(--color-navy);
+  --color-text-muted: #4a5a70;
+  --color-text-inverse: #ffffff;
+  --color-text-inverse-muted: #c3cedd;
+  --color-link: #0e6a36;
+
+  /* actions */
+  --color-primary: #128142;
+  --color-primary-hover: #0e6a36;
+  --color-on-primary: #ffffff;
+
+  /* lines, focus, status */
+  --color-border: #dce4e0; /* decorative */
+  --color-border-input: #708096;
+  --color-focus: var(--color-navy);
+  --color-focus-inverse: #6fd39a;
+  --color-error: #b42318;
+  --color-error-bg: #fdf0ee;
+  --color-success: #0e6a36;
+  --color-success-bg: var(--color-surface-green);
+  --color-warning: #8a5300;
+  --color-warning-bg: #fdf4e3;
+
+  /* type */
+  --font-ar: 'Cairo', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-h1: clamp(2rem, 1.4rem + 2.8vw, 3.25rem);
+  --lh-tight: 1.35;
+  --lh-body: 1.75;
+
+  /* spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 6rem);
+  --size-tap: 3rem;
+  --size-container: 70rem;
+  --size-form: 35rem;
+  --size-header: 4rem;
+
+  /* shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --shadow-card: 0 4px 16px rgb(3 26 57 / 0.08);
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
