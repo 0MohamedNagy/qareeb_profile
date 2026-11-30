@@ -62,3 +62,8 @@
 - One title and one line per section; the rest appears through interaction.
 - Motion: short entrance without a curtain, headings arrive line by line (never split Arabic letters),
   one main movement per screen, card-to-page transition, "how we work" follows the scroll where it fits.
+
+## Owner, 2026-11-30 18:45
+- Hawaliik (حواليك) is a real app: the owner says he built the whole mobile app, and asked for it as a
+  large project card like AmanX Executive, with screens from the design files he sent. Do not claim he
+  designed it, and add no stack, store link or numbers he has not given.

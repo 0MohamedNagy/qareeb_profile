@@ -24,15 +24,15 @@ function Empty({ lang }) {
 
 const isApp = (project) => DEMOS.includes(project.demo) || project.screens?.some(imageUrl)
 
-/** The real app first and large; under it our designs, sorted by what kind of work they are. */
+/** The real apps first and large; under them our designs, sorted by what kind of work they are. */
 export default function Work({ lang }) {
   const content = useContent()
   const t = content.projectsText[lang]
   const list = listProjects(content)
   const more = useReveal()
   const [kind, setKind] = useState('mobile')
-  const featured = list.find((project) => !project.concept && project.screens?.some(imageUrl))
-  const rest = list.filter((project) => project !== featured)
+  const featured = list.filter((project) => !project.concept && project.screens?.some(imageUrl)).slice(0, 3)
+  const rest = list.filter((project) => !featured.includes(project))
   const system = list.find((project) => SYSTEMS.includes(project.demo))
   const apps = rest.filter(isApp)
   // Without a whole system among the projects there is nothing to filter between.
@@ -49,7 +49,11 @@ export default function Work({ lang }) {
           <Empty lang={lang} />
         ) : (
           <>
-            {featured && <FeatureCard project={featured} lang={lang} />}
+            {featured.length > 0 && (
+              <div className="work__featured">
+                {featured.map((project) => <FeatureCard key={project.slug} project={project} lang={lang} />)}
+              </div>
+            )}
             {kinds.length > 0 && (
               <div className="work__kinds" role="group" aria-label={t.kinds}>
                 {kinds.map(([id, icon]) => (

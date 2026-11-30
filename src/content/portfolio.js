@@ -149,7 +149,7 @@ const sample = (id, accent, stack, ar, en) => ({
 const role = { ar: '', en: '' }
 
 export const projects = [
-  // A real project the owner worked on. Pictures are screens of its public interactive prototype.
+  // Real apps the owner built. AmanX pictures are screens of its public interactive prototype.
   {
     id: 'amanx-executive', slug: 'amanx-executive', concept: false, builtin: true, accent: '#9c2a30', demo: '', icon: '', cover: '',
     screens: ['home', 'indicators', 'sites', 'reports'].map((name) => `/work/amanx-executive/${name}.webp`),
@@ -157,6 +157,14 @@ export const projects = [
     stack: [], links: [],
     ar: { title: 'AmanX Executive', category: 'الأمن والحراسة', role: 'تصميم التطبيق وبناؤه بالكامل', summary: 'تطبيق للإدارة التنفيذية يعرض المؤشر العام للأمن وحالة المنشآت والتنبيهات في مكان واحد.', features: ['مؤشر عام للأمن مع طريقة حسابه', 'متابعة التغطية وجاهزية الأنظمة والثغرات وجولات الدوريات', 'حالة كل منشأة ونقاطها الأمنية وحالاتها المفتوحة', 'ملخص تنفيذي قابل للنسخ والمشاركة', 'تصميم Liquid Glass بالوضع الداكن وواجهة عربية'] },
     en: { title: 'AmanX Executive', category: 'Security', role: 'Designed and built the whole app', summary: 'An executive app that puts the overall security score, the state of every site and the alerts in one place.', features: ['An overall security score with how it is calculated', 'Coverage, system readiness, open gaps and patrol rounds', 'Every site with its security points and open cases', 'An executive summary to copy and share', 'A dark Liquid Glass design with an Arabic interface'] },
+  },
+  // Pictures are screens from the app's designs, which the owner sent.
+  {
+    id: 'hawaliik', slug: 'hawaliik', concept: false, builtin: true, accent: '#5a1fc7', demo: '', icon: '', cover: '',
+    screens: ['products', 'welcome', 'product', 'supplier', 'category', 'sign-in'].map((name) => `/work/hawaliik/${name}.webp`),
+    embed: '', stack: [], links: [],
+    ar: { title: 'حواليك', category: 'سوق الموردين', role: 'بناء تطبيق الموبايل بالكامل', summary: 'سوق يجمع الموردين ومنتجاتهم: تتصفّح، وتقارن، ثم ترسل استفسارًا أو تطلب عينة.', features: ['تصفّح المنتجات والموردين حسب التصنيف', 'ترتيب وتصفية حسب السعر وأقل كمية للطلب والتقييم', 'صفحة منتج لإرسال استفسار أو طلب عينة', 'صفحة مورد بمنتجاته وشهاداته وتقييماته', 'تسجيل الدخول بالبريد أو Google أو Apple'] },
+    en: { title: 'Hawaliik', category: 'Supplier marketplace', role: 'Built the whole mobile app', summary: 'A marketplace of suppliers and their products: browse, compare, then send an inquiry or request a sample.', features: ['Browse products and suppliers by category', 'Sort and filter by price, minimum order and rating', 'A product page to send an inquiry or request a sample', 'A supplier page with products, certificates and reviews', 'Sign in with email, Google or Apple'] },
   },
   sample('guard', '#2442d6', flutter('BLoC', 'Google Maps', 'Push notifications'),
     { title: 'نوبتي', category: 'العمليات الميدانية', role: role.ar, summary: 'تطبيق أفراد الأمن: نوبة اليوم، وتسجيل الحضور، وجولة على نقاط التفتيش، وبلاغ سريع للمشرف.', features: ['نوبة اليوم وموقعها في الشاشة الأولى', 'تسجيل الحضور والانصراف بضغطة واحدة', 'جولة تُعلَّم فيها نقاط التفتيش واحدة تلو الأخرى', 'بلاغ يُحدَّد فيه النوع ودرجة الأهمية'] },
@@ -183,14 +191,14 @@ export const projectsText = {
   showSamples: true,
   ar: {
     label: 'المشاريع', title: 'شاهد وجرّب', empty: 'المشاريع قيد التجهيز.', features: 'أبرز المزايا', stack: 'التقنيات',
-    concept: 'نموذج تصوّري', conceptNote: 'تطبيق بنيناه، وتصاميم تفاعلية من إعدادنا. افتح أيًّا منها وجرّبه.', mine: 'من تنفيذنا', open: 'افتح المشروع', kinds: 'نوع العمل', mobile: 'موبايل', web: 'ويب', whole: 'منظومة', wholeNote: 'تطبيق وموقع متجر ولوحة تحكم، صُمّمت معًا.', live: 'جرّبه هنا', liveClose: 'إغلاق', system: 'المنظومة كاملة', systemHint: 'مع التطبيق: موقع للمتجر ولوحة تحكم للإدارة. جرّبهما.', site: 'موقع المتجر', dashboard: 'لوحة التحكم', loading: 'جارٍ تحميل التطبيق…', suggested: 'تقنيات مقترحة',
+    concept: 'نموذج تصوّري', conceptNote: 'تطبيقات بنيناها، وتصاميم تفاعلية من إعدادنا. افتح أيًّا منها واستكشفه.', mine: 'من تنفيذنا', open: 'افتح المشروع', kinds: 'نوع العمل', mobile: 'موبايل', web: 'ويب', whole: 'منظومة', wholeNote: 'تطبيق وموقع متجر ولوحة تحكم، صُمّمت معًا.', live: 'جرّبه هنا', liveClose: 'إغلاق', system: 'المنظومة كاملة', systemHint: 'مع التطبيق: موقع للمتجر ولوحة تحكم للإدارة. جرّبهما.', site: 'موقع المتجر', dashboard: 'لوحة التحكم', loading: 'جارٍ تحميل التطبيق…', suggested: 'تقنيات مقترحة',
     viewAll: 'كل المشاريع', allTitle: 'كل المشاريع', count: 'عدد المشاريع', filter: 'تصفية حسب التصنيف', all: 'الكل', back: 'العودة إلى المشاريع',
     role: 'الدور', category: 'التصنيف', tryIt: 'جرّب التطبيق', tryHint: 'اضغط على الشاشة وتنقّل بين التبويبات.', screens: 'شاشات التطبيق', screen: 'شاشة', previous: 'السابق', next: 'التالي',
     related: 'مشاريع أخرى', links: 'روابط', progress: 'تقدّم القراءة',
   },
   en: {
     label: 'Work', title: 'See it and try it', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
-    concept: 'Concept', conceptNote: 'An app we built, alongside interactive designs of our own. Open one and try it.', mine: 'Built by us', open: 'Open the project', kinds: 'Kind of work', mobile: 'Mobile', web: 'Web', whole: 'System', wholeNote: 'An app, a storefront and a dashboard, designed together.', live: 'Try it here', liveClose: 'Close', system: 'The whole system', systemHint: 'Alongside the app: a storefront and a management dashboard. Try them.', site: 'Storefront', dashboard: 'Dashboard', loading: 'Loading the app…', suggested: 'Suggested stack',
+    concept: 'Concept', conceptNote: 'Apps we built, alongside interactive designs of our own. Open one and explore it.', mine: 'Built by us', open: 'Open the project', kinds: 'Kind of work', mobile: 'Mobile', web: 'Web', whole: 'System', wholeNote: 'An app, a storefront and a dashboard, designed together.', live: 'Try it here', liveClose: 'Close', system: 'The whole system', systemHint: 'Alongside the app: a storefront and a management dashboard. Try them.', site: 'Storefront', dashboard: 'Dashboard', loading: 'Loading the app…', suggested: 'Suggested stack',
     viewAll: 'View all projects', allTitle: 'All projects', count: 'Projects', filter: 'Filter by category', all: 'All', back: 'Back to projects',
     role: 'Role', category: 'Category', tryIt: 'Try the app', tryHint: 'Tap the screen and move between the tabs.', screens: 'App screens', screen: 'Screen', previous: 'Previous', next: 'Next',
     related: 'More projects', links: 'Links', progress: 'Reading progress',

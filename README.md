@@ -24,8 +24,8 @@ The home page order is: hero, projects, services, how we work, experience (with 
 contact, footer. Pictures of the Gomla demos on the home page live in `public/work/wholesale/`; retake them
 when those demos change.
 
-`projects` holds one real app the owner designed and built (AmanX Executive, with screenshots and a live demo)
-and six interactive designs of our own with invented names (`concept: true`; the section says they are our
+`projects` holds two real apps (AmanX Executive, which the owner designed and built, with screenshots and a
+live demo; and Hawaliik, whose mobile app he built, with screens from its designs) and six interactive designs of our own with invented names (`concept: true`; the section says they are our
 designs, not client work). Bundled projects show until one is published from the dashboard; the designs can be
 hidden (`projectsText.showSamples`). A live demo runs only from an origin listed in `src/lib/embed.js` and in
 the `frame-src` rule of `vercel.json`.

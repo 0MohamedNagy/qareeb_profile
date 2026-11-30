@@ -34,7 +34,7 @@ export const skillIcon = pick([
 export const categoryIcon = pick([
   ['shield', /field|security|guard|operation|ميدان|أمن|العمليات/],
   ['truck', /deliver|ship|logistic|توصيل|شحن/],
-  ['box', /wholesale|commerce|b2b|retail|تجارة|جملة|متجر/],
+  ['box', /wholesale|commerce|b2b|retail|market|supplier|تجارة|جملة|متجر|سوق|مورد/],
   ['heart', /health|clinic|medical|صح|عياد/],
   ['calendar', /book|reserv|حجز|حجوزات/],
   ['leaf', /farm|agri|زراع|مزرع/],

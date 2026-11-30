@@ -163,10 +163,10 @@ test('content saved before the new fields existed still loads', () => {
   assert.equal(content.contact.en.availability, '')
 })
 
-test('bundled projects: one real app, then our own designs, each complete in both languages', () => {
-  const [real, ...designs] = portfolio.projects
+test('bundled projects: the real apps, then our own designs, each complete in both languages', () => {
+  const [first, second, ...designs] = portfolio.projects
   assert.equal(new Set(portfolio.projects.map((p) => p.slug)).size, portfolio.projects.length)
-  assert.deepEqual([real.slug, real.concept], ['amanx-executive', false])
+  assert.deepEqual([first.slug, first.concept, second.slug, second.concept], ['amanx-executive', false, 'hawaliik', false])
   assert.equal(designs.length, 6)
   for (const project of designs) {
     assert.equal(project.concept, true)

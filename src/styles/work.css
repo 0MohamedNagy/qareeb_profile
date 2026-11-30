@@ -997,6 +997,22 @@
   }
 }
 
+.work__featured {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* Every second card puts its screens on the other side. */
+@media (min-width: 60rem) {
+  .feature:nth-child(even) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .feature:nth-child(even) .feature__media {
+    order: -1;
+  }
+}
+
 .work__kinds {
   display: flex;
   flex-wrap: wrap;
