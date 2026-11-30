@@ -46,18 +46,22 @@ export default function ContactDock({ lang, home }) {
       const narrow = window.innerWidth < 992
       for (const node of document.querySelectorAll('.dock, .to-top')) node.toggleAttribute('data-covering', narrow && covers(node))
     }
-    // A press can move things under the buttons without any scrolling: look again once it has settled.
+    // A press can move things under the buttons without any scrolling, and cards finish arriving after
+    // a scroll ends: look again once it has settled.
     let later = 0
-    const pressed = () => {
+    const settle = () => {
       clearTimeout(later)
-      later = setTimeout(check, 450)
+      later = setTimeout(check, 700)
     }
-    document.addEventListener('click', pressed)
-    const stop = onScrollFrame(check)
+    document.addEventListener('click', settle)
+    const stop = onScrollFrame(() => {
+      check()
+      settle()
+    })
     return () => {
       stop()
       clearTimeout(later)
-      document.removeEventListener('click', pressed)
+      document.removeEventListener('click', settle)
     }
   }, [home])
 
