@@ -1,0 +1,858 @@
+.sa-top,
+.sa-next,
+.sa-picked,
+.sa-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sa-top > div {
+  min-width: 0;
+  margin-inline-end: auto;
+}
+
+.px .sa-top__hello {
+  color: var(--soft);
+  font-size: 11px;
+}
+
+.px .sa-top__shop {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sa-face {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.sa-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sa-face--s {
+  width: 36px;
+  height: 36px;
+}
+
+.sa-face--xs {
+  width: 22px;
+  height: 22px;
+}
+
+.sa-top__cal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+
+.sa-top__cal i {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 17px;
+  border-radius: 9px;
+  background: #b3261e;
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  line-height: 17px;
+}
+
+.sa-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  overflow: hidden;
+  padding-inline: 14px 4px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--c), var(--deep));
+  color: var(--on-c);
+}
+
+.sa-hero > div {
+  align-self: center;
+  display: grid;
+  gap: 8px;
+  padding-block: 14px;
+}
+
+.px .sa-hero__title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.px .sa-hero__hours {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+
+.sa-hero__hours i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #8ee6a8;
+  animation: sa-ping 1.8s ease 3;
+}
+
+@keyframes sa-ping {
+  50% {
+    scale: 1.5;
+  }
+}
+
+.sa-vanity {
+  width: 96px;
+  height: 100px;
+  flex: none;
+  margin-top: 4px;
+}
+
+.sa-branch {
+  transform-origin: 20px 90px;
+  animation: sa-sway 2.4s ease-in-out 2;
+}
+
+@keyframes sa-sway {
+  50% {
+    rotate: 5deg;
+  }
+}
+
+.sa-spark {
+  transform-origin: 96px 32px;
+  animation: sa-twinkle 1.6s ease 0.4s 3;
+}
+
+@keyframes sa-twinkle {
+  50% {
+    scale: 0.5;
+    opacity: 0.5;
+  }
+}
+
+.sa-shine {
+  stroke-dasharray: 60;
+  animation: sa-draw 1.3s ease 0.3s backwards;
+}
+
+@keyframes sa-draw {
+  from {
+    stroke-dashoffset: 60;
+  }
+}
+
+.sa-next {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 35%, #fff);
+  border-radius: 18px;
+  background: var(--tint);
+  color: var(--ink);
+  text-align: start;
+}
+
+.sa-next > span:nth-child(2) {
+  display: grid;
+  margin-inline-end: auto;
+}
+
+.sa-next small {
+  color: var(--c);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.sa-next b {
+  font-size: 11.5px;
+}
+
+/* The back arrow turned around: it points onwards. */
+.sa-next > i {
+  rotate: 180deg;
+  color: var(--c);
+}
+
+.px .sa-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 2px 0 -3px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.sa-h span {
+  color: var(--soft);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.sa-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.sa-service {
+  display: grid;
+  justify-items: start;
+  gap: 1px;
+  min-width: 0;
+  padding: 7px 7px 8px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--lift);
+  color: var(--ink);
+  text-align: start;
+  animation: px-rise 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--i) * 0.06s) backwards;
+  transition: scale 0.15s;
+}
+
+.sa-service:active {
+  scale: 0.97;
+}
+
+.sa-service__art {
+  display: grid;
+  place-items: center;
+  justify-self: stretch;
+  height: 62px;
+  margin-bottom: 4px;
+  border-radius: 15px;
+  background: var(--tone);
+}
+
+.sa-service__art svg {
+  width: 58px;
+  height: 58px;
+  transition: scale 0.3s, rotate 0.3s;
+}
+
+.sa-service:hover svg {
+  scale: 1.08;
+  rotate: -5deg;
+}
+
+.sa-tone--cut { --tone: #f8e3ef; }
+.sa-tone--color { --tone: #fdeccb; }
+.sa-tone--care { --tone: #e4f0e2; }
+.sa-tone--nails { --tone: #ece7fa; }
+
+.sa-service b,
+.sa-service small {
+  padding-inline: 3px;
+}
+
+.sa-service b {
+  font-size: 12px;
+}
+
+.sa-service small {
+  color: var(--soft);
+  font-size: 10.5px;
+}
+
+.sa-service__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  justify-self: stretch;
+  padding-inline-start: 3px;
+}
+
+.sa-service__foot strong {
+  color: var(--c);
+  font-size: 12.5px;
+}
+
+.sa-service__foot > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--c);
+  color: var(--on-c);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sa-picked {
+  padding: 7px 8px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.sa-picked > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  margin-inline-end: auto;
+}
+
+.sa-picked b {
+  font-size: 12px;
+}
+
+.sa-picked small {
+  color: var(--soft);
+  font-size: 10.5px;
+}
+
+.sa-picked__art {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--tone);
+}
+
+.sa-picked__art svg {
+  width: 34px;
+  height: 34px;
+}
+
+.sa-picked button {
+  min-height: 32px;
+  flex: none;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--tint);
+  color: var(--c);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sa-people {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.sa-people button {
+  display: grid;
+  justify-items: center;
+  padding: 5px 2px 3px;
+  border: 1.5px solid transparent;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--lift);
+  color: var(--ink);
+  line-height: 1.4;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.sa-people button[aria-pressed='true'] {
+  border-color: var(--c);
+  background: var(--tint);
+}
+
+.sa-people button[aria-pressed='true'] .sa-face {
+  outline: 2px solid var(--c);
+  outline-offset: 1px;
+  animation: sa-pop 0.35s ease;
+}
+
+@keyframes sa-pop {
+  50% {
+    scale: 1.14;
+  }
+}
+
+.sa-people b {
+  margin-top: 2px;
+  font-size: 11.5px;
+}
+
+.sa-people small {
+  color: var(--soft);
+  font-size: 9.5px;
+}
+
+.sa-days {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.sa-days button {
+  display: grid;
+  justify-items: center;
+  padding: 3px 0;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.35;
+  transition: background-color 0.2s, translate 0.2s;
+}
+
+.sa-days small {
+  color: var(--soft);
+  font-size: 9px;
+}
+
+.sa-days b {
+  font-size: 14px;
+}
+
+.sa-days button[aria-pressed='true'] {
+  translate: 0 -2px;
+  border-color: var(--c);
+  background: var(--c);
+  color: var(--on-c);
+}
+
+.sa-days button[aria-pressed='true'] small {
+  color: inherit;
+}
+
+.sa-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sa-slots button {
+  min-height: 32px;
+  padding: 2px 0;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  animation: px-fade 0.3s ease calc(var(--i) * 0.03s) backwards;
+}
+
+.sa-slots button[aria-pressed='true'] {
+  border-color: var(--c);
+  background: var(--c);
+  color: var(--on-c);
+  font-weight: 700;
+}
+
+.px .sa-slots button:disabled {
+  border-style: dashed;
+  background: transparent;
+  text-decoration: line-through;
+}
+
+/* The main action stays in reach while the choices scroll under it. */
+.px__body > .sa-dock {
+  position: sticky;
+  bottom: -14px;
+  z-index: 2;
+  display: grid;
+  margin: auto -14px -14px;
+  padding: 8px 14px 10px;
+  background: linear-gradient(transparent, #f5f6fa 30%);
+  animation: none;
+}
+
+.px .sa-dock .px-button:disabled {
+  background: #e4e6ef;
+  box-shadow: none;
+  color: #444c63;
+  opacity: 1;
+}
+
+.sa-ticket {
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.sa-ticket__head {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 8px 14px 11px;
+  border-bottom: 2px dashed #f5f6fa;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(150deg, var(--c), var(--deep));
+  color: var(--on-c);
+}
+
+/* The two notches of a torn ticket. */
+.sa-ticket__head::before,
+.sa-ticket__head::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f5f6fa;
+}
+
+.sa-ticket__head::before { left: -8px; }
+.sa-ticket__head::after { right: -8px; }
+
+.sa-ticket__art {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 2px;
+  border-radius: 18px;
+  background: var(--tone);
+  animation: sa-pop 0.5s ease 0.25s;
+}
+
+.sa-ticket__art svg {
+  width: 44px;
+  height: 44px;
+}
+
+.px .sa-ticket__service {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sa-ticket__head p:last-child {
+  font-size: 11px;
+}
+
+.sa-ticket dl {
+  display: grid;
+  margin: 0;
+  padding: 8px 14px 10px;
+}
+
+.sa-ticket dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.sa-ticket dt {
+  color: var(--soft);
+  font-size: 11px;
+}
+
+.sa-ticket dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sa-ticket dl .sa-ticket__total {
+  margin-top: 5px;
+  padding-top: 6px;
+  border-top: 1px dashed #cfd3e0;
+}
+
+.sa-ticket__total dd {
+  color: var(--c);
+  font-size: 16px;
+}
+
+.sa-switch {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  text-align: start;
+}
+
+.sa-switch > span {
+  display: grid;
+  margin-inline-end: auto;
+}
+
+.sa-switch b {
+  font-size: 11.5px;
+}
+
+.sa-switch small {
+  color: var(--soft);
+  font-size: 10.5px;
+}
+
+.sa-switch i {
+  position: relative;
+  width: 36px;
+  height: 21px;
+  flex: none;
+  border-radius: 20px;
+  background: #8b93ab;
+  transition: background-color 0.25s;
+}
+
+.sa-switch i::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  transition: inset-inline-start 0.25s;
+}
+
+.sa-switch[aria-pressed='true'] i {
+  background: var(--c);
+}
+
+.sa-switch[aria-pressed='true'] i::after {
+  inset-inline-start: 18px;
+}
+
+.px__body > .sa-status:empty {
+  margin-bottom: -10px;
+}
+
+.px .sa-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #e0f3e6;
+  color: #12532c;
+  font-size: 12px;
+  font-weight: 700;
+  animation: sa-drop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+
+.px .sa-toast--quiet {
+  background: #e9ebf3;
+  color: var(--ink);
+}
+
+.sa-toast > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #17693a;
+  color: #fff;
+  animation: sa-pop 0.5s ease 0.3s;
+}
+
+.sa-toast--quiet > span {
+  background: var(--soft);
+}
+
+@keyframes sa-drop {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+.sa-booking {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  padding: 9px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--lift);
+}
+
+.sa-booking[data-new='true'] {
+  animation: sa-new 1.6s ease 0.2s;
+}
+
+@keyframes sa-new {
+  35% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, #fff);
+  }
+}
+
+.px .sa-booking__date {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 48px;
+  border-radius: 14px;
+  background: var(--tint);
+  line-height: 1.3;
+}
+
+.sa-booking__date b {
+  color: var(--c);
+  font-size: 19px;
+}
+
+.sa-booking__date small {
+  font-size: 9.5px;
+}
+
+.sa-booking__info p {
+  font-size: 11px;
+}
+
+.sa-booking__info p:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.sa-booking__info p:first-child span {
+  padding: 0 8px;
+  border-radius: 20px;
+  background: #e0f3e6;
+  color: #12532c;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.px .sa-booking__info p:last-child {
+  color: var(--soft);
+}
+
+.sa-booking__cancel,
+.sa-booking__ask {
+  grid-column: 1 / -1;
+}
+
+.sa-booking button {
+  min-height: 32px;
+  border: 1px solid #d9dce8;
+  border-radius: 12px;
+  background: #fff;
+  color: #9c1f18;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sa-booking__ask {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  animation: px-fade 0.25s ease backwards;
+}
+
+.sa-booking__ask p {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sa-booking__ask button {
+  color: var(--ink);
+}
+
+.sa-booking__ask .sa-danger {
+  border-color: #9c1f18;
+  background: #9c1f18;
+  color: #fff;
+}
+
+.sa-empty {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 12px 14px 14px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--lift);
+  text-align: center;
+}
+
+.sa-emptyart {
+  width: 108px;
+  height: 86px;
+}
+
+.sa-emptyplus {
+  transform-origin: 94px 72px;
+  animation: sa-pop 0.6s ease 0.5s 2;
+}
+
+.sa-empty small {
+  color: var(--soft);
+  font-size: 11px;
+}
+
+.sa-empty .px-button {
+  justify-self: stretch;
+  min-height: 40px;
+  margin-top: 8px;
+}
+
+/* The whole choice (specialist, day, hour) fits above the button without scrolling. */
+.px__body:has(.sa-slots) {
+  gap: 7px;
+}
+
+.px__body:has(.sa-slots) .sa-picked {
+  padding-block: 5px;
+}
+
+.px__body:has(.sa-slots) .sa-picked__art {
+  width: 36px;
+  height: 36px;
+}
+
+.px__body:has(.sa-slots) .sa-face {
+  width: 34px;
+  height: 34px;
+}
+
+.px__body:has(.sa-slots) .sa-h {
+  margin-block: 0 -2px;
+  line-height: 1.35;
+}
+
+.px__body:has(.sa-slots) .sa-slots button {
+  min-height: 30px;
+}
+
+.px__body:has(.sa-slots) > .sa-dock {
+  padding-block: 3px 6px;
+}
+
+.px__body:has(.sa-slots) > .sa-dock .px-button {
+  min-height: 40px;
+}
+
+.sa-toast:focus {
+  outline: none;
+}
+
+.px .sa-toast:focus-visible {
+  outline: 2px solid var(--c);
+}
