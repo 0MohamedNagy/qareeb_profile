@@ -94,3 +94,10 @@
     display: none;
   }
 }
+
+.webcard .card__ours,
+.whole__body .card__ours {
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+}
