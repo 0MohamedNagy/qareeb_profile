@@ -1,0 +1,5 @@
+project_id = "qareeb"
+
+[functions.project-request]
+# Public form endpoint: visitors have no user token. The function does its own checks.
+verify_jwt = false
