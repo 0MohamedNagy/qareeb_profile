@@ -1,10 +1,14 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
+import Backdrop from '../components/Backdrop.jsx'
+import BrandIcon from '../components/BrandIcon.jsx'
 import Icon from '../components/Icon.jsx'
 import Picture from '../components/Picture.jsx'
 import ProjectArt from '../components/ProjectArt.jsx'
 import ProjectCard, { Concept } from '../components/ProjectCard.jsx'
 import Screens from '../components/Screens.jsx'
 import { useContent } from '../content/context.js'
+import { brandOf } from '../lib/brands.js'
+import { categoryIcon, skillIcon } from '../lib/iconFor.js'
 import { clamp, onScrollFrame } from '../lib/motion.js'
 import { accentStyle, related, textOf } from '../lib/projects.js'
 import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
@@ -43,8 +47,9 @@ export default function CaseStudy({ project, list, lang }) {
   const others = related(list, project)
 
   return (
-    <article className="page case tone-a" style={accentStyle(project)} ref={ref} aria-labelledby="page-title">
+    <article className="page case tone-a backdrop-host" style={accentStyle(project)} ref={ref} aria-labelledby="page-title">
       <Progress target={ref} label={t.progress} />
+      <Backdrop variant="light" />
       <div className="wrap case__body">
       <header className="case__head">
         <div className="case__top">
@@ -61,8 +66,8 @@ export default function CaseStudy({ project, list, lang }) {
         {summary && <p className="case__summary">{summary}</p>}
         <div className="case__meta">
           <dl>
-            {role && <div><dt>{t.role}</dt><dd>{role}</dd></div>}
-            {category && <div><dt>{t.category}</dt><dd>{category}</dd></div>}
+            {role && <div><dt>{t.role}</dt><dd><Icon name="user" />{role}</dd></div>}
+            {category && <div><dt>{t.category}</dt><dd><Icon name={categoryIcon(project.en?.category, project.ar?.category)} />{category}</dd></div>}
           </dl>
           <Concept project={project} lang={lang} />
         </div>
@@ -101,7 +106,12 @@ export default function CaseStudy({ project, list, lang }) {
           {stack.length > 0 && (
             <section>
               <h2>{project.concept ? t.suggested : t.stack}</h2>
-              <ul className="tags">{stack.map((tag, index) => <li key={index}><bdi dir="ltr">{tag}</bdi></li>)}</ul>
+              <ul className="tags">{stack.map((tag, index) => (
+                  <li key={index}>
+                    {brandOf(tag) ? <BrandIcon brand={brandOf(tag)} /> : <Icon name={skillIcon(tag)} />}
+                    <bdi dir="ltr">{tag}</bdi>
+                  </li>
+                ))}</ul>
             </section>
           )}
           {links.length > 0 && (
@@ -122,7 +132,8 @@ export default function CaseStudy({ project, list, lang }) {
       </div>
 
       {others.length > 0 && (
-        <section className="section related tone-b" aria-labelledby="related-title">
+        <section className="section related tone-b backdrop-host" aria-labelledby="related-title">
+          <Backdrop variant="shapes" />
           <div className="wrap">
             <div className="related__head">
               <h2 id="related-title">{t.related}</h2>

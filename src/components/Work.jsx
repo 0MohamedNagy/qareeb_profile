@@ -3,6 +3,9 @@ import { useReveal } from '../lib/motion.js'
 import { listProjects } from '../lib/projects.js'
 import { sectionNumber } from '../lib/sections.js'
 import { webUrl } from '../lib/url.js'
+import { brandOf } from '../lib/brands.js'
+import Backdrop from './Backdrop.jsx'
+import BrandIcon from './BrandIcon.jsx'
 import Icon from './Icon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import SectionHead from './SectionHead.jsx'
@@ -15,7 +18,7 @@ function Empty({ lang }) {
       <p>{projectsText[lang].empty}</p>
       {webUrl(profile.github) && (
         <a className="button" href={profile.github} target="_blank" rel="noreferrer">
-          {contact[lang].github}<Icon name="out" />
+          <BrandIcon brand={brandOf('github')} />{contact[lang].github}<Icon name="out" />
         </a>
       )}
     </div>
@@ -29,7 +32,8 @@ export default function Work({ lang }) {
   const more = useReveal()
 
   return (
-    <section className="section work tone-b" id="work" aria-labelledby="work-title">
+    <section className="section work tone-b backdrop-host" id="work" aria-labelledby="work-title">
+      <Backdrop variant="light" />
       <div className="wrap">
         <SectionHead id="work-title" number={sectionNumber(content, 'work')} label={t.label} title={t.title}
           lead={list.some((project) => project.concept) ? t.conceptNote : ''} />
@@ -44,7 +48,7 @@ export default function Work({ lang }) {
             </ul>
             <div className="work__more reveal" ref={more}>
               <a className="button button--solid" href="/projects">
-                {t.viewAll} <span className="count">{list.length}</span><Icon name="arrow" />
+                <Icon name="grid" />{t.viewAll} <span className="count">{list.length}</span><Icon name="arrow" />
               </a>
             </div>
           </>

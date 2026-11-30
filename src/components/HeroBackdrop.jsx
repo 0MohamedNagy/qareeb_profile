@@ -14,12 +14,12 @@ export default function HeroBackdrop({ still }) {
     }
   }, [still])
   return (
-    <div className="backdrop" aria-hidden="true">
-      <i className="backdrop__aurora" />
-      <i className="backdrop__aurora backdrop__aurora--warm" />
-      <i className="backdrop__grid" />
-      <i className="backdrop__grid backdrop__grid--lit" />
-      <i className="backdrop__light" />
+    <div className="hero-backdrop" aria-hidden="true">
+      <i className="hero-backdrop__aurora" />
+      <i className="hero-backdrop__aurora hero-backdrop__aurora--warm" />
+      <i className="hero-backdrop__grid" />
+      <i className="hero-backdrop__grid hero-backdrop__grid--lit" />
+      <i className="hero-backdrop__light" />
       <canvas ref={canvas} />
     </div>
   )

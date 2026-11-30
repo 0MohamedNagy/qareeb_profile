@@ -6,13 +6,14 @@ import Glyph from './Glyph.jsx'
 export default function Wholesale({ lang, accent, name }) {
   const t = (ar, en) => (lang === 'ar' ? ar : en)
   const money = (value) => `${value.toLocaleString('en-US')} ${t('ج.م', 'EGP')}`
+  const code = (id) => `\u2066#${id}\u2069`
   const nav = useNav('shop')
   const [group, setGroup] = useState('all')
   const [cart, setCart] = useState({ oil: 2 })
   const [placed, setPlaced] = useState(null)
   const goods = [
     { id: 'oil', group: 'food', name: t('زيت 1 لتر', 'Oil, 1 L'), pack: t('كرتونة 12', 'Carton of 12'), price: 840 },
-    { id: 'rice', group: 'food', name: t('أرز 1 كجم', 'Rice, 1 kg'), pack: t('شيكارة 10', 'Sack of 10'), price: 310 },
+    { id: 'rice', group: 'food', name: t('أرز 1 كجم', 'Rice, 1 kg'), pack: t('عبوة 10', 'Sack of 10'), price: 310 },
     { id: 'water', group: 'drink', name: t('مياه 1.5 لتر', 'Water, 1.5 L'), pack: t('كرتونة 12', 'Carton of 12'), price: 96 },
     { id: 'juice', group: 'drink', name: t('عصير 250 مل', 'Juice, 250 ml'), pack: t('كرتونة 27', 'Carton of 27'), price: 189 },
     { id: 'soap', group: 'care', name: t('صابون', 'Soap bars'), pack: t('كرتونة 48', 'Carton of 48'), price: 520 },
@@ -30,7 +31,7 @@ export default function Wholesale({ lang, accent, name }) {
   const titles = { shop: t('الكتالوج', 'Catalogue'), cart: t('السلة', 'Cart'), orders: t('طلباتي', 'My orders') }
 
   return (
-    <Phone lang={lang} accent={accent} name={name} nav={nav} title={opened ? `#${opened.id}` : titles[nav.tab]}
+    <Phone lang={lang} accent={accent} name={name} nav={nav} title={opened ? code(opened.id) : titles[nav.tab]}
       subtitle={t('ميني ماركت تجريبي', 'Sample mini market')}
       tabs={[
         { id: 'shop', icon: 'grid', label: t('الكتالوج', 'Shop') },
@@ -69,12 +70,12 @@ export default function Wholesale({ lang, accent, name }) {
           <Button onClick={() => { setPlaced(total); setCart({}) }}>{t('تأكيد الطلب', 'Place order')}</Button>
         </>
       ) : (
-        <Done title={placed ? t('تأكّد الطلب #1043', 'Order #1043 placed') : t('السلة فارغة', 'Your cart is empty')}>
-          <Button ghost onClick={() => nav.go(placed ? 'orders' : 'shop')}>{placed ? t('تتبّع الطلب', 'Track it') : t('العودة للكتالوج', 'Browse the catalogue')}</Button>
+        <Done title={placed ? t(`تم تأكيد الطلب ${code(1043)}`, 'Order #1043 placed') : t('السلة فارغة', 'Your cart is empty')}>
+          <Button ghost onClick={() => nav.go(placed ? 'orders' : 'shop')}>{placed ? t('تابع الطلب', 'Track it') : t('تصفّح الكتالوج', 'Browse the catalogue')}</Button>
         </Done>
       ))}
       {nav.tab === 'orders' && !opened && orders.map((order) => (
-        <Row key={order.id} lead={<Glyph name="box" />} title={`#${order.id}`} text={money(order.total)}
+        <Row key={order.id} lead={<Glyph name="box" />} title={code(order.id)} text={money(order.total)}
           end={<Tag tone={order.step === 3 ? 'quiet' : undefined}>{steps[order.step]}</Tag>} onClick={() => nav.open(order.id)} />
       ))}
       {opened && (

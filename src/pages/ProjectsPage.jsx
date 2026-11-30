@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import Backdrop from '../components/Backdrop.jsx'
+import Icon from '../components/Icon.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { useContent } from '../content/context.js'
+import { categoryIcon } from '../lib/iconFor.js'
 import { listProjects, textOf } from '../lib/projects.js'
 
 export default function ProjectsPage({ lang }) {
@@ -15,7 +18,8 @@ export default function ProjectsPage({ lang }) {
   const shown = filter ? list.filter((project) => keyOf(project) === filter) : list
 
   return (
-    <section className="page catalogue tone-a" aria-labelledby="page-title">
+    <section className="page catalogue tone-a backdrop-host" aria-labelledby="page-title">
+      <Backdrop variant="network" />
       <div className="wrap">
         <header className="catalogue__head">
           <div>
@@ -31,7 +35,9 @@ export default function ProjectsPage({ lang }) {
         {categories.length > 1 && (
           <div className="filters" role="group" aria-label={t.filter}>
             {[['', t.all], ...categories].map(([key, name]) => (
-              <button key={key} type="button" aria-pressed={filter === key} onClick={() => setPicked(key)}>{name}</button>
+              <button key={key} type="button" aria-pressed={filter === key} onClick={() => setPicked(key)}>
+                <Icon name={key ? categoryIcon(key, name) : 'grid'} />{name}
+              </button>
             ))}
           </div>
         )}

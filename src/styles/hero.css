@@ -315,7 +315,7 @@
   position: relative;
 }
 
-.backdrop {
+.hero-backdrop {
   --wire: var(--cobalt);
   --spark: #b97400;
   position: absolute;
@@ -324,22 +324,22 @@
   pointer-events: none;
 }
 
-:root[data-theme='dark'] .backdrop {
+:root[data-theme='dark'] .hero-backdrop {
   --wire: #7d95ff;
   --spark: var(--amber);
 }
 
-.backdrop > * {
+.hero-backdrop > * {
   position: absolute;
 }
 
-.backdrop canvas {
+.hero-backdrop canvas {
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.backdrop__aurora {
+.hero-backdrop__aurora {
   top: -25%;
   inset-inline-start: -15%;
   width: 70vmax;
@@ -348,7 +348,7 @@
   animation: drift 18s ease-in-out infinite alternate;
 }
 
-.backdrop__aurora--warm {
+.hero-backdrop__aurora--warm {
   top: auto;
   bottom: -35%;
   inset-inline: auto -15%;
@@ -357,7 +357,7 @@
   animation-direction: alternate-reverse;
 }
 
-.backdrop__grid {
+.hero-backdrop__grid {
   inset: -4rem;
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
@@ -365,17 +365,17 @@
   background-size: 4rem 4rem;
   opacity: 0.45;
   mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 72%);
-  animation: slide 14s linear infinite;
+  animation: grid-slide 14s linear infinite;
 }
 
-.backdrop__grid--lit {
+.hero-backdrop__grid--lit {
   --line: var(--accent);
   mask-image: radial-gradient(14rem circle at calc(var(--mx, 50%) + 4rem) calc(var(--my, 50%) + 4rem), #000, transparent);
   opacity: 0;
   transition: opacity 0.4s;
 }
 
-.backdrop__light {
+.hero-backdrop__light {
   top: 0;
   left: 0;
   width: 36rem;
@@ -387,8 +387,8 @@
   transition: opacity 0.4s;
 }
 
-.hero[data-pointer] .backdrop__grid--lit { opacity: 0.55; }
-.hero[data-pointer] .backdrop__light { opacity: 1; }
+.hero[data-pointer] .hero-backdrop__grid--lit { opacity: 0.55; }
+.hero[data-pointer] .hero-backdrop__light { opacity: 1; }
 
 /* Layers move by different amounts, which reads as depth. */
 .hero__copy {
@@ -467,7 +467,7 @@
   height: 1rem;
 }
 
-.hero:is([data-paused='true'], [data-offscreen='true']) :is(.backdrop > *, .portrait img, .cue i),
+.hero:is([data-paused='true'], [data-offscreen='true']) :is(.hero-backdrop > *, .portrait img, .cue i),
 .hero:is([data-paused='true'], [data-offscreen='true']) .portrait::before,
 .hero:is([data-paused='true'], [data-offscreen='true']) .portrait::after {
   animation-play-state: paused;
@@ -477,7 +477,7 @@
   to { transform: translate(14vw, 10vh) scale(1.18); }
 }
 
-@keyframes slide {
+@keyframes grid-slide {
   to { transform: translate(4rem, 4rem); }
 }
 

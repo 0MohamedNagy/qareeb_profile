@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import { useContent } from '../content/context.js'
 import { sectionNumber } from '../lib/sections.js'
+import { brandOf } from '../lib/brands.js'
 import { fit } from '../lib/fit.js'
+import { skillIcon } from '../lib/iconFor.js'
 import { useReducedMotion } from '../lib/motion.js'
 import { imageUrl } from '../lib/url.js'
+import Backdrop from './Backdrop.jsx'
+import BrandIcon from './BrandIcon.jsx'
 import Icon from './Icon.jsx'
 import Picture from './Picture.jsx'
 import { Eyebrow } from './SectionHead.jsx'
@@ -11,16 +15,21 @@ import { Eyebrow } from './SectionHead.jsx'
 // An item is a plain name or { name, icon }.
 const skill = (item) => (typeof item === 'string' ? { name: item } : item)
 
-// Without an uploaded icon, a lettered tile: "Clean Architecture" -> "CA", "Dart" -> "Da".
-function monogram(name) {
-  const words = name.split(/[\s/_-]+/).filter(Boolean)
-  return words.length > 1 ? `${words[0][0]}${words[1][0]}`.toUpperCase() : name.slice(0, 2)
+/** An uploaded icon first, then the brand mark, then a line icon that fits the name. */
+function Tile({ item, index }) {
+  if (imageUrl(item.icon)) return <Picture className="tile tile--image" src={item.icon} />
+  const brand = brandOf(item.name)
+  return brand ? (
+    <span className="tile tile--brand" style={{ color: `#${brand.hex}` }}><BrandIcon brand={brand} /></span>
+  ) : (
+    <span className={`tile tile--${index % 2}`}><Icon name={skillIcon(item.name)} /></span>
+  )
 }
 
-function Tile({ item, index }) {
-  return imageUrl(item.icon)
-    ? <Picture className="tile tile--image" src={item.icon} />
-    : <span className={`tile tile--${index % 3}`} aria-hidden="true">{monogram(item.name)}</span>
+function Glyph({ item }) {
+  if (imageUrl(item.icon)) return <Picture className="glyph" src={item.icon} />
+  const brand = brandOf(item.name)
+  return brand ? <BrandIcon brand={brand} /> : <Icon name={skillIcon(item.name)} />
 }
 
 function Marquee({ items, reverse }) {
@@ -53,7 +62,8 @@ export default function Skills({ lang }) {
   const [paused, setPaused] = useState(false)
 
   return (
-    <section className="section skills tone-a" id="skills" aria-labelledby="skills-title">
+    <section className="section skills tone-a backdrop-host" id="skills" aria-labelledby="skills-title">
+      <Backdrop variant="light" />
       <svg className="skills__shape" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
         {[96, 72, 48].map((r, ring) => (
           <polygon key={r} points={Array.from({ length: 7 }, (_, i) => {
@@ -91,7 +101,7 @@ export default function Skills({ lang }) {
             <ul className="tags">
               {set.items.map((item, i) => (
                 <li key={i}>
-                  <Picture className="glyph" src={item.icon} />
+                  <Glyph item={item} />
                   <bdi dir="ltr">{item.name}</bdi>
                 </li>
               ))}

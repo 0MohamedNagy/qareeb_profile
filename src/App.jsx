@@ -3,6 +3,7 @@ import BackToTop from './components/BackToTop.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import Intro from './components/Intro.jsx'
+import PointerEffects from './components/PointerEffects.jsx'
 import { useContent } from './content/context.js'
 import { useLanguage, useTheme } from './lib/prefs.js'
 import { listProjects, textOf } from './lib/projects.js'
@@ -53,6 +54,7 @@ export default function App({ ready = true }) {
     <>
       <a className="skip" href="#main">{ui[lang].skip}</a>
       <Intro lang={lang} />
+      <PointerEffects />
       <Header lang={lang} theme={theme} onLang={toggleLang} onTheme={toggleTheme} home={home} />
       <main id="main" tabIndex={-1}>{page}</main>
       <Footer lang={lang} home={home} />

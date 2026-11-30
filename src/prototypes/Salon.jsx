@@ -86,7 +86,7 @@ export default function Salon({ lang, accent, name }) {
           </Card>
         ))
       ) : (
-        <Done title={t('لا توجد حجوزات', 'No bookings yet')}>
+        <Done title={t('لا توجد حجوزات بعد', 'No bookings yet')}>
           <Button ghost onClick={() => nav.go('services')}>{t('احجز خدمة', 'Book a service')}</Button>
         </Done>
       ))}

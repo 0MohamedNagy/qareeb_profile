@@ -15,7 +15,7 @@ export default function Clinic({ lang, accent, name }) {
     [t('دواء تجريبي ب', 'Sample medicine B'), t('2 ظهرًا', '2 pm')],
     [t('دواء تجريبي ج', 'Sample medicine C'), t('9 مساءً', '9 pm')],
   ]
-  const questions = [t('هل يمكنني تغيير موعد الجرعة؟', 'Can I move a dose?'), t('متى أعيد التحليل؟', 'When do I repeat the test?'), t('هل أستطيع ممارسة الرياضة؟', 'Is exercise fine?')]
+  const questions = [t('هل يمكنني تغيير موعد الجرعة؟', 'Can I move a dose?'), t('متى أعيد التحليل؟', 'When do I repeat the test?'), t('هل يمكنني ممارسة الرياضة؟', 'Is exercise fine?')]
   const count = taken.filter(Boolean).length
   const visit = nav.detail === 'visit'
   const titles = { home: t('اليوم', 'Today'), meds: t('الأدوية', 'Medicines'), log: t('القياسات', 'Readings'), ask: t('أسئلتي', 'My questions') }
@@ -37,16 +37,16 @@ export default function Clinic({ lang, accent, name }) {
             <p>{t('طبيب تجريبي · متابعة', 'Sample doctor · follow-up')}</p>
           </Card>
           <Row lead={<Glyph name="list" />} title={t('تعليمات قبل الزيارة', 'Before you come')} text={t('3 خطوات', '3 steps')} onClick={() => nav.open('visit')} />
-          <Row lead={<Glyph name="pill" />} title={t('جرعات اليوم', 'Doses today')} text={`${count} / ${meds.length}`} onClick={() => nav.go('meds')} />
+          <Row lead={<Glyph name="pill" />} title={t('جرعات اليوم', 'Doses today')} text={`\u2066${count} / ${meds.length}\u2069`} onClick={() => nav.go('meds')} />
           <Row lead={<Glyph name="chart" />} title={t('آخر قياس', 'Latest reading')} text={String(readings.at(-1))} onClick={() => nav.go('log')} />
         </>
       )}
       {visit && (
         <>
-          <Row lead={<span className="px-num">1</span>} title={t('أحضر آخر تحاليل', 'Bring your latest tests')} />
-          <Row lead={<span className="px-num">2</span>} title={t('سجّل القياسات كل يوم', 'Log a reading daily')} />
-          <Row lead={<span className="px-num">3</span>} title={t('اكتب أسئلتك', 'Note your questions')} />
-          <Button onClick={() => nav.go('ask')}>{t('أضف سؤال', 'Add a question')}</Button>
+          <Row lead={<span className="px-num">1</span>} title={t('أحضر أحدث التحاليل', 'Bring your latest tests')} />
+          <Row lead={<span className="px-num">2</span>} title={t('سجّل قياسًا كل يوم', 'Log a reading daily')} />
+          <Row lead={<span className="px-num">3</span>} title={t('دوّن أسئلتك', 'Note your questions')} />
+          <Button onClick={() => nav.go('ask')}>{t('أضف سؤالًا', 'Add a question')}</Button>
         </>
       )}
       {nav.tab === 'meds' && (
@@ -79,7 +79,7 @@ export default function Clinic({ lang, accent, name }) {
             <Check key={q} title={q} checked={asked.includes(i)} onChange={(on) => setAsked(on ? [...asked, i] : asked.filter((n) => n !== i))} />
           ))}
           <p className="px-note" role="status">
-            {asked.length ? t(`${asked.length} جاهزة لعرضها على الطبيب`, `${asked.length} ready for your visit`) : t('لم تُضف أسئلة بعد', 'No questions yet')}
+            {asked.length ? t(`الأسئلة الجاهزة للزيارة: ${asked.length}`, `${asked.length} ready for your visit`) : t('لم تُضِف أسئلة بعد', 'No questions yet')}
           </p>
         </>
       )}

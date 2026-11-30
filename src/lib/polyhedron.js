@@ -1,6 +1,8 @@
 // A wireframe icosahedron around a counter-turning octahedron, with three orbit rings, drawn on a
 // 2D canvas. Colours come from the --wire and --spark custom properties of the canvas.
 import { frameGap } from './idle.js'
+import { FINE } from './pointer.js'
+import { everyFrame } from './ticker.js'
 
 const PHI = (1 + Math.sqrt(5)) / 2
 
@@ -38,7 +40,6 @@ export function mountPolyhedron(canvas, still) {
   if (!c) return undefined
   let width = 0
   let height = 0
-  let frame = 0
   let visible = true
   let colors = ['#2442d6', '#ffb224']
   const aim = { x: 0, y: 0 }
@@ -58,8 +59,8 @@ export function mountPolyhedron(canvas, still) {
     eased.x += (aim.x - eased.x) * 0.05
     eased.y += (aim.y - eased.y) * 0.05
     const scroll = still ? 0 : window.scrollY / (window.innerHeight || 1)
-    const ax = 0.35 + t * 0.07 + eased.y * 0.5 + scroll * 0.9
-    const ay = t * 0.13 + eased.x * 0.7 + scroll * 0.6
+    const ax = 0.35 + t * 0.07 + eased.y * 0.9 + scroll * 0.9
+    const ay = t * 0.13 + eased.x * 1.25 + scroll * 0.6
     const scale = Math.min(width, height) / 4.5
     const project = (point) => {
       const depth = 7 / (7 - point[2])
@@ -110,18 +111,22 @@ export function mountPolyhedron(canvas, still) {
     c.globalAlpha = 1
   }
 
+  // About 30 frames a second on touch screens.
   const gap = frameGap()
-  let drawn = 0
+  let drawn = -Infinity
   const tick = (time) => {
-    frame = requestAnimationFrame(tick)
     if (time - drawn < gap) return
     drawn = time
     draw(time)
   }
+  let stop = null
   const run = () => {
-    cancelAnimationFrame(frame)
     if (still) draw(0)
-    else if (visible && !document.hidden) frame = requestAnimationFrame(tick)
+    else if (visible) stop ??= everyFrame(tick)
+    else {
+      stop?.()
+      stop = null
+    }
   }
   const paint = () => {
     const style = getComputedStyle(canvas)
@@ -138,6 +143,7 @@ export function mountPolyhedron(canvas, still) {
     if (still) draw(0)
   }
   const move = (event) => {
+    if (event.pointerType !== 'mouse') return
     aim.x = (event.clientX / window.innerWidth) * 2 - 1
     aim.y = (event.clientY / window.innerHeight) * 2 - 1
   }
@@ -151,18 +157,16 @@ export function mountPolyhedron(canvas, still) {
     run()
   })
   seen.observe(canvas)
-  if (!still) window.addEventListener('pointermove', move, { passive: true })
-  document.addEventListener('visibilitychange', run)
+  if (!still && window.matchMedia(FINE).matches) window.addEventListener('pointermove', move, { passive: true })
   paint()
   size()
   run()
 
   return () => {
-    cancelAnimationFrame(frame)
+    stop?.()
     sizes.disconnect()
     theme.disconnect()
     seen.disconnect()
     window.removeEventListener('pointermove', move)
-    document.removeEventListener('visibilitychange', run)
   }
 }

@@ -55,8 +55,8 @@ export const about = {
     title: ['Think.', 'Design.', 'Ship.'],
     body: [
       'Code is the tool. Before the first screen I ask who will use it and which decision it should make easier.',
-      'At AmanX I am responsible for the mobile application as a whole and lead the mobile team.',
-      'I like an app whose code is organised and easy to follow, so a new feature can land without breaking the ones before it.',
+      'At AmanX I am responsible for the whole mobile application, and I lead the mobile team.',
+      'I like code that is organised and easy to follow, so a new feature can land without breaking what came before it.',
     ],
     points: [
       { title: 'Technical leadership', text: 'Responsible for the mobile app and leading its team.' },
@@ -99,22 +99,22 @@ const role = { ar: 'تصوّر لتطبيق موبايل', en: 'Mobile app conce
 
 export const projects = [
   sample('guard', '#2442d6', flutter('BLoC', 'Google Maps', 'Push notifications'),
-    { title: 'نوبتي', category: 'العمليات الميدانية', role: role.ar, summary: 'تصوّر لتطبيق أفراد الأمن: نوبة اليوم، تسجيل الحضور، جولة نقاط المرور، وبلاغ سريع للمشرف.', features: ['نوبة اليوم وموقعها في أول شاشة', 'تسجيل حضور وانصراف بضغطة واحدة', 'جولة مرور تُسجَّل نقاطها واحدة تلو الأخرى', 'بلاغ بنوع ودرجة أهمية'] },
+    { title: 'نوبتي', category: 'العمليات الميدانية', role: role.ar, summary: 'تصوّر لتطبيق أفراد الأمن: نوبة اليوم، وتسجيل الحضور، وجولة على نقاط المرور، وبلاغ سريع للمشرف.', features: ['نوبة اليوم وموقعها في الشاشة الأولى', 'تسجيل الحضور والانصراف بضغطة واحدة', 'جولة تُعلَّم فيها نقاط المرور واحدة تلو الأخرى', 'بلاغ بنوع ودرجة أهمية'] },
     { title: 'Nobty', category: 'Field operations', role: role.en, summary: 'A concept for security guards: today’s shift, check-in, a patrol round of checkpoints and a quick report to the supervisor.', features: ['Today’s shift and site on the first screen', 'Check in and out with one tap', 'A patrol round ticked off point by point', 'Reports with a type and a priority'] }),
   sample('wholesale', '#0f6b57', flutter('Riverpod', 'REST API', 'Hive'),
-    { title: 'جملة', category: 'تجارة بالجملة', role: role.ar, summary: 'تصوّر لتطبيق طلبات بين تاجر الجملة والمحلات: كتالوج بالكرتونة، سلة، ومتابعة الطلب.', features: ['كتالوج بأقسام وسعر للكرتونة', 'تعديل الكمية من القائمة مباشرة', 'سلة بإجمالي محدّث لحظيًا', 'متابعة حالة الطلب خطوة بخطوة'] },
+    { title: 'جملة', category: 'تجارة الجملة', role: role.ar, summary: 'تصوّر لتطبيق طلبات بين تاجر الجملة والمحلات: كتالوج بالكرتونة، وسلة، ومتابعة للطلب.', features: ['كتالوج مقسّم إلى أقسام مع سعر الكرتونة', 'تعديل الكمية من القائمة مباشرة', 'سلة يتحدّث إجماليها فورًا', 'متابعة حالة الطلب خطوة بخطوة'] },
     { title: 'Gomla', category: 'B2B wholesale', role: role.en, summary: 'A concept for ordering between a wholesaler and shops: a catalogue by the carton, a cart and order tracking.', features: ['Catalogue by category with carton prices', 'Change quantities right in the list', 'A cart whose total updates as you go', 'Order status step by step'] }),
   sample('delivery', '#b3431b', flutter('Cubit', 'Google Maps', 'Firebase'),
-    { title: 'مِرسال', category: 'الشحن والتوصيل', role: role.ar, summary: 'تصوّر لتطبيق مندوب التوصيل: خط السير، تفاصيل الشحنة، وتأكيد التسليم.', features: ['شحنات اليوم مرتبة على خط السير', 'تفاصيل العنوان والتحصيل في شاشة واحدة', 'تأكيد التسليم برمز من المستلم', 'ملخص اليوم من المسلَّم والمتبقي'] },
-    { title: 'Mersal', category: 'Delivery and shipping', role: role.en, summary: 'A concept for a courier: the route, shipment details and delivery confirmation.', features: ['Today’s shipments ordered along the route', 'Address and cash to collect on one screen', 'Delivery confirmed with the recipient’s code', 'A day summary of delivered and remaining'] }),
+    { title: 'مِرسال', category: 'الشحن والتوصيل', role: role.ar, summary: 'تصوّر لتطبيق مندوب التوصيل: خط السير، وتفاصيل الشحنة، وتأكيد التسليم.', features: ['شحنات اليوم مرتّبة حسب خط السير', 'العنوان والمبلغ المطلوب تحصيله في شاشة واحدة', 'تأكيد التسليم برمز من المستلم', 'ملخص اليوم: ما سُلّم وما تبقّى'] },
+    { title: 'Mersal', category: 'Delivery and shipping', role: role.en, summary: 'A concept for a courier: the route, shipment details and delivery confirmation.', features: ['Today’s shipments ordered along the route', 'Address and cash to collect on one screen', 'Delivery confirmed with the recipient’s code', 'A day summary: delivered and remaining'] }),
   sample('clinic', '#0b6a86', flutter('BLoC', 'REST API', 'Local notifications'),
-    { title: 'متابعة', category: 'صحة', role: role.ar, summary: 'تصوّر لتطبيق متابعة المريض مع العيادة: الموعد الجاي، أدوية اليوم، وسجل القياسات.', features: ['الموعد الجاي وتعليماته', 'أدوية اليوم بعلامة لكل جرعة', 'تسجيل قياس جديد ورسم بسيط للتغيّر', 'تدوين أسئلة للطبيب قبل الزيارة'] },
+    { title: 'متابعة', category: 'الصحة', role: role.ar, summary: 'تصوّر لتطبيق متابعة المريض مع العيادة: الموعد القادم، وأدوية اليوم، وسجل القياسات.', features: ['الموعد القادم وتعليماته', 'أدوية اليوم بعلامة لكل جرعة', 'تسجيل قياس جديد مع رسم بسيط للتغيّر', 'أسئلة تُدوَّن للطبيب قبل الزيارة'] },
     { title: 'Motabaa', category: 'Health', role: role.en, summary: 'A concept for following up with a clinic: the next visit, today’s medicines and a log of readings.', features: ['The next visit and its instructions', 'Today’s medicines, one tick per dose', 'Add a reading and see the change', 'Note questions for the doctor before the visit'] }),
   sample('salon', '#8a2f6b', flutter('Provider', 'Firebase', 'Push notifications'),
-    { title: 'ميعادك', category: 'حجوزات', role: role.ar, summary: 'تصوّر لتطبيق حجز صالون: اختيار الخدمة والمختص والوقت، وإدارة الحجز.', features: ['خدمات بمدة وسعر واضحين', 'اختيار المختص واليوم والساعة', 'ملخص قبل تأكيد الحجز', 'إلغاء أو تعديل من شاشة حجوزاتي'] },
+    { title: 'ميعادك', category: 'الحجوزات', role: role.ar, summary: 'تصوّر لتطبيق حجز صالون: اختيار الخدمة والمختص والوقت، وإدارة الحجز.', features: ['خدمات بمدة وسعر واضحين', 'اختيار المختص واليوم والساعة', 'ملخص قبل تأكيد الحجز', 'إلغاء الحجز أو تعديله من شاشة «حجوزاتي»'] },
     { title: 'Miaadak', category: 'Booking', role: role.en, summary: 'A concept for salon booking: pick a service, a specialist and a time, then manage the booking.', features: ['Services with clear duration and price', 'Choose specialist, day and hour', 'A summary before confirming', 'Cancel or change from My bookings'] }),
   sample('farm', '#4a6b16', flutter('Clean Architecture', 'SQLite', 'Offline sync'),
-    { title: 'غيط', category: 'زراعة', role: role.ar, summary: 'تصوّر لتطبيق إدارة مزرعة: القطع، مهام اليوم، وسجل الري والحصاد.', features: ['حالة كل قطعة أرض في نظرة', 'مهام اليوم للعمال بعلامة إنجاز', 'تسجيل رية جديدة بالمدة', 'يعمل دون اتصال ثم يزامن لاحقًا'] },
+    { title: 'غيط', category: 'الزراعة', role: role.ar, summary: 'تصوّر لتطبيق إدارة مزرعة: قطع الأرض، ومهام اليوم، وسجل الري والحصاد.', features: ['حالة كل قطعة أرض بنظرة واحدة', 'مهام اليوم للعمال مع علامة إنجاز', 'تسجيل ريّة جديدة بمدتها', 'يعمل دون شبكة ويزامن لاحقًا'] },
     { title: 'Gheit', category: 'Farm management', role: role.en, summary: 'A concept for running a farm: plots, today’s tasks and a log of irrigation and harvest.', features: ['The state of every plot at a glance', 'Today’s tasks for the crew with a done mark', 'Log an irrigation with its duration', 'Works offline and syncs later'] }),
 ]
 

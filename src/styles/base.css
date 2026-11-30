@@ -258,18 +258,6 @@ main:focus {
   margin-top: 0.4rem;
 }
 
-.ticks li::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.65em;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 2px;
-  background: var(--amber);
-  transform: rotate(45deg);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;

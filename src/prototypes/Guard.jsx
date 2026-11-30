@@ -41,9 +41,9 @@ export default function Guard({ lang, accent, name }) {
             <p><Glyph name="pin" /> {t('موقع تجريبي أ · بوابة 3', 'Sample site A · Gate 3')}</p>
           </Card>
           <Button onClick={() => setInside(!inside)} ghost={inside}>
-            {inside ? t('تسجيل انصراف', 'Check out') : t('تسجيل حضور', 'Check in')}
+            {inside ? t('تسجيل الانصراف', 'Check out') : t('تسجيل الحضور', 'Check in')}
           </Button>
-          {inside && <p className="px-note" role="status">{t('سُجّل حضورك 21:54', 'Checked in at 21:54')}</p>}
+          {inside && <p className="px-note" role="status">{t('تم تسجيل حضورك الساعة 21:54', 'Checked in at 21:54')}</p>}
           <Head>{t('النوبات القادمة', 'Coming up')}</Head>
           {week.map(([id, day, site, time]) => (
             <Row key={id} lead={<Glyph name="calendar" />} title={day} text={`${site} · ${time}`} onClick={() => nav.open(id)} />
@@ -57,7 +57,7 @@ export default function Guard({ lang, accent, name }) {
             <p>{opened[2]}</p>
           </Card>
           <Head>{t('تعليمات الموقع', 'Site instructions')}</Head>
-          <Row title={t('استلام الزي والجهاز', 'Collect uniform and radio')} text={t('من مشرف الوردية', 'From the shift lead')} />
+          <Row title={t('استلام الزي والجهاز', 'Collect uniform and radio')} text={t('من مشرف النوبة', 'From the shift lead')} />
           <Row title={t('تسجيل الزوار', 'Log visitors')} text={t('كل دخول وخروج', 'Every entry and exit')} />
         </>
       )}
