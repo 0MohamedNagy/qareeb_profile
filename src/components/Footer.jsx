@@ -1,11 +1,9 @@
 import { useContent } from '../content/context.js'
 import { shownSections } from '../lib/sections.js'
-import { brandOf } from '../lib/brands.js'
 import { NAV_ICONS } from '../lib/iconFor.js'
 import { webUrl } from '../lib/url.js'
 import Avatar from './Avatar.jsx'
 import Backdrop from './Backdrop.jsx'
-import BrandIcon from './BrandIcon.jsx'
 import Icon from './Icon.jsx'
 
 export default function Footer({ lang, home }) {
@@ -14,7 +12,6 @@ export default function Footer({ lang, home }) {
   const t = ui[lang]
   const to = (id) => (home ? `#${id}` : `/#${id}`)
   const elsewhere = [
-    webUrl(profile.github) && { href: profile.github, label: contact[lang].github, icon: <BrandIcon brand={brandOf('github')} /> },
     webUrl(profile.linkedin) && { href: profile.linkedin, label: contact[lang].linkedin, icon: <Icon name="network" /> },
     profile.email && { href: `mailto:${profile.email}`, label: contact[lang].email, icon: <Icon name="mail" /> },
   ].filter(Boolean)
@@ -34,7 +31,7 @@ export default function Footer({ lang, home }) {
           </ul>
         </nav>
         <div>
-          <p className="eyebrow"><span>{contact[lang].label}</span></p>
+          <p className="eyebrow"><span>{elsewhere.length ? contact[lang].label : projectsText[lang].label}</span></p>
           <ul>
             {elsewhere.map((link) => (
               <li key={link.href}>

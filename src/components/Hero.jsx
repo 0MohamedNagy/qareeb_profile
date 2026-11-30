@@ -29,8 +29,12 @@ export default function Hero({ lang }) {
             <span>{first}</span>{' '}
             {rest.length > 0 && <span className="outline">{rest.join(' ')}</span>}
           </h1>
+          <p className="hero__lead enter" style={{ '--d': 2 }}>
+            {t.headline && <strong>{t.headline} </strong>}
+            {t.lead}
+          </p>
           {shown.length > 0 && (
-            <ul className="hero__stats enter" style={{ '--d': 2 }}>
+            <ul className="hero__stats enter" style={{ '--d': 3 }}>
               {shown.map((stat, index) => (
                 <li key={index}>
                   <strong><bdi dir="ltr">{stat.value}</bdi></strong>
@@ -39,13 +43,9 @@ export default function Hero({ lang }) {
               ))}
             </ul>
           )}
-          <p className="hero__lead enter" style={{ '--d': 3 }}>
-            {t.headline && <strong>{t.headline} </strong>}
-            {t.lead}
-          </p>
           <div className="actions enter" style={{ '--d': 4 }}>
             {t.primary && (
-              <a className="button button--solid button--lead" href="#work">
+              <a className="button button--solid button--lead" href="#services">
                 {t.primary}<i aria-hidden="true"><Icon name="arrow" /></i>
               </a>
             )}

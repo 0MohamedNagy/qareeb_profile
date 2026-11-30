@@ -7,7 +7,7 @@ import { everyFrame } from './ticker.js'
 
 export const FINE = '(hover: hover) and (pointer: fine)'
 
-const ACTIVE = 'a[href], button, input, select, textarea, summary, label, .marquee__item'
+const ACTIVE = 'a[href], button, input, select, textarea, summary, label, .skillset li, .offers li'
 const MAGNET = '.button, .tool, .filters button'
 const TILT = '[data-tilt]'
 

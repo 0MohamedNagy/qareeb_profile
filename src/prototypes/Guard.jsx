@@ -24,7 +24,7 @@ export default function Guard({ lang, accent, name }) {
   ]
   const opened = week.find(([id]) => id === nav.detail)
 
-  const titles = { shift: t('نوبة اليوم', 'Today’s shift'), round: t('جولة المرور', 'Patrol round'), report: t('بلاغ جديد', 'New report') }
+  const titles = { shift: t('نوبة اليوم', 'Today’s shift'), round: t('الجولة التفقدية', 'Patrol round'), report: t('بلاغ جديد', 'New report') }
 
   return (
     <Phone lang={lang} accent={accent} name={name} nav={nav} title={opened ? opened[1] : titles[nav.tab]}
@@ -64,13 +64,13 @@ export default function Guard({ lang, accent, name }) {
       {nav.tab === 'round' && (
         <>
           <Card>
-            <p className="px-split"><b>{t('نقاط المرور', 'Checkpoints')}</b><span dir="ltr">{count} / {points.length}</span></p>
+            <p className="px-split"><b>{t('نقاط التفتيش', 'Checkpoints')}</b><span dir="ltr">{count} / {points.length}</span></p>
             <Meter value={count} max={points.length} label={t('تقدّم الجولة', 'Round progress')} />
           </Card>
           {points.map(([point, time], i) => (
             <Check key={point} title={point} text={time} checked={done[i]} onChange={(on) => setDone(done.map((old, n) => (n === i ? on : old)))} />
           ))}
-          {count === points.length && <p className="px-note" role="status">{t('الجولة اكتملت', 'Round complete')}</p>}
+          {count === points.length && <p className="px-note" role="status">{t('اكتملت الجولة', 'Round complete')}</p>}
         </>
       )}
       {nav.tab === 'report' && (sent ? (

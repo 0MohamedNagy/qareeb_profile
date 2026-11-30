@@ -15,6 +15,7 @@ import './styles/hero.css'
 import './styles/sections.css'
 import './styles/work.css'
 import './styles/effects.css'
+import './styles/contact.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

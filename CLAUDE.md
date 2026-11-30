@@ -1,7 +1,7 @@
 # Mohamed Nagy portfolio
 
 ## What this is (from the owner, 2026-11-30 02:46 — replaces every earlier product definition, brand and visual direction)
-- The personal portfolio of **محمد ناجي / Mohamed Nagy**, Senior Flutter Developer and mobile team lead at AmanX, previously at Wazin, 4+ years in mobile.
+- The personal portfolio of **محمد ناجي / Mohamed Nagy**, Senior Software Engineer (positioning, work history and years: see the latest owner feedback).
 - Arabic (RTL, default) and English (LTR) with a switch.
 - All text comes from `src/content/portfolio.js`. Do not add facts. Empty values render nothing.
 - This repo is public. Add nothing from private repositories or client work without the owner's approval.
@@ -36,3 +36,15 @@
 ## Owner feedback, 2026-11-30 12:56
 - Add icons throughout; the desktop design must react to the mouse; add background animation; fix copy problems.
 - Publish finished changes right away: the lead pushes to `main` after checks (this replaces the earlier "main only after approval").
+
+## Owner feedback, 2026-11-30 14:16
+- About must use its whole width, with organised creative content.
+- Skills: a static grid with clear icons; no marquee and no "pause motion" button.
+- Experience lists AmanX, Cartly (cartly.sa) and The Tailor Web Development (6th of October City), with logos. The Tailor is listed like any other company: never call it his first.
+- No GitHub link on the page; contact is a form that sends him a ticket.
+
+## Owner feedback, 2026-11-30 14:52 (overrides anything above that conflicts)
+- Present him as a Senior Software Engineer who can deliver mobile apps, websites, dashboards, backends and complete systems, in a company voice.
+- Current work, in parallel: AmanX (full-time, Senior Mobile Application Developer and Mobile Team Lead) and Cartly (part-time, Senior Mobile Application Developer). Say "Cartly", never "Wazin". Describe each job on its own.
+- Prefer not to mention years of experience.
+- Add real projects that have information and pictures, with demos.

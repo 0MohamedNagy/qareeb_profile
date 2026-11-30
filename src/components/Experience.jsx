@@ -6,20 +6,29 @@ import { clamp, onScrollFrame } from '../lib/motion.js'
 import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
 import Backdrop from './Backdrop.jsx'
 import Icon from './Icon.jsx'
-import Picture from './Picture.jsx'
 import { Eyebrow } from './SectionHead.jsx'
 
-/** A pinned title column beside role cards that stack; a dot follows the scroll down the line. */
+/** The company's logo, or its first letter when there is none or it does not load. */
+function Logo({ src, company = '' }) {
+  const [failed, setFailed] = useState('')
+  const url = imageUrl(src)
+  const letter = [...company.replace(/^the\s+/i, '')][0]
+  return (
+    <span className="job__tile" aria-hidden="true">
+      {url && failed !== url
+        ? <img src={url} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(url)} />
+        : letter}
+    </span>
+  )
+}
+
+/** A pinned title column beside the role cards; a dot follows the scroll down the line. */
 export default function Experience({ lang }) {
   const content = useContent()
-  const { experience, experienceText, stats } = content
+  const { experience, experienceText } = content
   const t = experienceText[lang]
   const list = useRef(null)
   const [active, setActive] = useState(0)
-  const numbers = [
-    stats[0]?.value && { icon: 'calendar', value: stats[0].value, label: stats[0][lang] },
-    experience.length > 0 && t.companies && { icon: 'building', value: String(experience.length), label: t.companies },
-  ].filter(Boolean)
 
   useEffect(() => {
     const el = list.current
@@ -39,16 +48,6 @@ export default function Experience({ lang }) {
         <div className="experience__side fit">
           <Eyebrow number={sectionNumber(content, 'experience')}>{t.label}</Eyebrow>
           <h2 id="experience-title" style={fit(t.title)}>{t.title}</h2>
-          {numbers.length > 0 && (
-            <dl className="minis">
-              {numbers.map((item, index) => (
-                <div key={index}>
-                  <dt><bdi dir="ltr">{item.value}</bdi></dt>
-                  <dd><Icon name={item.icon} />{item.label}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </div>
 
         <div className="timeline" ref={list}>
@@ -62,9 +61,7 @@ export default function Experience({ lang }) {
               return (
                 <li className="job" data-tilt="" key={i} data-active={i === active} style={{ '--i': i }}>
                   <div className="job__top">
-                    <span className="job__tile" aria-hidden="true">
-                      {imageUrl(job.logo) ? <Picture src={job.logo} /> : [...(job.company ?? '')][0]}
-                    </span>
+                    <Logo src={job.logo} company={job.company} />
                     <p className="job__chips">
                       {job.current && t.now && <span className="chip chip--now"><Icon name="clock" />{t.now}</span>}
                       {item.type && <span className="chip"><Icon name="briefcase" />{item.type}</span>}

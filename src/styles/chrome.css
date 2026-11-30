@@ -212,6 +212,21 @@
   flex: none;
 }
 
+@media (max-width: 24rem) {
+  .header .brand {
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+  }
+
+  .header .mark {
+    display: none;
+  }
+
+  .header__tools {
+    gap: 0.25rem;
+  }
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -231,8 +246,8 @@
 .tool {
   display: inline-grid;
   place-items: center;
-  min-width: 2.5rem;
-  height: 2.5rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
   padding: 0 0.5rem;
   border: 1px solid var(--line);
   border-radius: 99rem;
@@ -330,13 +345,15 @@
   }
 
   .nav a {
-    min-height: 2.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    justify-content: center;
     padding-inline: 0.6rem;
     border-radius: 99rem;
     font-family: var(--mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.125rem;
+    letter-spacing: 0.08rem;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -387,8 +404,8 @@
 .footer ul a {
   display: inline-flex;
   align-items: center;
-  min-width: 2rem;
-  min-height: 2.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   color: var(--muted);
   text-decoration: none;
   transition: color 0.2s;
@@ -477,4 +494,12 @@
   stroke: var(--amber);
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--p, 0));
+}
+
+/* The narrowest phones: a long name takes two lines instead of being cut. */
+@media (max-width: 21rem) {
+  .header .brand span {
+    line-height: 1.15;
+    white-space: normal;
+  }
 }

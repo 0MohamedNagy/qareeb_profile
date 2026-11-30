@@ -146,12 +146,11 @@ test('education and the new project fields are shaped safely', () => {
   for (const key of ['services', 'servicesText', 'process', 'processText']) assert.ok(!lib.SECTION_KEYS.includes(key))
 })
 
-test('an emptied education list stays empty; placeholders are marked', () => {
+test('an emptied education list stays empty; the bundled study is real and complete', () => {
   assert.deepEqual(lib.mergeContent({ education: [] }).education, [])
   for (const study of portfolio.education) {
-    assert.equal(study.example, true)
-    assert.match(study.en.degree, /^Example/)
-    assert.match(study.ar.degree, /^مثال/)
+    assert.equal(study.example, false)
+    for (const lang of ['ar', 'en']) assert.ok(study[lang].degree && study[lang].school && study[lang].years)
   }
 })
 

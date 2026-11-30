@@ -59,7 +59,7 @@ Remove an admin: `delete from public.admins where user_id = '...';` (immediate).
 | `educationText` | `{ ar: { label, title, lead, example }, en }` (`example` is the badge word) | التعليم |
 | `experience` | `[{ company, current, url, logo, ar: { type, role, about, points: [''] }, en }]` | الخبرة |
 | `experienceText` | `{ ar: { label, title, now, companies }, en }` | الخبرة |
-| `contact` | `{ ar: { ..., availability }, en }`; the availability badge shows only when filled in | التواصل |
+| `contact` | `{ ar: { ..., availability, next: { title, one, two, three }, form: { ... } }, en }`; the availability badge shows only when filled in, an empty `next` step is hidden, an empty `form` text falls back to the default | التواصل |
 | `skills` | `[{ group: { ar, en }, items: ['Dart' or { name, icon }] }]` | المهارات |
 | `projectsText` | `{ showSamples: true, ar: {...}, en }`: section, list page and case study wording, including the `concept` badge | المشاريع |
 
@@ -164,3 +164,28 @@ psql -v ON_ERROR_STOP=1 -f supabase/tests/cms.test.sql   # rolls itself back
 - **Front end:** call `loadContent()` and provide the result through `ContentContext`; build the dashboard on the calls above.
 - **Known limits:** replaced files stay in the bucket (delete in Storage); no edit history; two open dashboards overwrite each other (last save wins); no reset-to-default call (delete the row in the SQL Editor); no password reset or MFA screens.
 - **Open questions:** should an empty published list show nothing instead of the defaults? Is a "remove file" action needed?
+
+## Contact tickets
+The contact section is a form. Each message becomes a row in `public.contact_tickets` with a random ticket id such as `T-3F9A0C71BD`. Nobody is emailed or notified: check the dashboard.
+
+Files: `supabase/migrations/20261130030000_contact_tickets.sql`, `src/lib/tickets.js` (form), `src/admin/Messages.jsx`, `supabase/tests/contact_tickets.test.sql`.
+
+**Apply (once, after the CMS migration):**
+1. SQL Editor: `select to_regclass('public.contact_tickets');` must be `null`.
+2. Paste the whole `20261130030000_contact_tickets.sql` and run it once (not `supabase db push`, see above). Until then the form says that messages cannot be received.
+3. Send one message from the site, read it in the dashboard, then delete it.
+
+**Read:** `/admin`, tab «الرسائل»: newest first (200 at a time, with a button for older ones), mark read or closed, reply through the email link, delete. Or in the SQL Editor:
+```sql
+select ticket, created_at, status, topic, name, email, message from public.contact_tickets order by created_at desc;
+```
+
+**Access:** visitors have no table access. They can only call `submit_ticket(p_name, p_email, p_topic, p_message, p_lang, p_website)`, which returns the ticket id. Admins read, delete and change `status` (`new`, `read`, `closed`); nobody inserts or rewrites messages through the API.
+
+**Errors:** `22023` (message: the refused field, or `rejected` for a filled honeypot `p_website`), `PT429` (HTTP 429, rate limit).
+
+**Limits** (constants at the top of the function): per sender, 3 per email address per hour, 5 per hour and 15 per day; 60 in total per hour and 300 in total per day; name 2 to 80 characters, message 10 to 2000, ASCII email addresses without `? & # % =` and similar. A sender is the `cf-connecting-ip` request header (one `/64` for IPv6), stored only as a salted SHA-256 hash in `sender_hash`; the salt is in `private.contact_salt`. There is no CAPTCHA, so someone with many addresses can still use up the global caps until the window passes. Counts come from stored rows, so deleting messages frees room. Messages hold personal data: delete the ones you no longer need.
+
+**Check after applying:** send one message from the site, then `select sender_hash is not null from public.contact_tickets order by number desc limit 1;` should be `true`. If it is `false`, the header does not arrive and only the email and global limits apply.
+
+**Local test** (fresh database): run `setup_supabase_roles.sql`, `cms_stubs.sql`, both migrations above, then `psql -v ON_ERROR_STOP=1 -f supabase/tests/contact_tickets.test.sql` (rolls itself back).

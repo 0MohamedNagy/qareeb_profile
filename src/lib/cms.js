@@ -14,9 +14,11 @@ export const REQUEST_TIMEOUT_MS = 15000
 export const PUBLIC_TIMEOUT_MS = 8000
 export const UPLOAD_TIMEOUT_MS = 60000
 const REFRESH_MARGIN_MS = 60000
+export const TICKET_STATUSES = ['new', 'read', 'closed']
+export const TICKETS_LIMIT = 200
 
 const env = import.meta.env ?? {}
-const DEFAULT_CONFIG = { url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_ANON_KEY }
+export const DEFAULT_CONFIG = { url: env.VITE_SUPABASE_URL, key: env.VITE_SUPABASE_ANON_KEY }
 
 const text = (value) => String(value ?? '').trim()
 
@@ -35,18 +37,18 @@ export function isConfigured({ url, key } = DEFAULT_CONFIG) {
   return /^https?:\/\/\S+$/.test(text(url)) && text(key) !== '' && !isSecretKey(text(key))
 }
 
-const baseUrl = (config) => text(config.url).replace(/\/+$/, '')
+export const baseUrl = (config) => text(config.url).replace(/\/+$/, '')
 
 // `token` is the signed-in user's access token. Without it the request is anonymous;
 // legacy anon keys are JWTs and also go in Authorization, publishable keys do not.
-function apiHeaders(config, token) {
+export function apiHeaders(config, token) {
   const key = text(config.key)
   const bearer = token || (key.startsWith('eyJ') ? key : '')
   return bearer ? { apikey: key, Authorization: `Bearer ${bearer}` } : { apikey: key }
 }
 
 // Resolves to { ok, status, body } or null when the request did not complete.
-async function send(fetchImpl, url, init, timeoutMs) {
+export async function send(fetchImpl, url, init, timeoutMs) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
@@ -232,6 +234,13 @@ const toProject = (row) => ({
   id: row.id, position: row.position, published: row.published, data: row.data,
   createdAt: row.created_at, updatedAt: row.updated_at,
 })
+
+const toTicket = (row) => ({
+  number: row.number, ticket: row.ticket, name: row.name, email: row.email, topic: row.topic,
+  message: row.message, lang: row.lang, status: row.status, createdAt: row.created_at,
+})
+
+const isTicketNumber = (value) => Number.isSafeInteger(value) && value > 0
 
 function randomId() {
   // randomUUID exists only on https and localhost; getRandomValues works everywhere.
@@ -502,6 +511,33 @@ export function createCms({
     return error.status === 'invalid' ? invalid('ids', 'rejected') : error
   }
 
+  // Contact tickets (visitors create them through src/lib/tickets.js). Newest first.
+  // One page of TICKETS_LIMIT; offset skips the newer ones already loaded.
+  async function listTickets(offset = 0) {
+    const skip = Number.isSafeInteger(offset) && offset > 0 ? `&offset=${offset}` : ''
+    const result = await rows(`contact_tickets?select=*&order=created_at.desc,number.desc&limit=${TICKETS_LIMIT}${skip}`)
+    return result.error ?? ok(result.list.map(toTicket))
+  }
+
+  async function setTicketStatus(number, status) {
+    if (!isConfigured(config)) return fail('not_configured')
+    if (!isTicketNumber(number)) return invalid('number', 'format')
+    if (!TICKET_STATUSES.includes(status)) return invalid('status', 'unknown')
+    const result = await rows(`contact_tickets?number=eq.${number}`, {
+      method: 'PATCH', payload: { status }, prefer: 'return=representation',
+    })
+    if (result.error) return result.error
+    return result.list[0] ? ok(toTicket(result.list[0])) : noRows()
+  }
+
+  async function deleteTicket(number) {
+    if (!isConfigured(config)) return fail('not_configured')
+    if (!isTicketNumber(number)) return invalid('number', 'format')
+    const result = await rows(`contact_tickets?number=eq.${number}`, { method: 'DELETE', prefer: 'return=representation' })
+    if (result.error) return result.error
+    return result.list[0] ? ok({ number }) : noRows()
+  }
+
   // file: a File or Blob. Every upload gets a new name, so public URLs can be cached for long.
   async function uploadMedia(file) {
     if (!isConfigured(config)) return fail('not_configured')
@@ -536,6 +572,9 @@ export function createCms({
     deleteProject,
     reorderProjects,
     uploadMedia,
+    listTickets,
+    setTicketStatus,
+    deleteTicket,
   }
 }
 
@@ -544,4 +583,5 @@ export const cms = createCms()
 export const {
   signIn, signOut, refreshSession, getSession, onAuthChange, isAdmin, getAll, saveSection,
   createProject, updateProject, deleteProject, reorderProjects, uploadMedia,
+  listTickets, setTicketStatus, deleteTicket,
 } = cms

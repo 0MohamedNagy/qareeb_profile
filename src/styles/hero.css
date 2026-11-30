@@ -69,7 +69,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem clamp(0.75rem, 1.7vw, 1.5rem);
-  margin-top: clamp(0.75rem, 2.2svh, 1.75rem);
+  margin-bottom: clamp(1.25rem, 3svh, 2rem);
 }
 
 .hero__stats li {
@@ -95,7 +95,7 @@
 .hero__stats span {
   max-width: 12em;
   color: var(--muted);
-  font-size: clamp(0.75rem, 0.833vw, 0.9375rem);
+  font-size: clamp(0.8125rem, 0.833vw, 0.9375rem);
   line-height: 1.5;
 }
 
@@ -129,7 +129,7 @@
 
 .hero__lead {
   max-width: 34em;
-  margin-block: clamp(1rem, 2.4svh, 1.75rem) clamp(1.25rem, 3svh, 2rem);
+  margin-block: clamp(0.75rem, 2.2svh, 1.5rem) clamp(1rem, 2.4svh, 1.5rem);
   color: var(--muted);
   font-size: var(--text);
   line-height: 1.8;
@@ -513,5 +513,24 @@
 @media (max-width: 30rem) {
   :lang(en) .hero .eyebrow {
     letter-spacing: 0.12rem;
+  }
+}
+
+/* Phones: a smaller portrait, so the buttons are on the first screen. */
+@media (max-width: 30rem) {
+  .hero {
+    padding-top: 5rem;
+  }
+
+  .hero__grid {
+    row-gap: 0.75rem;
+  }
+
+  .hero__visual {
+    --w: min(50vw, 26svh);
+  }
+
+  .hero__lead {
+    line-height: 1.65;
   }
 }

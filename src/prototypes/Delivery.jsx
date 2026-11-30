@@ -85,7 +85,7 @@ export default function Delivery({ lang, accent, name }) {
             <p>{opened.where}</p>
             <p className="px-split"><span>{t('المطلوب تحصيله', 'To collect')}</span><b>{money(opened.cash)}</b></p>
           </Card>
-          <Head>{t('رمز الاستلام (اضغط على أي 4 أرقام)', 'Delivery code (tap any 4 digits)')}</Head>
+          <Head>{t('رمز الاستلام (للتجربة: أدخل أي 4 أرقام)', 'Delivery code (demo: enter any 4 digits)')}</Head>
           <p className="px-code" dir="ltr" aria-live="polite">{[0, 1, 2, 3].map((i) => <span key={i}>{code[i] ?? ''}</span>)}</p>
           <div className="px-keys" dir="ltr">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => (

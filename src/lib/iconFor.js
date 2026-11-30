@@ -7,12 +7,20 @@ const pick = (rules, fallback) => (...texts) => {
 export const skillIcon = pick([
   ['branch', /^git$/],
   ['layers', /architecture|solid|mvvm|mvc|pattern/],
-  ['state', /bloc|cubit|provider|riverpod|redux|getx|mobx|state/],
-  ['box', /get_?it|injectable|package|modular/],
+  ['blocks', /\bbloc\b/],
+  ['box', /cubit/],
+  ['drop', /riverpod/],
+  ['share', /provider/],
+  ['target', /get_?it|injectable/],
+  ['state', /redux|getx|mobx|state/],
+  ['box', /package|modular/],
   ['swap', /\bdio\b|\bhttp|socket/],
   ['plug', /api|rest|integration/],
-  ['database', /hive|sql|database|storage|realm|isar|drift|cache/],
+  ['hexagon', /\bhive\b/],
+  ['database', /sql|database|storage|realm|isar|drift|cache/],
   ['bell', /notification|push|fcm/],
+  ['chat', /chat|messag/],
+  ['globe', /location|geofenc|gps/],
   ['test', /test|qa/],
   ['loop', /ci\s*\/?\s*cd|pipeline|devops|release|deploy/],
   ['store', /store|publish/],
@@ -54,4 +62,4 @@ export const studyIcon = pick([
   ['book', /train|program|bootcamp|تدريب|برنامج/],
 ], 'cap')
 
-export const NAV_ICONS = { about: 'user', work: 'grid', education: 'cap', experience: 'briefcase', skills: 'code', contact: 'mail' }
+export const NAV_ICONS = { about: 'user', services: 'layers', work: 'grid', education: 'cap', experience: 'briefcase', skills: 'code', contact: 'mail' }

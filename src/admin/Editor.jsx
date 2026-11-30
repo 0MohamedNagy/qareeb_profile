@@ -49,7 +49,7 @@ export default function Editor({ initial, theme, onTheme, onSignOut }) {
   }, [unsaved])
 
   const panel = PANELS.find((item) => item.id === tab)
-  const { Form } = panel
+  const { Form, Page } = panel
   const dirty = panel.keys.some(changed)
 
   const section = (key) =>
@@ -119,7 +119,8 @@ export default function Editor({ initial, theme, onTheme, onSignOut }) {
           <h1 ref={heading} tabIndex={-1}>{S.tabs[panel.id]}</h1>
           {editing && <ProjectEditor projects={projects} />}
           {panel.id === 'projects' && !editing && <ProjectList projects={projects} />}
-          {!editing && (
+          {Page && <Page />}
+          {!editing && Form && (
             <>
               <fieldset disabled={saving === panel.id}>
                 <Form key={panel.id} section={section} />

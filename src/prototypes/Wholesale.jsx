@@ -13,7 +13,7 @@ export default function Wholesale({ lang, accent, name }) {
   const [placed, setPlaced] = useState(null)
   const goods = [
     { id: 'oil', group: 'food', name: t('زيت 1 لتر', 'Oil, 1 L'), pack: t('كرتونة 12', 'Carton of 12'), price: 840 },
-    { id: 'rice', group: 'food', name: t('أرز 1 كجم', 'Rice, 1 kg'), pack: t('عبوة 10', 'Sack of 10'), price: 310 },
+    { id: 'rice', group: 'food', name: t('أرز 1 كجم', 'Rice, 1 kg'), pack: t('عبوة 10', 'Pack of 10'), price: 310 },
     { id: 'water', group: 'drink', name: t('مياه 1.5 لتر', 'Water, 1.5 L'), pack: t('كرتونة 12', 'Carton of 12'), price: 96 },
     { id: 'juice', group: 'drink', name: t('عصير 250 مل', 'Juice, 250 ml'), pack: t('كرتونة 27', 'Carton of 27'), price: 189 },
     { id: 'soap', group: 'care', name: t('صابون', 'Soap bars'), pack: t('كرتونة 48', 'Carton of 48'), price: 520 },
@@ -41,7 +41,7 @@ export default function Wholesale({ lang, accent, name }) {
       {nav.tab === 'shop' && (
         <>
           <Chips label={t('الأقسام', 'Categories')} value={group} onChange={setGroup}
-            options={[['all', t('الكل', 'All')], ['food', t('بقالة', 'Grocery')], ['drink', t('مشروبات', 'Drinks')], ['care', t('منظفات', 'Care')]]} />
+            options={[['all', t('الكل', 'All')], ['food', t('بقالة', 'Grocery')], ['drink', t('مشروبات', 'Drinks')], ['care', t('منظفات', 'Cleaning')]]} />
           {goods.filter((item) => group === 'all' || item.group === group).map((item) => (
             <div className="px-product" key={item.id}>
               <span className={`px-product__art px-product__art--${item.group}`} aria-hidden="true" />

@@ -15,7 +15,7 @@ export default function Salon({ lang, accent, name }) {
     { id: 'cut', name: t('قص وتصفيف', 'Cut and style'), mins: 45, price: 180 },
     { id: 'color', name: t('صبغة', 'Colour'), mins: 90, price: 450 },
     { id: 'care', name: t('عناية بالبشرة', 'Skin care'), mins: 60, price: 300 },
-    { id: 'nails', name: t('أظافر', 'Nails'), mins: 40, price: 150 },
+    { id: 'nails', name: t('العناية بالأظافر', 'Nails'), mins: 40, price: 150 },
   ]
   const people = [['a', t('المختص أ', 'Specialist A')], ['b', t('المختص ب', 'Specialist B')]]
   const days = [['sat', t('السبت', 'Sat')], ['sun', t('الأحد', 'Sun')], ['mon', t('الاثنين', 'Mon')]]
@@ -62,7 +62,7 @@ export default function Salon({ lang, accent, name }) {
               <button key={slot} type="button" aria-pressed={time === slot} onClick={() => setTime(slot)}>{slot}</button>
             ))}
           </div>
-          <Button disabled={!time} onClick={() => nav.open('summary')}>{t('متابعة', 'Continue')}</Button>
+          <Button disabled={!time} onClick={() => nav.open('summary')}>{t('التالي', 'Continue')}</Button>
         </>
       )}
       {summary && (

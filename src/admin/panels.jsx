@@ -26,7 +26,6 @@ export function Profile({ section }) {
       </Group>
       <Group>
         <p className="field__hint">{f.optional}</p>
-        <Field label={f.github} field={profile.at('github')} type="url" />
         <Field label={f.email} field={profile.at('email')} type="email" />
         <Field label={f.linkedin} field={profile.at('linkedin')} type="url" />
       </Group>
@@ -172,7 +171,7 @@ export function Skills({ section }) {
   return (
     <>
       <Group title={f.sectionTexts}>
-        <Texts root={section('skillsText')} items={[['label', f.label], ['title', f.title]]} />
+        <Texts root={section('skillsText')} items={[['label', f.label], ['title', f.title], ['lead', f.lead]]} />
       </Group>
       <Group>
         <List title={f.groups} noun={f.group} lists={[section('skills')]} blank={{ group: { ar: '', en: '' }, items: [] }} level={2}>
@@ -215,12 +214,33 @@ export function ProjectTexts({ section }) {
   )
 }
 
+// Paths inside contact.ar / contact.en. A third value marks a long text.
+const CONTACT_GROUPS = [
+  ['contactHead', [['label', 'label'], ['title', 'title'], ['accent', 'accent'], ['availability', 'availability'], ['note', 'note', true], ['email', 'emailLabel'], ['linkedin', 'linkedinLabel']]],
+  ['contactNext', [['next.title', 'title'], ['next.one', 'step1', true], ['next.two', 'step2', true], ['next.three', 'step3', true]]],
+  ['contactForm', ['title', 'name', 'email', 'topic', 'message', 'messageHint', 'tooLong', 'send', 'sending'].map((k) => [`form.${k}`, k])
+    .concat(['app', 'job', 'other'].map((k) => [`form.topics.${k}`, k]))],
+  ['contactErrors', ['nameRequired', 'nameShort', 'nameLong', 'emailRequired', 'emailInvalid', 'topicRequired', 'messageRequired', 'messageShort', 'messageLong'].map((k) => [`form.errors.${k}`, k])
+    .concat(['network', 'rate_limited', 'not_set_up', 'server'].map((k) => [`form.fail.${k}`, k, true]))],
+  ['contactSuccess', ['title', 'text', 'ticket', 'again'].map((k) => [`form.success.${k}`, k])],
+]
+
 export function Contact({ section }) {
-  return (
-    <Group>
-      <Texts root={section('contact')} items={[['label', f.label], ['title', f.title], ['accent', f.accent], ['availability', f.availability], ['note', f.note, true], ['github', f.githubLabel], ['email', f.emailLabel], ['copy', f.copy], ['copied', f.copied], ['linkedin', f.linkedinLabel]]} />
-    </Group>
-  )
+  const contact = section('contact')
+  const at = (lang, path) => path.split('.').reduce((field, key) => field.at(key), contact.at(lang))
+  return CONTACT_GROUPS.map(([group, items], index) => {
+    const fields = items.map(([path, label, multiline]) => (
+      <Both key={path} label={f.contactText[label] ?? f[label]} multiline={multiline} ar={at('ar', path)} en={at('en', path)} />
+    ))
+    if (index === 0) return <Group key={group}>{fields}</Group>
+    return (
+      <details className="block" key={group}>
+        <summary>{f[group]}</summary>
+        <p className="field__hint">{f.contactHint}</p>
+        {fields}
+      </details>
+    )
+  })
 }
 
 export function Interface({ section }) {

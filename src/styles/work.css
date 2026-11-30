@@ -100,8 +100,8 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 28% 0 0;
-  background: linear-gradient(transparent, rgb(4 7 20 / 0.82) 42%, rgb(4 7 20 / 0.96));
+  inset: 48% 0 0;
+  background: linear-gradient(transparent, rgb(4 7 20 / 0.85) 45%, rgb(4 7 20 / 0.96));
 }
 
 .card__top {
@@ -402,7 +402,7 @@
 }
 
 .filters button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.25rem 1rem;
   border: 1px solid var(--line);
   border-radius: 99rem;
@@ -637,14 +637,20 @@
   }
 
   .case__demo {
-    position: sticky;
-    top: 4.75rem;
     align-self: start;
   }
 }
 
+/* Pinned only where there is height for the whole phone; shorter screens scroll it normally. */
+@media (min-width: 52rem) and (min-height: 40rem) {
+  .case__demo {
+    position: sticky;
+    top: 4.75rem;
+  }
+}
+
 /* Short laptop screens: keep the whole phone in view. */
-@media (min-width: 52rem) and (max-height: 44rem) {
+@media (min-width: 52rem) and (min-height: 40rem) and (max-height: 44rem) {
   .case__stage {
     padding-block: 0.5rem;
   }
@@ -712,4 +718,12 @@
 
 .related__head h2 {
   font-size: var(--step-title);
+}
+
+/* Landscape phones: a smaller prototype, so its screen and tabs show together. */
+@media (min-width: 40rem) and (max-height: 32rem) {
+  .case__stage .px,
+  .case__stage .shot {
+    zoom: 0.6;
+  }
 }

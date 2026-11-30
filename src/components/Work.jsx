@@ -2,25 +2,17 @@ import { useContent } from '../content/context.js'
 import { useReveal } from '../lib/motion.js'
 import { listProjects } from '../lib/projects.js'
 import { sectionNumber } from '../lib/sections.js'
-import { webUrl } from '../lib/url.js'
-import { brandOf } from '../lib/brands.js'
 import Backdrop from './Backdrop.jsx'
-import BrandIcon from './BrandIcon.jsx'
 import Icon from './Icon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import SectionHead from './SectionHead.jsx'
 
 /** Shown while there is nothing to list. */
 function Empty({ lang }) {
-  const { contact, profile, projectsText } = useContent()
+  const { projectsText } = useContent()
   return (
     <div className="empty">
       <p>{projectsText[lang].empty}</p>
-      {webUrl(profile.github) && (
-        <a className="button" href={profile.github} target="_blank" rel="noreferrer">
-          <BrandIcon brand={brandOf('github')} />{contact[lang].github}<Icon name="out" />
-        </a>
-      )}
     </div>
   )
 }

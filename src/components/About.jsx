@@ -6,6 +6,7 @@ import { clamp, onScrollFrame, useReducedMotion, useReveal } from '../lib/motion
 import { factIcon, pointIcon } from '../lib/iconFor.js'
 import { imageUrl } from '../lib/url.js'
 import Backdrop from './Backdrop.jsx'
+import CodeCard from './CodeCard.jsx'
 import Icon from './Icon.jsx'
 import Picture from './Picture.jsx'
 import { Eyebrow } from './SectionHead.jsx'
@@ -17,6 +18,7 @@ export default function About({ lang }) {
   const lines = useRef(null)
   const numbers = useReveal()
   const body = useReveal()
+  const cards = useReveal()
   const still = useReducedMotion()
   const title = t.title.filter(Boolean)
   const facts = (t.facts ?? []).filter((fact) => fact.value)
@@ -42,40 +44,47 @@ export default function About({ lang }) {
   return (
     <section className="section about tone-b backdrop-host" id="about" aria-labelledby="about-title">
       <Backdrop variant="shapes" />
-      <div className="wrap fit">
-        <Eyebrow number={sectionNumber(content, 'about')}>{t.label}</Eyebrow>
-        <h2 id="about-title" className="giant" ref={lines} style={fit(...title)}>
-          {title.map((line, index) => <span key={index}>{line} </span>)}
-        </h2>
-
-        <div className="about__grid">
-          {facts.length > 0 && (
-            <dl className="numbers reveal" ref={numbers}>
-              {facts.map((fact, index) => (
-                <div key={index}>
-                  <dt style={fit(fact.value)}><bdi>{fact.value}</bdi></dt>
-                  <dd><Icon name={factIcon(fact.label)} />{fact.label}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          <div className="about__body reveal" ref={body}>
-            {t.body.filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            {points.length > 0 && (
-              <ul className="points">
-                {points.map((point, index) => (
-                  <li key={index}>
-                    {imageUrl(point.icon)
-                      ? <Picture className="point__icon" src={point.icon} />
-                      : <Icon className="point__icon point__icon--line" name={pointIcon(point.title, point.text)} />}
-                    {point.title && <h3>{point.title}</h3>}
-                    {point.text && <p>{point.text}</p>}
-                  </li>
-                ))}
-              </ul>
-            )}
+      <div className="wrap">
+        <div className="about__top">
+          <div className="about__intro fit">
+            <Eyebrow number={sectionNumber(content, 'about')}>{t.label}</Eyebrow>
+            <h2 id="about-title" className="giant" ref={lines} style={fit(...title)}>
+              {title.map((line, index) => <span key={index}>{line} </span>)}
+            </h2>
+          </div>
+          <div className="about__story reveal" ref={body}>
+            <div className="about__body">
+              {t.body.filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
+            <CodeCard />
           </div>
         </div>
+
+        {facts.length > 0 && (
+          <dl className="facts reveal" ref={numbers}>
+            {facts.map((fact, index) => (
+              <div className="facts__card" data-tilt="" key={index} style={{ '--i': index }}>
+                <dt style={fit(fact.value)}><bdi>{fact.value}</bdi></dt>
+                <dd><Icon name={factIcon(fact.label)} />{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {points.length > 0 && (
+          <ul className="points reveal" ref={cards}>
+            {points.map((point, index) => (
+              <li data-tilt="" key={index} style={{ '--i': index }}>
+                <span className="points__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                {imageUrl(point.icon)
+                  ? <Picture className="point__icon" src={point.icon} />
+                  : <Icon className="point__icon point__icon--line" name={pointIcon(point.title, point.text)} />}
+                {point.title && <h3>{point.title}</h3>}
+                {point.text && <p>{point.text}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )

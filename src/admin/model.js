@@ -86,7 +86,7 @@ export const badUrl = (value) => Boolean(value?.trim()) && !webUrl(value.trim())
 export const badEmail = (value) => Boolean(value?.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
 
 export function sectionIsValid(key, data) {
-  if (key === 'profile') return !badUrl(data.github) && !badUrl(data.linkedin) && !badEmail(data.email)
+  if (key === 'profile') return !badUrl(data.linkedin) && !badEmail(data.email)
   if (key === 'experience') return data.every((job) => !badUrl(job.url))
   return true
 }

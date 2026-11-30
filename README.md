@@ -48,7 +48,7 @@ Optional fields:
 Images must be `https://`, `http://`, `data:image/` or a path starting with `/`; links must be
 `http(s)`. Anything else is ignored.
 
-`index.html` repeats the Arabic title, description and GitHub link for search engines, link previews
+`index.html` repeats the Arabic title and description for search engines, link previews
 and visitors without JavaScript. Update it when those change.
 
 The page shows `portfolio.js` at once, then swaps in anything saved from the dashboard (`src/Root.jsx`).
@@ -63,6 +63,9 @@ there is no sign-up. The database rules, not the interface, decide who may write
 - Each tab saves on its own; unsaved changes are marked and the browser warns before leaving.
 - New projects start as drafts. Publishing needs a title in both languages.
 
+The contact section is a form that stores each message as a ticket, read in the dashboard (see
+"Contact tickets" in `docs/team/13-cms.md`).
+
 ## Pages
 
 `/`, `/projects` and `/projects/<slug>`. `src/lib/router.js` handles links, back/forward and scroll
@@ -74,7 +77,7 @@ preview servers already do). Add any new route in both places.
 Each large one is a separate chunk, requested only where it is used (sizes are gzipped).
 
 - `react`, `react-dom`
-- `simple-icons`: the real brand marks (Flutter, Dart, Firebase and others) on the skills, contact and
+- `simple-icons`: the real brand marks (Flutter, Dart, Firebase and others) on the skills and
   stack items, rather than redrawn or copied logos. Only the marks imported in `src/lib/brands.js` are
   bundled. The package is CC0 1.0; marks it lists under another licence (Android, Git) are not used.
   Every mark remains a trademark of its owner and is shown only to name that technology.
@@ -102,7 +105,7 @@ With a mouse (and no reduced motion) there is also a cursor ring, magnetic butto
 spotlight per section and parallax on the first screen; the native cursor stays. Touch screens get
 lighter backgrounds and none of the mouse effects.
 
-Reduced motion turns off the entrance, smooth scrolling, marquees and every transition; the education
+Reduced motion turns off the entrance, smooth scrolling and every transition; the education
 panels become a vertical stack (also on screens shorter than 34rem) and the wireframe and section backgrounds
 are still frames.
 
@@ -115,7 +118,7 @@ are still frames.
 - `src/content/` text and the content context
 - `src/lib/` routing, motion, smooth scrolling, mouse effects, canvas drawings, icons, heading fit, language and theme, URL checks
 - `src/styles/` `tokens.css` (colours, type scale, spacing), `base.css`, `chrome.css`, `hero.css`,
-  `sections.css`, `work.css`, `effects.css`
+  `sections.css`, `contact.css`, `work.css`, `effects.css`
 - `public/` icons, portrait, share image, `robots.txt`, `sitemap.xml`, `404.html` and the pre-paint script
 
 `src/lib/registrations.js`, `src/lib/requests.js` (imported by a test in `supabase/`) and the older

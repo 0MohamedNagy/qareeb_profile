@@ -20,7 +20,7 @@ export default function Farm({ lang, accent, name }) {
   const thirsty = (plot) => plot.dry && !watered.some((w) => w.plot === plot.id)
   const opened = plots.find((plot) => plot.id === nav.detail)
   const label = (plot) => `${t('قطعة', 'Plot')} ${plot.id} · ${plot.crop}`
-  const titles = { plots: t('القطع', 'Plots'), tasks: t('مهام اليوم', 'Today’s tasks'), log: t('السجل', 'Log') }
+  const titles = { plots: t('قطع الأرض', 'Plots'), tasks: t('مهام اليوم', 'Today’s tasks'), log: t('السجل', 'Log') }
 
   const irrigate = () => {
     setWatered((old) => [{ plot: opened.id, minutes }, ...old])
@@ -31,7 +31,7 @@ export default function Farm({ lang, accent, name }) {
     <Phone lang={lang} accent={accent} name={name} nav={nav} title={opened ? label(opened) : titles[nav.tab]}
       subtitle={t('مزرعة تجريبية', 'Sample farm')}
       tabs={[
-        { id: 'plots', icon: 'grid', label: t('القطع', 'Plots') },
+        { id: 'plots', icon: 'grid', label: t('قطع الأرض', 'Plots') },
         { id: 'tasks', icon: 'list', label: t('المهام', 'Tasks'), badge: done.filter((d) => !d).length },
         { id: 'log', icon: 'drop', label: t('السجل', 'Log'), badge: pending },
       ]}>
@@ -42,7 +42,7 @@ export default function Farm({ lang, accent, name }) {
               <button key={plot.id} type="button" data-dry={thirsty(plot)} onClick={() => nav.open(plot.id)}>
                 <b>{plot.crop}</b>
                 <small>{t('قطعة', 'Plot')} {plot.id}</small>
-                <small>{t(`المساحة بالفدان: ${plot.area}`, `${plot.area} ac`)}</small>
+                <small>{t(`المساحة بالفدان: ${plot.area}`, `${plot.area} fed.`)}</small>
                 <span>{thirsty(plot) ? t('تحتاج إلى ري', 'Needs water') : t('بحالة جيدة', 'Fine')}</span>
               </button>
             ))}
@@ -55,7 +55,7 @@ export default function Farm({ lang, accent, name }) {
           <Card tone="solid">
             <Tag>{thirsty(opened) ? t('تحتاج إلى ري', 'Needs water') : t('بحالة جيدة', 'Fine')}</Tag>
             <p className="px-big">{opened.crop}</p>
-            <p>{t(`المساحة بالفدان: ${opened.area}`, `${opened.area} ${opened.area === 1 ? 'acre' : 'acres'}`)}</p>
+            <p>{t(`المساحة بالفدان: ${opened.area}`, `${opened.area} ${opened.area === 1 ? 'feddan' : 'feddans'}`)}</p>
           </Card>
           <Row title={t('مدة الري (دقيقة)', 'Minutes')} end={<Stepper label={t('المدة', 'Duration')} value={minutes} min={10} max={90} step={5} onChange={setMinutes} />} />
           <Button onClick={irrigate}>{t('سجّل الريّة', 'Log irrigation')}</Button>
