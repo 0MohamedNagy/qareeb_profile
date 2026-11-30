@@ -1,0 +1,504 @@
+/* Dashboard. Colours come from tokens.css, shared controls from base.css and chrome.css. */
+.admin {
+  --danger: #a8231c;
+  min-height: 100svh;
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+:root[data-theme='dark'] .admin {
+  --danger: #ff9b92;
+}
+
+.admin h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+}
+
+.admin h2 {
+  font-size: 1.25rem;
+}
+
+.admin h3 {
+  font-size: 1.05rem;
+}
+
+.admin button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.admin .button:disabled:hover {
+  background: transparent;
+  color: var(--fg);
+}
+
+.admin .button--solid:disabled:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.admin .button--solid:not(:disabled):hover {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.admin .button--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.admin .button--danger:not(:disabled):hover {
+  background: var(--danger);
+  color: var(--bg);
+}
+
+.tool--danger {
+  color: var(--danger);
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.topbar .brand {
+  margin-inline-end: auto;
+}
+
+.gate {
+  display: grid;
+  justify-items: center;
+  padding: 3rem 1rem;
+}
+
+.signin {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 28rem);
+}
+
+.gate > .signin {
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+/* Phones: a row of tabs that scrolls inside itself. */
+.tabs-nav {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.tabs-nav ul {
+  display: flex;
+  gap: 0.35rem;
+  width: max-content;
+  padding: 0.5rem 1rem;
+}
+
+.tabs-nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 99rem;
+  background: transparent;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tabs-nav button[aria-current] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.dot-dirty {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 1.25rem 1rem 0;
+}
+
+.admin fieldset {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.block {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+details.block {
+  display: block;
+}
+
+details.block > * + * {
+  margin-top: 1rem;
+}
+
+.block summary {
+  min-height: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.block__head h2 {
+  margin-inline-end: auto;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.field > label,
+.field__label {
+  font-size: var(--step-small);
+  font-weight: 700;
+}
+
+.field input:not([type='checkbox']),
+.field textarea {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--dim);
+  border-radius: var(--radius-s);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid] {
+  border-color: var(--danger) !important;
+  border-width: 2px !important;
+}
+
+.field__hint,
+.field__error {
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+.field__error {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+
+.check input {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--accent);
+}
+
+.both {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.image__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.image__preview {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px dashed var(--dim);
+  border-radius: var(--radius-s);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.image__preview--wide {
+  width: min(100%, 18rem);
+  aspect-ratio: 20 / 13;
+}
+
+.image__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.image__preview--wide img {
+  object-fit: cover;
+}
+
+.image__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.list ol {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.entry__head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.list .entry {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+}
+
+.entry__head > span {
+  margin-inline-end: auto;
+  color: var(--muted);
+  font-size: var(--step-small);
+  font-weight: 700;
+}
+
+.list__add {
+  justify-self: start;
+}
+
+.items {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+.item__thumb {
+  width: 4.5rem;
+  aspect-ratio: 20 / 13;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--cobalt-deep);
+}
+
+.item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item__text {
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  gap: 0.25rem;
+  min-width: 10rem;
+  overflow-wrap: anywhere;
+}
+
+.item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge {
+  padding: 0.05rem 0.75rem;
+  border: 1px solid var(--dim);
+  border-radius: 99rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge[data-on='true'] {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--navy);
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-s);
+}
+
+.notice--error {
+  border-color: var(--danger);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.savebar {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-inline: -1rem;
+  padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.savebar p {
+  flex: 1 1 12rem;
+  font-size: var(--step-small);
+}
+
+.savebar p[data-kind='error'] {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.savebar p[data-kind='dirty'] {
+  font-weight: 700;
+}
+
+/* Keep focused fields clear of the sticky bars. */
+.admin :is(input, textarea, button) {
+  scroll-margin-block: 5rem 7rem;
+}
+
+.modal {
+  width: min(100% - 1.5rem, 28rem);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.modal::backdrop {
+  background: rgb(4 8 26 / 0.72);
+}
+
+.modal > * + * {
+  margin-top: 1rem;
+}
+
+.modal .actions {
+  justify-content: flex-end;
+}
+
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .both {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .shell {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .tabs-nav {
+    overflow: visible;
+    border: 0;
+  }
+
+  .tabs-nav ul {
+    flex-direction: column;
+    width: auto;
+    padding: 1.25rem 1rem;
+  }
+
+  .tabs-nav button {
+    border-radius: var(--radius-s);
+  }
+
+  .panel {
+    padding-inline: 1.5rem;
+  }
+
+  .savebar {
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+}

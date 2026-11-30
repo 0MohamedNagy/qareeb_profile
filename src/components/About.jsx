@@ -44,16 +44,16 @@ export default function About({ lang }) {
       <div className="wrap">
         <p className="label">{t.label}</p>
         <h2 id="about-title" className="about__title" ref={lines}>
-          {t.title.map((line, index) => <span key={index}>{line} </span>)}
+          {t.title.filter(Boolean).map((line, index) => <span key={index}>{line} </span>)}
         </h2>
 
         <div className="about__grid">
           <Picture className="about__photo" src={profile.photo} alt={profile.name[lang]} />
           <div className="about__body reveal" ref={body}>
-            {t.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {t.body.filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
           <ul className="points">
-            {t.points.map((point, index) => <Point key={index} index={index} {...point} />)}
+            {t.points.filter((p) => p.title || p.text || p.icon).map((point, index) => <Point key={index} index={index} {...point} />)}
           </ul>
         </div>
       </div>

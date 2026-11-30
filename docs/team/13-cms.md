@@ -11,7 +11,7 @@ Project `mvhckoffczgybaokqezx`, Supabase dashboard.
    ```sql
    select to_regclass('public.admins'), to_regclass('public.site_content'), to_regclass('public.projects');
    ```
-2. **Apply the migration**: paste the whole file `20261130020000_portfolio_cms.sql` into the SQL Editor and run it once. Do **not** use `supabase db push`: it would also try the older project-request migration, which was never applied and is no longer wanted.
+2. **Apply the migration** (already applied to the live project on 2026-11-30; skip): paste the whole file `20261130020000_portfolio_cms.sql` into the SQL Editor and run it once. Do **not** use `supabase db push`: it would also try the older project-request migration, which was never applied and is no longer wanted.
 3. **Disable public signups**: Authentication, Sign In / Providers: turn off "Allow new users to sign up". Keep anonymous sign-ins off. (The database stays safe even if this is left on.)
 4. **Create your user**: Authentication, Users, Add user, Create new user. Use your email, a long unique password, and tick auto confirm. Never put the password in the repo or in a chat.
 5. **Make that user an admin** (replace the email). It must return exactly one row:

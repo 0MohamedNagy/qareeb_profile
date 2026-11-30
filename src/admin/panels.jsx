@@ -1,0 +1,193 @@
+// One form per dashboard tab (listed in tabs.js). `section(key)` returns the lens of a portfolio.js export.
+import { lens } from './model.js'
+import { Both, Checkbox, Field, ImageField, List, Texts } from './fields.jsx'
+import { S } from './strings.js'
+
+const f = S.f
+
+function Group({ title, children }) {
+  return (
+    <section className="block">
+      {title && <h2>{title}</h2>}
+      {children}
+    </section>
+  )
+}
+
+export function Profile({ section }) {
+  const profile = section('profile')
+  return (
+    <>
+      <Group>
+        <Both label={f.name} ar={profile.at('name').at('ar')} en={profile.at('name').at('en')} />
+        <Both label={f.jobTitle} ar={profile.at('title').at('ar')} en={profile.at('title').at('en')} />
+        <ImageField label={f.photo} fields={profile.at('photo')} />
+      </Group>
+      <Group>
+        <p className="field__hint">{f.optional}</p>
+        <Field label={f.github} field={profile.at('github')} type="url" />
+        <Field label={f.email} field={profile.at('email')} type="email" />
+        <Field label={f.linkedin} field={profile.at('linkedin')} type="url" />
+      </Group>
+    </>
+  )
+}
+
+export function Hero({ section }) {
+  const stats = section('stats')
+  return (
+    <>
+      <Group>
+        <Texts root={section('hero')} items={[['eyebrow', f.eyebrow], ['headline', f.headline, true], ['lead', f.lead, true], ['primary', f.primary], ['secondary', f.secondary]]} />
+      </Group>
+      <Group>
+        <List title={f.stats} noun={f.stat} lists={[stats]} blank={{ value: '', ar: '', en: '' }} level={2}>
+          {([stat]) => (
+            <>
+              <Field label={f.value} field={stat.at('value')} dir="ltr" />
+              <Both label={f.caption} ar={stat.at('ar')} en={stat.at('en')} />
+            </>
+          )}
+        </List>
+      </Group>
+    </>
+  )
+}
+
+/** A point's two languages share one icon. */
+export function About({ section }) {
+  const about = section('about')
+  const ar = about.at('ar')
+  const en = about.at('en')
+  const lines = (name, title, noun, multiline) => (
+    <Group>
+      <List title={title} noun={noun} lists={[ar.at(name), en.at(name)]} blank="" level={2}>
+        {([a, b]) => <Both label={noun} ar={a} en={b} multiline={multiline} />}
+      </List>
+    </Group>
+  )
+  return (
+    <>
+      <Group><Texts root={about} items={[['label', f.label]]} /></Group>
+      {lines('title', f.titleLines, f.line)}
+      {lines('body', f.body, f.paragraph, true)}
+      <Group>
+        <List title={f.points} noun={f.point} lists={[ar.at('points'), en.at('points')]} blank={{ title: '', text: '' }} level={2}>
+          {([a, b]) => (
+            <>
+              <Both label={f.pointTitle} ar={a.at('title')} en={b.at('title')} />
+              <Both label={f.pointText} ar={a.at('text')} en={b.at('text')} multiline />
+              <ImageField label={f.icon} fields={[a.at('icon'), b.at('icon')]} />
+            </>
+          )}
+        </List>
+      </Group>
+    </>
+  )
+}
+
+const newJob = {
+  company: '', current: false, url: '',
+  ar: { role: '', about: '', points: [] },
+  en: { role: '', about: '', points: [] },
+}
+
+export function Experience({ section }) {
+  return (
+    <>
+      <Group title={f.sectionTexts}>
+        <Texts root={section('experienceText')} items={[['label', f.label], ['title', f.title], ['now', f.now]]} />
+      </Group>
+      <Group>
+        <List title={f.jobs} noun={f.job} lists={[section('experience')]} blank={newJob} level={2}>
+          {([job]) => {
+            const ar = job.at('ar')
+            const en = job.at('en')
+            return (
+              <>
+                <Field label={f.company} field={job.at('company')} />
+                <Checkbox label={f.current} field={job.at('current')} />
+                <Field label={f.url} field={job.at('url')} type="url" />
+                <Texts root={job} items={[['role', f.role], ['about', f.aboutCompany, true]]} />
+                <List title={f.duties} noun={f.point} lists={[ar.at('points'), en.at('points')]} blank="">
+                  {([a, b]) => <Both label={f.point} ar={a} en={b} />}
+                </List>
+              </>
+            )
+          }}
+        </List>
+      </Group>
+    </>
+  )
+}
+
+/** A skill is stored as a name, or { name, icon }; the form always edits the second shape. */
+function asObject(item) {
+  const object = (value) => (typeof value === 'string' ? { name: value, icon: '' } : { name: '', icon: '', ...value })
+  return lens(object(item.value), (next) =>
+    item.set((old) => (typeof next === 'function' ? next(object(old)) : next)),
+  )
+}
+
+export function Skills({ section }) {
+  return (
+    <>
+      <Group title={f.sectionTexts}>
+        <Texts root={section('skillsText')} items={[['label', f.label], ['title', f.title]]} />
+      </Group>
+      <Group>
+        <List title={f.groups} noun={f.group} lists={[section('skills')]} blank={{ group: { ar: '', en: '' }, items: [] }} level={2}>
+          {([set]) => (
+            <>
+              <Both label={f.groupName} ar={set.at('group').at('ar')} en={set.at('group').at('en')} />
+              <List title={f.skills} noun={f.skill} lists={[set.at('items')]} blank="">
+                {([item]) => {
+                  const skill = asObject(item)
+                  return (
+                    <>
+                      <Field label={f.skillName} field={skill.at('name')} />
+                      <ImageField label={f.icon} fields={skill.at('icon')} />
+                    </>
+                  )
+                }}
+              </List>
+            </>
+          )}
+        </List>
+      </Group>
+    </>
+  )
+}
+
+export function ProjectTexts({ section }) {
+  return (
+    <details className="block">
+      <summary>{f.sectionTexts}</summary>
+      <Texts root={section('projectsText')} items={[['label', f.label], ['title', f.title], ['empty', f.empty], ['more', f.more], ['close', f.close], ['features', f.features], ['stack', f.stack]]} />
+    </details>
+  )
+}
+
+export function Contact({ section }) {
+  return (
+    <Group>
+      <Texts root={section('contact')} items={[['label', f.label], ['title', f.title], ['accent', f.accent], ['note', f.note, true], ['github', f.githubLabel], ['email', f.emailLabel], ['copy', f.copy], ['copied', f.copied], ['linkedin', f.linkedinLabel]]} />
+    </Group>
+  )
+}
+
+export function Interface({ section }) {
+  const ui = section('ui')
+  return (
+    <>
+      <Group title={f.nav}>
+        {['about', 'work', 'experience', 'skills', 'contact'].map((name) => (
+          <Both key={name} label={S.tabs[name === 'work' ? 'projects' : name]} ar={ui.at('ar').at('nav').at(name)} en={ui.at('en').at('nav').at(name)} />
+        ))}
+      </Group>
+      <Group title={f.buttons}>
+        <Texts root={ui} items={['langSwitch', 'theme', 'menu', 'top', 'scroll', 'skip', 'pause', 'play'].map((name) => [name, f[name]])} />
+      </Group>
+    </>
+  )
+}

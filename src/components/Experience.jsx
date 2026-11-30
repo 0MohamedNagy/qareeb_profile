@@ -55,8 +55,8 @@ export default function Experience({ lang }) {
                     <h3><bdi>{job.company}</bdi></h3>
                     <p className="job__role">{item.role}</p>
                     {item.about && <p className="job__about">{item.about}</p>}
-                    {item.points?.length > 0 && (
-                      <ul className="ticks">{item.points.map((point, n) => <li key={n}>{point}</li>)}</ul>
+                    {item.points?.some(Boolean) && (
+                      <ul className="ticks">{item.points.filter(Boolean).map((point, n) => <li key={n}>{point}</li>)}</ul>
                     )}
                     {webUrl(job.url) && (
                       <a className="job__link" href={job.url} target="_blank" rel="noreferrer">

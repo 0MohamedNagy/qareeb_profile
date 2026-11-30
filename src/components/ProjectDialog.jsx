@@ -44,16 +44,16 @@ export default function ProjectDialog({ project, lang, onClose }) {
             {item.title}
           </h3>
           {item.summary && <p>{item.summary}</p>}
-          {item.features?.length > 0 && (
+          {item.features?.some(Boolean) && (
             <>
               <h4>{t.features}</h4>
-              <ul className="ticks">{item.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+              <ul className="ticks">{item.features.filter(Boolean).map((feature) => <li key={feature}>{feature}</li>)}</ul>
             </>
           )}
-          {project.stack?.length > 0 && (
+          {project.stack?.some(Boolean) && (
             <>
               <h4>{t.stack}</h4>
-              <ul className="tags" dir="ltr">{project.stack.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+              <ul className="tags" dir="ltr">{project.stack.filter(Boolean).map((tag) => <li key={tag}>{tag}</li>)}</ul>
             </>
           )}
           {links.length > 0 && (

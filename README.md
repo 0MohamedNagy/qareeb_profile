@@ -36,6 +36,19 @@ Images must be `https://`, `http://`, `data:image/` or a path starting with `/`;
 `index.html` repeats the Arabic title, description and GitHub link for search engines, link previews
 and visitors without JavaScript. Update it when those change.
 
+The page shows `portfolio.js` at once, then swaps in anything saved from the dashboard (`src/Root.jsx`).
+
+## Dashboard
+
+`/admin` edits every section, the projects and the images (Arabic interface). It is a separate chunk
+that visitors never download. It needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (public key
+only) and the one-time Supabase setup in `docs/team/13-cms.md`; accounts are created in Supabase,
+there is no sign-up. The database rules, not the interface, decide who may write.
+
+- Each tab saves on its own; unsaved changes are marked and the browser warns before leaving.
+- New projects start as drafts. Publishing needs a title in both languages.
+- `vercel.json` makes `/admin` load directly in production (the Vite dev and preview servers already do).
+
 ## Dependencies
 
 - `react`, `react-dom`
@@ -46,14 +59,14 @@ and visitors without JavaScript. Update it when those change.
 ## Layout
 
 - `src/components/` page sections
+- `src/admin/` the dashboard; its wording is in `strings.js`
 - `src/content/` text and the content context
 - `src/lib/` motion, smooth scrolling, language and theme, URL checks
 - `src/styles/` `tokens.css` (colours, type, spacing), `base.css`, `chrome.css`, `hero.css`, `sections.css`
 - `public/` favicon and touch icon
 
-The page does not load remote content yet. The content backend (`src/lib/cms.js`, `supabase/`) is
-described in `docs/team/13-cms.md`. `src/lib/registrations.js`, `src/lib/requests.js` (imported by a
-test in `supabase/`) and the older docs remain from the previous site and are not used by the page.
+`src/lib/registrations.js`, `src/lib/requests.js` (imported by a test in `supabase/`) and the older
+docs remain from the previous site and are not used by the page.
 
 ## Deploy
 
