@@ -14,13 +14,13 @@ export const profile = {
 }
 
 export const ui = {
-  ar: { nav: { about: 'كيف نعمل', services: 'الخدمات', work: 'المشاريع', education: 'التعليم', experience: 'أين أعمل', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'العودة للأعلى', scroll: 'مرّر للأسفل', skip: 'انتقل إلى المحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'هذه الصفحة غير موجودة.', loading: 'جارٍ التحميل…' },
-  en: { nav: { about: 'How we work', services: 'Services', work: 'Work', education: 'Education', experience: 'Where I work', skills: 'Skills', contact: 'Contact' }, langSwitch: 'العربية', theme: 'Toggle theme', menu: 'Menu', top: 'Back to top', scroll: 'Scroll', skip: 'Skip to content', pause: 'Pause motion', play: 'Play motion', home: 'Home', notFound: 'This page does not exist.', loading: 'Loading…' },
+  ar: { nav: { about: 'كيف نعمل', services: 'الخدمات', work: 'المشاريع', education: 'التعليم', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'العودة للأعلى', scroll: 'مرّر للأسفل', skip: 'انتقل إلى المحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'هذه الصفحة غير موجودة.', loading: 'جارٍ التحميل…', demoFailed: 'تعذّر تحميل هذا الجزء.', retry: 'أعد المحاولة' },
+  en: { nav: { about: 'How we work', services: 'Services', work: 'Work', education: 'Education', experience: 'Experience', skills: 'Skills', contact: 'Contact' }, langSwitch: 'العربية', theme: 'Toggle theme', menu: 'Menu', top: 'Back to top', scroll: 'Scroll', skip: 'Skip to content', pause: 'Pause motion', play: 'Play motion', home: 'Home', notFound: 'This page does not exist.', loading: 'Loading…', demoFailed: 'This part could not be loaded.', retry: 'Try again' },
 }
 
 export const hero = {
-  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'فكرتك، جاهزة للإطلاق.', lead: 'نصمّم ونبني تطبيقات الموبايل ومواقع الويب ولوحات التحكم والباك إند، وفق ما يحتاجه عملك ومستخدموه.', primary: 'شاهد أعمالنا', secondary: 'تواصل معنا' },
-  en: { eyebrow: 'Senior Software Engineer', headline: 'Your idea, ready to launch.', lead: 'We design and build mobile apps, websites, dashboards and backends around what your business and its users need.', primary: 'See our work', secondary: 'Contact us' },
+  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'فكرتك، جاهزة للإطلاق.', lead: 'نصمّم ونبني تطبيقات الموبايل ومواقع الويب ولوحات التحكم والباك إند، وفق ما يحتاجه عملك ومستخدموه.', primary: 'شاهد أعمالنا', secondary: 'ابدأ مشروعك' },
+  en: { eyebrow: 'Senior Software Engineer', headline: 'Your idea, ready to launch.', lead: 'We design and build mobile apps, websites, dashboards and backends around what your business and its users need.', primary: 'See our work', secondary: 'Start your project' },
 }
 
 // Optional figures under the intro ({ value, ar, en }); none are shown while the list is empty.
@@ -56,8 +56,8 @@ export const about = {
       ],
     },
     offer: {
-      label: 'الخدمات', title: 'ما الذي نبنيه لك؟', lead: 'اختر ما تحتاجه، وشاهد منظومتك تتكوّن، ثم أرسلها لنا.', cta: 'ابدأ مشروعك',
-      add: 'أضِف', added: 'تمت الإضافة', system: 'مشروعك', empty: 'لم تختر شيئًا بعد.', send: 'أرسل اختياري', message: 'أحتاج إلى: {list}.',
+      label: 'الخدمات', title: 'ما الذي نبنيه لك؟', lead: 'اختر ما تحتاجه، وشاهد منظومتك تتكوّن، ثم تُكمل رسالتك وترسلها.', cta: 'ابدأ مشروعك',
+      add: 'أضِف', added: 'تمت الإضافة', system: 'مشروعك', empty: 'لم تختر شيئًا بعد.', send: 'تابِع إلى الرسالة', message: 'أحتاج إلى: {list}.',
       items: [
         { icon: 'phone', title: 'تطبيقات الموبايل', text: 'تطبيقات iOS وAndroid بـ Flutter، من التصميم حتى النشر على المتجرين.' },
         { icon: 'globe', title: 'مواقع الويب', text: 'مواقع تعريفية ومنصات تعمل بسلاسة على الموبايل والكمبيوتر.' },
@@ -69,7 +69,7 @@ export const about = {
   },
   en: {
     label: 'How we work',
-    title: ['Think.', 'Design.', 'Ship.'],
+    title: ['Understand.', 'Design.', 'Ship.'],
     body: [
       'Code is a means, not the goal: we first ask who will use the screen and which decision it should make easier.',
     ],
@@ -95,8 +95,8 @@ export const about = {
       ],
     },
     offer: {
-      label: 'Services', title: 'What can we build for you?', lead: 'Pick what you need, watch your system take shape, then send it to us.', cta: 'Start your project',
-      add: 'Add', added: 'Added', system: 'Your project', empty: 'Nothing picked yet.', send: 'Send my selection', message: 'I need: {list}.',
+      label: 'Services', title: 'What can we build for you?', lead: 'Pick what you need, watch your system take shape, then finish your message and send it.', cta: 'Start your project',
+      add: 'Add', added: 'Added', system: 'Your project', empty: 'Nothing picked yet.', send: 'Continue to your message', message: 'I need: {list}.',
       items: [
         { icon: 'phone', title: 'Mobile apps', text: 'iOS and Android apps with Flutter, from design to publishing on both stores.' },
         { icon: 'globe', title: 'Websites', text: 'Company sites and platforms that work smoothly on phones and computers.' },
@@ -191,14 +191,14 @@ export const projectsText = {
     concept: 'نموذج تصوّري', conceptNote: 'تطبيقات بنيناها، وتصاميم تفاعلية من إعدادنا. افتح أيًّا منها واستكشفه.', mine: 'من تنفيذنا', featured: 'تطبيقات بنيناها', open: 'افتح المشروع', kinds: 'نوع العمل', mobile: 'موبايل', web: 'ويب', whole: 'منظومة', wholeNote: 'تطبيق وموقع متجر ولوحة تحكم، صُمّمت معًا.', live: 'جرّبه هنا', liveClose: 'إغلاق', system: 'المنظومة كاملة', systemHint: 'مع التطبيق: موقع للمتجر ولوحة تحكم للإدارة. جرّبهما.', site: 'موقع المتجر', dashboard: 'لوحة التحكم', loading: 'جارٍ تحميل التطبيق…', suggested: 'تقنيات مقترحة',
     viewAll: 'كل المشاريع', allTitle: 'كل المشاريع', count: 'عدد المشاريع', filter: 'تصفية حسب التصنيف', all: 'الكل', back: 'العودة إلى المشاريع',
     role: 'الدور', category: 'التصنيف', tryIt: 'جرّب التطبيق', tryHint: 'اضغط على الشاشة وتنقّل بين التبويبات.', screens: 'شاشات التطبيق', screen: 'شاشة', previous: 'السابق', next: 'التالي',
-    related: 'مشاريع أخرى', links: 'روابط', progress: 'تقدّم القراءة',
+    related: 'مشاريع أخرى', ours: 'من تصميمنا', oursNote: 'تصميم تفاعلي من إعدادنا.', invite: 'لديك فكرة مشابهة؟ أرسل تفاصيلها.', start: 'ابدأ مشروعك', screensTitle: 'تصفّح شاشات التطبيق', screensNote: 'نسخة تفاعلية مبنية على تصاميم التطبيق، وبياناتها من التصميم.', show: 'عرض المشاريع', links: 'روابط', progress: 'تقدّم القراءة',
   },
   en: {
     label: 'Work', title: 'See it and try it', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
     concept: 'Concept', conceptNote: 'Apps we built, alongside interactive designs of our own. Open one and explore it.', mine: 'Built by us', featured: 'Apps we built', open: 'Open the project', kinds: 'Kind of work', mobile: 'Mobile', web: 'Web', whole: 'System', wholeNote: 'An app, a storefront and a dashboard, designed together.', live: 'Try it here', liveClose: 'Close', system: 'The whole system', systemHint: 'Alongside the app: a storefront and a management dashboard. Try them.', site: 'Storefront', dashboard: 'Dashboard', loading: 'Loading the app…', suggested: 'Suggested stack',
     viewAll: 'View all projects', allTitle: 'All projects', count: 'Projects', filter: 'Filter by category', all: 'All', back: 'Back to projects',
     role: 'Role', category: 'Category', tryIt: 'Try the app', tryHint: 'Tap the screen and move between the tabs.', screens: 'App screens', screen: 'Screen', previous: 'Previous', next: 'Next',
-    related: 'More projects', links: 'Links', progress: 'Reading progress',
+    related: 'More projects', ours: 'Our design', oursNote: 'An interactive design of our own.', invite: 'Have a similar idea? Send the details.', start: 'Start your project', screensTitle: 'Browse the app’s screens', screensNote: 'An interactive version built from the app’s designs; its data comes from them.', show: 'Show projects', links: 'Links', progress: 'Reading progress',
   },
 }
 
@@ -249,7 +249,7 @@ export const skillsText = {
     },
   },
   en: {
-    label: 'Skills', title: 'Tools and technology', lead: 'Tap any skill to see its part in building an app.',
+    label: 'Skills', title: 'Our tools and technology', lead: 'Tap any skill to see its part in building an app.',
     uses: {
       'Flutter': 'Google’s framework for iOS and Android apps from one codebase.',
       'Dart': 'The language Flutter apps are written in.',
@@ -286,8 +286,8 @@ export const skillsText = {
   },
 }
 export const experienceText = {
-  ar: { label: 'أين أعمل', title: 'خبرتي العملية', now: 'حاليًا', companies: 'جهات عمل' },
-  en: { label: 'Where I work', title: 'Work experience', now: 'Now', companies: 'companies' },
+  ar: { label: 'الخبرة', title: 'خبرتي العملية', now: 'حاليًا', companies: 'جهات عمل' },
+  en: { label: 'Experience', title: 'Work experience', now: 'Now', companies: 'companies' },
 }
 // `availability` shows as a badge only when filled in. In `form`, {min} and {max} are filled in by the page.
 export const contact = {
@@ -298,7 +298,7 @@ export const contact = {
       title: 'أرسل رسالة', name: 'الاسم', email: 'البريد الإلكتروني', topic: 'الموضوع',
       topics: { app: 'مشروع برمجي', job: 'فرصة عمل', other: 'موضوع آخر' },
       message: 'الرسالة', messageHint: 'من {min} إلى {max} حرف.', tooLong: 'تجاوزت الحد المسموح به.',
-      send: 'إرسال الرسالة', sending: 'جارٍ الإرسال…',
+      send: 'إرسال الرسالة', sending: 'جارٍ الإرسال…', privacy: 'نستخدم اسمك وبريدك ورسالتك للرد عليك.',
       errors: {
         nameRequired: 'اكتب اسمك.', nameShort: 'الاسم قصير جدًا: حرفان على الأقل.', nameLong: 'الاسم طويل جدًا: 80 حرفًا على الأكثر.',
         emailRequired: 'اكتب بريدك الإلكتروني.', emailInvalid: 'اكتب بريدًا إلكترونيًا صحيحًا مثل name@example.com.',
@@ -311,7 +311,7 @@ export const contact = {
         not_set_up: 'تعذّر استقبال الرسائل حاليًا. ما كتبته ما زال هنا.',
         server: 'حدث خطأ ولم تُرسل رسالتك. أعد المحاولة لاحقًا. ما كتبته ما زال هنا.',
       },
-      success: { title: 'وصلت رسالتك', text: 'احتفظ برقم التذكرة للرجوع إليه.', ticket: 'رقم التذكرة', again: 'إرسال رسالة أخرى' },
+      success: { title: 'وصلتنا رسالتك.', text: '', ticket: 'رقم الرسالة للرجوع إليه:', again: 'إرسال رسالة أخرى' },
     },
   },
   en: {
@@ -321,7 +321,7 @@ export const contact = {
       title: 'Send a message', name: 'Name', email: 'Email address', topic: 'Topic',
       topics: { app: 'Software project', job: 'Job opportunity', other: 'Something else' },
       message: 'Message', messageHint: '{min} to {max} characters.', tooLong: 'Over the limit.',
-      send: 'Send message', sending: 'Sending…',
+      send: 'Send message', sending: 'Sending…', privacy: 'We use your name, email and message to reply to you.',
       errors: {
         nameRequired: 'Enter your name.', nameShort: 'The name is too short: at least 2 characters.', nameLong: 'The name is too long: 80 characters at most.',
         emailRequired: 'Enter your email address.', emailInvalid: 'Enter a valid address, like name@example.com.',
@@ -334,7 +334,7 @@ export const contact = {
         not_set_up: 'Messages cannot be received at the moment. What you typed is still here.',
         server: 'Something went wrong and your message was not sent. Please try again later. What you typed is still here.',
       },
-      success: { title: 'Your message was received', text: 'Keep the ticket number for reference.', ticket: 'Ticket number', again: 'Send another message' },
+      success: { title: 'We received your message.', text: '', ticket: 'Message number, for reference:', again: 'Send another message' },
     },
   },
 }

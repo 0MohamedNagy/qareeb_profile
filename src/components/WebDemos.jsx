@@ -1,5 +1,6 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, useState } from 'react'
 import { useContent } from '../content/context.js'
+import { DemoBoundary } from './ErrorBoundary.jsx'
 import Icon from './Icon.jsx'
 
 const Web = lazy(() => import('../prototypes/web/index.jsx'))
@@ -28,9 +29,9 @@ export default function WebDemos({ project, lang, title }) {
         </div>
       </div>
       <div className="system__view">
-        <Suspense fallback={<div className="case__wait" />}>
+        <DemoBoundary lang={lang} fallback={<div className="case__wait" />}>
           <Web view={view} lang={lang} accent={project.accent} name={title} />
-        </Suspense>
+        </DemoBoundary>
       </div>
     </section>
   )

@@ -12,6 +12,7 @@ import Icon from './Icon.jsx'
 import { useLines } from '../lib/lines.js'
 import Words from './Words.jsx'
 import { Eyebrow } from './SectionHead.jsx'
+import '../styles/trust.css'
 
 const TOPIC_ICONS = { app: 'phone', job: 'briefcase', other: 'chat' }
 const BLANK = { name: '', email: '', topic: 'app', message: '' }
@@ -120,7 +121,7 @@ function TicketForm({ lang }) {
           <p className="tform__number">
             <span>{t.success.ticket}</span> <strong><bdi dir="ltr">{ticket}</bdi></strong>
           </p>
-          <p>{t.success.text}</p>
+          {t.success.text && <p>{t.success.text}</p>}
         </div>
         <button type="button" className="button" onClick={again}>{t.success.again}</button>
       </div>
@@ -187,7 +188,8 @@ function TicketForm({ lang }) {
       <div role="alert">
         {failure && <p className="tform__failure">{t.fail[failure] ?? t.fail.server}</p>}
       </div>
-      <button type="submit" className="button button--solid tform__send" aria-disabled={sending || undefined}>
+      <p className="tform__privacy" id={`${id}-privacy`}>{t.privacy}</p>
+      <button type="submit" className="button button--solid tform__send" aria-disabled={sending || undefined} aria-describedby={`${id}-privacy`}>
         <span>{sending ? t.sending : t.send}</span>
         {sending ? <i className="tform__spin" aria-hidden="true" /> : <Icon name="arrow" />}
       </button>
@@ -219,6 +221,9 @@ export default function Contact({ lang }) {
           {t.note && <p className="contact__note">{t.note}</p>}
         </div>
         <div className="contact__form reveal" ref={card}>
+          {profile.email && (
+            <a className="contact__mail" href={`mailto:${profile.email}`}><Icon name="mail" />{t.email}: <bdi dir="ltr">{profile.email}</bdi></a>
+          )}
           <TicketForm lang={lang} />
         </div>
         {/* After the form on a phone, under the introduction on a wide screen. */}
@@ -236,7 +241,7 @@ export default function Contact({ lang }) {
           {(profile.email || linkedin) && (
             <ul className="contact__links">
               {profile.email && (
-                <li><a href={`mailto:${profile.email}`}><Icon name="mail" />{t.email}: <bdi dir="ltr">{profile.email}</bdi></a></li>
+                <li className="contact__email"><a href={`mailto:${profile.email}`}><Icon name="mail" />{t.email}: <bdi dir="ltr">{profile.email}</bdi></a></li>
               )}
               {linkedin && (
                 <li><a href={linkedin} target="_blank" rel="noreferrer"><Icon name="network" />{t.linkedin}<Icon name="out" /></a></li>

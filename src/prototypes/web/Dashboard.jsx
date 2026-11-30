@@ -201,7 +201,7 @@ export default function Dashboard({ lang = 'ar', accent, name }) {
   const ready = orders.filter((o) => o.step === 1).sort((a, b) => a.id - b.id)
 
   return (
-    <BrowserFrame lang={lang} accent={accent} className="db" label={t(`لوحة إدارة ${brand}`, `${brand} management dashboard`)} url="gomla.local/admin">
+    <BrowserFrame lang={lang} accent={accent} className="db" label={t(`لوحة إدارة ${brand}`, `${brand} management dashboard`)} url="gomla/admin">
       <div className="db-app" ref={app}>
         <div className="db-side">
           <p className="db-brand"><Logo /><span><b>{brand}</b><small>{t('مخزن المعادي', 'Maadi warehouse')}</small></span></p>
@@ -238,7 +238,7 @@ export default function Dashboard({ lang = 'ar', accent, name }) {
                   </li>
                   {[
                     [t('طلبات اليوم', 'Orders today'), orders.length, t(`${cartons(orders.reduce((s, o) => s + o.cartons, 0))}`, cartons(orders.reduce((s, o) => s + o.cartons, 0))), 'all'],
-                    [t('لم تخرج بعد', 'Still in store'), waiting, t(`منها ${fresh} جديدة`, `${fresh} of them new`), fresh ? '0' : '1'],
+                    [t('لم تخرج بعد', 'Still in store'), waiting, t(`الجديدة منها: ${fresh}`, `${fresh} of them new`), fresh ? '0' : '1'],
                     [t('في الطريق', 'On the road'), road, t(`مع ${couriers.filter((c) => c.active).length} من المناديب`, `With ${couriers.filter((c) => c.active).length} couriers`), '2'],
                   ].map(([label, value, note, status]) => (
                     <li className="db-kpi" key={label}>
@@ -365,7 +365,7 @@ export default function Dashboard({ lang = 'ar', accent, name }) {
               <>
                 <figure className="db-card db-mapcard">
                   <CourierMap couriers={couriers} home={t('المخزن', 'Depot')}
-                    label={t(`خريطة خطوط السير: ${road} طلبات في الطريق`, `Route map: ${road} orders on the road`)} />
+                    label={t(`خريطة خطوط السير. الطلبات في الطريق: ${road}`, `Route map: ${road} orders on the road`)} />
                   <figcaption>
                     {ready.length
                       ? t(`بانتظار الخروج: ${ready.map((o) => code(o.id)).join('، ')}`, `Waiting to leave: ${ready.map((o) => code(o.id)).join(', ')}`)

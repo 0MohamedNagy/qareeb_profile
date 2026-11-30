@@ -1,8 +1,9 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, useRef } from 'react'
 import { useNear } from '../lib/motion.js'
 import { accentOf, textOf } from '../lib/projects.js'
 import { imageUrl } from '../lib/url.js'
 import { DEMOS } from '../prototypes/ids.js'
+import { DemoBoundary } from './ErrorBoundary.jsx'
 import ProjectArt from './ProjectArt.jsx'
 
 const Prototype = lazy(() => import('../prototypes/index.jsx'))
@@ -20,9 +21,9 @@ export default function Mockup({ project, lang }) {
   else if (DEMOS.includes(project.demo)) {
     picture = near && (
       <div className="mockup__phone">
-        <Suspense fallback={null}>
+        <DemoBoundary key={project.demo} lang={lang} instead={<ProjectArt seed={String(project.id)} />}>
           <Prototype demo={project.demo} lang={lang} accent={accentOf(project.accent)} name={textOf(project, lang, 'title')} />
-        </Suspense>
+        </DemoBoundary>
       </div>
     )
   } else picture = <ProjectArt seed={String(project.id)} />

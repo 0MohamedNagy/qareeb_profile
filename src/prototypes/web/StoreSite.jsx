@@ -7,6 +7,15 @@ import './store.css'
 
 const USUAL = { oil: 1, rice: 2, water: 3 }
 
+/** "3 أصناف", "12 صنفًا": the Arabic noun follows the number. */
+function itemsAr(n) {
+  if (n === 1) return 'صنف واحد'
+  if (n === 2) return 'صنفان'
+  const rest = n % 100
+  if (rest >= 3 && rest <= 10) return `${n} أصناف`
+  return `${n} ${rest >= 11 ? 'صنفًا' : 'صنف'}`
+}
+
 function Stepper({ value, max, onChange, label, t }) {
   return (
     <span className="wb-stepper" role="group" aria-label={label}>
@@ -134,7 +143,7 @@ export default function StoreSite({ lang = 'ar', accent, name }) {
   )
 
   return (
-    <BrowserFrame lang={lang} accent={accent} className="st" label={t(`متجر ${brand} للمحلات`, `${brand} store for shops`)} url="gomla.local/shop">
+    <BrowserFrame lang={lang} accent={accent} className="st" label={t(`متجر ${brand} للمحلات`, `${brand} store for shops`)} url="gomla/shop">
       <div className="st-site" inert={open}>
         <header className="st-nav">
           <button type="button" className="st-brand" aria-label={t(`${brand}، الصفحة الرئيسية`, `${brand}, home`)} onClick={() => go('shop')}>
@@ -150,8 +159,8 @@ export default function StoreSite({ lang = 'ar', accent, name }) {
             <Icon name="cart" />
             <span className="wb-sr">{t('طلبك:', 'Your order:')} </span>
             <span className="st-cartbtn__sum">{money(subtotal)}</span>{' '}
-            {count > 0 && <i key={count}>{count}</i>}
-            <span className="wb-sr"> {count > 0 ? t('بالكرتونة', 'cartons') : t('فارغ', 'empty')}</span>
+            {count > 0 && <i key={count} aria-hidden="true">{count}</i>}
+            <span className="wb-sr"> {count > 0 ? t(`عدد الكراتين: ${count}`, `Cartons: ${count}`) : t('فارغ', 'empty')}</span>
           </button>
         </header>
 
@@ -176,13 +185,16 @@ export default function StoreSite({ lang = 'ar', accent, name }) {
               <section aria-labelledby={`${ids}c`}>
                 <h3 className="st-title" id={`${ids}c`}>{t('الأقسام', 'Categories')}</h3>
                 <div className="st-cats">
-                  {groups.map(([id, label, art]) => (
-                    <button key={id} type="button" className={`st-cat st-cat--${id}`} aria-pressed={group === id} onClick={() => { setGroup(id); setQuery('') }}>
-                      <span className="st-cat__art" aria-hidden="true">{art.map((item) => <Goods key={item} id={item} />)}</span>
-                      <b>{label}</b>
-                      <small>{t(`${goods.filter((g) => id === 'all' || g.group === id).length} أصناف`, `${goods.filter((g) => id === 'all' || g.group === id).length} items`)}</small>
-                    </button>
-                  ))}
+                  {groups.map(([id, label, art]) => {
+                    const size = goods.filter((g) => id === 'all' || g.group === id).length
+                    return (
+                      <button key={id} type="button" className={`st-cat st-cat--${id}`} aria-pressed={group === id} onClick={() => { setGroup(id); setQuery('') }}>
+                        <span className="st-cat__art" aria-hidden="true">{art.map((item) => <Goods key={item} id={item} />)}</span>
+                        <b>{label}</b>
+                        <small>{t(itemsAr(size), `${size} ${size === 1 ? 'item' : 'items'}`)}</small>
+                      </button>
+                    )
+                  })}
                 </div>
               </section>
 

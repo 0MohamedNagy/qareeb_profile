@@ -3,19 +3,18 @@ import Backdrop from '../components/Backdrop.jsx'
 import Icon from '../components/Icon.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { useContent } from '../content/context.js'
-import { categoryIcon } from '../lib/iconFor.js'
-import { listProjects, textOf } from '../lib/projects.js'
+import { listProjects } from '../lib/projects.js'
 
 export default function ProjectsPage({ lang }) {
   const content = useContent()
   const t = content.projectsText[lang]
   const list = listProjects(content)
-  // Filter by a language-independent key, so switching language keeps the choice.
-  const keyOf = (project) => project.en?.category || project.ar?.category || ''
-  const categories = [...new Map(list.filter(keyOf).map((p) => [keyOf(p), textOf(p, lang, 'category')]))]
-  const [picked, setPicked] = useState('')
-  const filter = categories.some(([key]) => key === picked) ? picked : ''
-  const shown = filter ? list.filter((project) => keyOf(project) === filter) : list
+  // Our own apps and our own designs; there is nothing to filter while only one kind is listed.
+  const split = list.some((project) => project.concept) && list.some((project) => !project.concept)
+  const [picked, setPicked] = useState('all')
+  const filter = split ? picked : 'all'
+  const shown = filter === 'all' ? list : list.filter((project) => Boolean(project.concept) === (filter === 'ours'))
+  const filters = [['all', t.all, 'grid'], ['mine', t.mine, 'check'], ['ours', t.ours, 'layers']]
 
   return (
     <section className="page catalogue tone-a backdrop-host" aria-labelledby="page-title">
@@ -32,11 +31,11 @@ export default function ProjectsPage({ lang }) {
           </p>
         </header>
 
-        {categories.length > 1 && (
-          <div className="filters" role="group" aria-label={t.filter}>
-            {[['', t.all], ...categories].map(([key, name]) => (
+        {split && (
+          <div className="filters" role="group" aria-label={t.show}>
+            {filters.map(([key, name, icon]) => (
               <button key={key} type="button" aria-pressed={filter === key} onClick={() => setPicked(key)}>
-                <Icon name={key ? categoryIcon(key, name) : 'grid'} />{name}
+                <Icon name={icon} />{name}
               </button>
             ))}
           </div>

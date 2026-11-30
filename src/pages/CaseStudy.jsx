@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, useEffect, useRef } from 'react'
 import Backdrop from '../components/Backdrop.jsx'
 import BrandIcon from '../components/BrandIcon.jsx'
+import { DemoBoundary } from '../components/ErrorBoundary.jsx'
 import Icon from '../components/Icon.jsx'
 import LiveDemo from '../components/LiveDemo.jsx'
 import Picture from '../components/Picture.jsx'
@@ -16,6 +17,7 @@ import { clamp, onScrollFrame } from '../lib/motion.js'
 import { accentStyle, related, textOf } from '../lib/projects.js'
 import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
 import { DEMOS, FULL, SYSTEMS } from '../prototypes/ids.js'
+import '../styles/trust.css'
 
 const Prototype = lazy(() => import('../prototypes/index.jsx'))
 
@@ -50,6 +52,9 @@ export default function CaseStudy({ project, list, lang }) {
   const demo = !shots.length && DEMOS.includes(project.demo)
   const others = related(list, project)
   const live = embedUrl(project.embed)
+  // A demo of a real app is a tour of its designs, not something of ours to try.
+  const tour = full && demo
+  const tryTitle = tour ? t.screensTitle : t.tryIt
   const gallery = shots.length > 0 && <Screens key={project.slug} shots={shots} title={title} lang={lang} />
 
   return (
@@ -69,6 +74,12 @@ export default function CaseStudy({ project, list, lang }) {
             {title}
           </h1>
         </div>
+        {project.concept && (
+          <div className="case__ours">
+            <span className="card__ours"><Icon name="layers" />{t.ours}</span>
+            {demo && <p>{t.oursNote}</p>}
+          </div>
+        )}
         {summary && <p className="case__summary">{summary}</p>}
         <div className="case__meta">
           <dl>
@@ -78,13 +89,13 @@ export default function CaseStudy({ project, list, lang }) {
         </div>
       </header>
 
-        <section className="case__demo" aria-label={shots.length ? t.screens : demo ? t.tryIt : title}>
+        <section className="case__demo" aria-label={shots.length ? t.screens : demo ? tryTitle : title}>
           <div className="case__stage">
             {live ? <LiveDemo key={project.slug} url={live} title={title} lang={lang}>{gallery}</LiveDemo> : gallery}
             {demo && (
-              <Suspense fallback={<div className="case__wait" />}>
-                <Prototype key={project.slug} demo={project.demo} lang={lang} accent={project.accent} name={title} />
-              </Suspense>
+              <DemoBoundary key={project.slug} lang={lang} fallback={<div className="case__wait" />}>
+                <Prototype demo={project.demo} lang={lang} accent={project.accent} name={title} />
+              </DemoBoundary>
             )}
             {!shots.length && !demo && (imageUrl(project.cover)
               ? <Picture className="case__cover" src={project.cover} />
@@ -95,8 +106,8 @@ export default function CaseStudy({ project, list, lang }) {
         <div className="case__text">
           {demo && (
             <section className="case__try">
-              <h2>{t.tryIt}</h2>
-              <p>{t.tryHint}</p>
+              <h2>{tryTitle}</h2>
+              <p>{tour ? t.screensNote : t.tryHint}</p>
             </section>
           )}
           {shots.length > 0 && imageUrl(project.cover) && <Picture className="case__cover" src={project.cover} />}
@@ -137,6 +148,13 @@ export default function CaseStudy({ project, list, lang }) {
       </div>
 
       {demo && SYSTEMS.includes(project.demo) && <WebDemos key={project.slug} project={project} lang={lang} title={title} />}
+
+      <aside className="wrap invite" aria-labelledby="invite-title">
+        <p id="invite-title">{t.invite}</p>
+        <a className="button button--solid button--lead" href="/#contact">
+          {t.start}<i aria-hidden="true"><Icon name="arrow" /></i>
+        </a>
+      </aside>
 
       {others.length > 0 && (
         <section className="section related tone-b backdrop-host" aria-labelledby="related-title">

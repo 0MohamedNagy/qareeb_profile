@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, useEffect, useRef, useState } from 'react'
 import { useHold } from '../lib/hold.js'
 import { useContent } from '../content/context.js'
 import { jumpTo } from '../lib/smooth.js'
 import { useNear } from '../lib/motion.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
 import { accentOf, textOf } from '../lib/projects.js'
+import { DemoBoundary } from './ErrorBoundary.jsx'
 import Icon from './Icon.jsx'
 
 const Prototype = lazy(() => import('../prototypes/index.jsx'))
@@ -105,10 +106,11 @@ export default function Journey({ journey, words, lang }) {
               </dl>
             </div>
             <div className="journey__app" data-on={stage > 0} data-live={live} inert={!live}>
+              {/* Not keyed by language: switching it keeps the demo on the tab it was on. */}
               {near && project && (
-                <Suspense fallback={null}>
-                  <Prototype key={`${project.demo}-${lang}`} demo={project.demo} lang={lang} accent={accentOf(project.accent)} name={textOf(project, lang, 'title')} />
-                </Suspense>
+                <DemoBoundary key={project.demo} lang={lang}>
+                  <Prototype demo={project.demo} lang={lang} accent={accentOf(project.accent)} name={textOf(project, lang, 'title')} />
+                </DemoBoundary>
               )}
             </div>
           </div>

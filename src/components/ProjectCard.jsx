@@ -3,6 +3,7 @@ import { useReveal } from '../lib/motion.js'
 import { categoryIcon } from '../lib/iconFor.js'
 import { accentStyle, textOf } from '../lib/projects.js'
 import Icon from './Icon.jsx'
+import '../styles/trust.css'
 import Mockup from './Mockup.jsx'
 import Picture from './Picture.jsx'
 
@@ -22,6 +23,7 @@ export default function ProjectCard({ project, lang, index = 0, level: Heading =
         <div className="card__top">
           <span className="card__num" aria-hidden="true" dir="ltr">{project.number}</span>
           {mine && <span className="card__mine"><Icon name="check" />{mine}</span>}
+          {project.concept && <span className="card__ours"><Icon name="layers" />{projectsText[lang].ours}</span>}
         </div>
         <div className="card__body">
           {category && <span className="card__chip"><Icon name={categoryIcon(project.en?.category, project.ar?.category)} />{category}</span>}
