@@ -59,7 +59,7 @@ export default function About({ lang }) {
                     </li>
                   ))}
                 </ul>
-                <p aria-live="polite" key={open}>{point.text}</p>
+                <div aria-live="polite"><p key={open}>{point.text}</p></div>
               </div>
             )}
             {facts.length > 0 && (

@@ -56,7 +56,7 @@
 .journey {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'pick' 'stages' 'demo' 'detail';
+  grid-template-areas: 'pick' 'stages' 'demo' 'actions' 'detail';
   gap: 1.5rem;
   margin-top: clamp(2.5rem, 4.5vw, 4rem);
   padding: clamp(1rem, 3vw, 2.5rem);
@@ -125,15 +125,35 @@
   min-height: 2.75rem;
   padding: 0.75rem 0 0;
   border: 0;
-  border-top: 3px solid var(--line);
-  background: transparent;
+  background: linear-gradient(var(--line), var(--line)) top / 100% 3px no-repeat;
   color: var(--muted);
   text-align: start;
-  transition: border-color 0.4s, color 0.25s;
+  transition: color 0.25s;
 }
 
-.journey__stages [data-passed='true'] button {
-  border-top-color: var(--accent);
+/* Each bar fills with its stage's share: of the scroll while held (--p), else of the stage shown. */
+.journey__stages li {
+  position: relative;
+}
+
+.journey__stages li::before {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--accent);
+  content: '';
+  pointer-events: none;
+  transform: scaleX(clamp(0, var(--p, var(--done)) * var(--count) - var(--i), 1));
+  transform-origin: left;
+}
+
+.journey__stages:not([style*='--p']) li::before {
+  transition: transform 0.35s var(--ease);
+}
+
+[dir='rtl'] .journey__stages li::before {
+  transform-origin: right;
 }
 
 .journey__stages button:hover,
@@ -158,14 +178,35 @@
   grid-area: detail;
   display: grid;
   align-content: start;
-  gap: 1.5rem;
+}
+
+/* The stage leaving fades quickly; the next one arrives just after, so the two never mix. */
+.journey__detail > div,
+.journey__actions > div {
+  grid-area: 1 / 1;
+  align-content: start;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.14s ease-in, translate 0.14s ease-in, visibility 0s 0.14s;
+}
+
+.journey__detail > div {
+  translate: 0 0.5rem;
+}
+
+.journey__detail > div[data-on='true'],
+.journey__actions > div[data-on='true'] {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  /* Visible at once (so it can take the focus), faded in a moment later. */
+  transition: opacity 0.26s ease-out 0.1s, translate 0.32s var(--ease) 0.1s;
 }
 
 .journey__detail p {
-  min-height: 3.6em;
   font-size: var(--step-lead);
   line-height: 1.8;
-  animation: rise 0.45s var(--ease) both;
 }
 
 .journey__detail ul {
@@ -179,12 +220,17 @@
   align-items: center;
   gap: 0.65rem;
   color: var(--muted);
-  animation: rise 0.45s var(--ease) calc(var(--i) * 80ms + 80ms) both;
 }
 
 .journey__detail li .icon {
   flex: none;
   color: var(--accent);
+}
+
+.journey__actions {
+  grid-area: actions;
+  display: grid;
+  align-content: start;
 }
 
 .journey__demo {
@@ -199,6 +245,7 @@
   width: 288px;
   max-width: 100%;
   height: 584px;
+  contain: layout style;
 }
 
 .journey__phone > div {
@@ -209,13 +256,13 @@
   min-height: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.45s var(--ease), visibility 0s 0.45s;
+  transition: opacity 0.14s ease-in, visibility 0s 0.14s;
 }
 
 .journey__phone > div[data-on='true'] {
   opacity: 1;
   visibility: visible;
-  transition-delay: 0s;
+  transition: opacity 0.28s ease-out 0.12s, visibility 0s 0.12s;
 }
 
 .journey__phone > .journey__notes {
@@ -265,6 +312,34 @@
   line-height: 1.55;
 }
 
+/* The app's own lists hand the scroll on to the page at their ends. */
+.journey .journey__app [data-lenis-prevent] {
+  overscroll-behavior: auto;
+}
+
+/* Going live: a sheet draws off the screen and the finished app shows from the top down. */
+@media (prefers-reduced-motion: no-preference) {
+  .journey__app .px__screen {
+    position: relative;
+  }
+
+  .journey__app[data-live='true'] .px__screen::after {
+    position: absolute;
+    z-index: 30;
+    inset: 0;
+    border-top: 3px solid var(--accent);
+    background: #fff;
+    content: '';
+    pointer-events: none;
+    animation: go-live 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.05s both;
+  }
+}
+
+@keyframes go-live {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(100% 0 0); visibility: hidden; }
+}
+
 /* Wireframe: the finished app drained to boxes and bars, which then fill with colour. */
 .journey__app[data-live='false'] .px__screen {
   filter: grayscale(1);
@@ -288,6 +363,11 @@
   background: linear-gradient(#cdd2e0, #cdd2e0) center / 100% 0.55em no-repeat !important;
 }
 
+.journey__app[data-live='false'] .px__screen :is(span, i):not(.px__island, .px__battery) {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
 .journey__app[data-live='false'] .px__screen svg {
   opacity: 0.25;
 }
@@ -295,8 +375,8 @@
 @media (min-width: 60rem) {
   .journey {
     grid-template-columns: minmax(0, 1fr) 288px;
-    grid-template-areas: 'pick demo' 'stages demo' 'detail demo';
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'pick demo' 'stages demo' 'detail demo' 'actions demo';
+    grid-template-rows: auto auto auto 1fr;
     column-gap: clamp(2.5rem, 6vw, 6rem);
     row-gap: 2rem;
   }
@@ -1005,7 +1085,7 @@
 
 /* ---------- How we work: held on screen while the scroll moves through the stages ---------- */
 .journey-track[data-pinned] {
-  height: calc(var(--hold) + 110svh);
+  height: calc(var(--hold) + 3 * clamp(19rem, 45svh, 26rem));
 }
 
 .journey-track[data-pinned] .journey {
@@ -1023,13 +1103,43 @@
     zoom: 0.88;
   }
 
-  .journey__detail,
-  .journey__detail > div {
-    gap: 0.75rem;
-  }
-
   .journey__detail ul {
     gap: 0.35rem;
     margin-block: 0.5rem;
   }
+}
+
+/* Shorter still (a laptop browser with its bars open): shrink a little more rather than let go. */
+@media (min-width: 60rem) and (max-height: 43rem) {
+  .journey {
+    row-gap: 0.75rem;
+    padding-block: 1rem;
+  }
+
+  .journey__demo {
+    zoom: 0.8;
+  }
+
+  .journey__detail p {
+    font-size: var(--text);
+    line-height: 1.6;
+  }
+}
+
+/* Phones: a smaller phone, so the stage names, the phone and the next button share one screen.
+   Not below 0.8: the app's smallest buttons stay big enough to press. */
+@media (max-width: 59.999rem) and (max-height: 60rem) {
+  .journey__demo {
+    zoom: 0.86;
+  }
+}
+
+@media (max-width: 59.999rem) and (max-height: 46rem), (max-width: 24rem) {
+  .journey__demo {
+    zoom: 0.8;
+  }
+}
+
+.journey__stages {
+  scroll-margin-top: 5rem;
 }

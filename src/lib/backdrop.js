@@ -180,8 +180,14 @@ export function mountBackdrop(canvas, variant, still) {
     paint(seconds, local)
     c.globalAlpha = 1
   }
+  // A drawing that moves this slowly needs 30 frames a second at most, and none while the page
+  // scrolls: those frames belong to the scroll.
+  let scrolled = -Infinity
+  const scrolling = () => {
+    scrolled = performance.now()
+  }
   const job = (time) => {
-    if (light() && time - last < 32) return true
+    if (time - last < 32 || performance.now() - scrolled < 120) return true
     last = time
     draw(time / 1000)
     return true
@@ -200,10 +206,8 @@ export function mountBackdrop(canvas, variant, still) {
     if (!w || !h || (w === width && h === height)) return
     width = w
     height = h
-    const ratio = light() ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
-    canvas.width = Math.round(width * ratio)
-    canvas.height = Math.round(height * ratio)
-    c.setTransform(ratio, 0, 0, ratio, 0, 0)
+    canvas.width = Math.round(width)
+    canvas.height = Math.round(height)
     paint = make(c, { width, height, light: light(), random: seeded(7 + variant.length * 131) })
     draw(still ? 0 : performance.now() / 1000)
   }
@@ -231,10 +235,12 @@ export function mountBackdrop(canvas, variant, still) {
     window.addEventListener('pointermove', move, { passive: true })
     document.documentElement.addEventListener('pointerleave', leave)
   }
+  if (!still) window.addEventListener('scroll', scrolling, { passive: true })
   tint()
   size()
 
   return () => {
+    window.removeEventListener('scroll', scrolling)
     stop?.()
     sizes.disconnect()
     theme.disconnect()
