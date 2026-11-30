@@ -15,7 +15,7 @@ import { categoryIcon, skillIcon } from '../lib/iconFor.js'
 import { clamp, onScrollFrame } from '../lib/motion.js'
 import { accentStyle, related, textOf } from '../lib/projects.js'
 import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
-import { DEMOS, SYSTEMS } from '../prototypes/ids.js'
+import { DEMOS, FULL, SYSTEMS } from '../prototypes/ids.js'
 
 const Prototype = lazy(() => import('../prototypes/index.jsx'))
 
@@ -45,7 +45,8 @@ export default function CaseStudy({ project, list, lang }) {
   const features = (project[lang]?.features?.some(Boolean) ? project[lang] : project[lang === 'ar' ? 'en' : 'ar'])?.features?.filter(Boolean) ?? []
   const stack = project.stack?.filter(Boolean) ?? []
   const links = (project.links ?? []).filter((link) => webUrl(link.url))
-  const shots = project.screens?.filter((url) => imageUrl(url)) ?? []
+  const full = FULL.includes(project.demo)
+  const shots = full ? [] : project.screens?.filter((url) => imageUrl(url)) ?? []
   const demo = !shots.length && DEMOS.includes(project.demo)
   const others = related(list, project)
   const live = embedUrl(project.embed)

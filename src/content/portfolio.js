@@ -160,7 +160,7 @@ export const projects = [
   },
   // Pictures are screens from the app's designs, which the owner sent.
   {
-    id: 'hawaliik', slug: 'hawaliik', concept: false, builtin: true, accent: '#5a1fc7', demo: '', icon: '', cover: '',
+    id: 'hawaliik', slug: 'hawaliik', concept: false, builtin: true, accent: '#5a1fc7', demo: 'hawaliik', icon: '', cover: '',
     screens: ['products', 'welcome', 'product', 'supplier', 'category', 'sign-in'].map((name) => `/work/hawaliik/${name}.webp`),
     embed: '', stack: [], links: [],
     ar: { title: 'حواليك', category: 'سوق الموردين', role: 'بناء تطبيق الموبايل بالكامل', summary: 'سوق يجمع الموردين ومنتجاتهم: تتصفّح، وتقارن، ثم ترسل استفسارًا أو تطلب عينة.', features: ['تصفّح المنتجات والموردين حسب التصنيف', 'ترتيب وتصفية حسب السعر وأقل كمية للطلب والتقييم', 'صفحة منتج لإرسال استفسار أو طلب عينة', 'صفحة مورد بمنتجاته وشهاداته وتقييماته', 'تسجيل الدخول بالبريد أو Google أو Apple'] },

@@ -71,3 +71,8 @@
 ## Owner, 2026-11-30 18:55
 - The large project cards sit side by side in a slider that swipes and moves on by itself with a smooth
   transition (not stacked).
+
+## Owner, 2026-11-30 19:02
+- The Hawaliik case page is interactive, built from his designs (`src/prototypes/hawaliik/`), using Motion.
+  Keep it faithful to the designs. It must never take real sign-in details or send anything. The
+  Woolmark mark in the designs is left out.

@@ -25,7 +25,8 @@ contact, footer. Pictures of the Gomla demos on the home page live in `public/wo
 when those demos change.
 
 `projects` holds two real apps (AmanX Executive, which the owner designed and built, with screenshots and a
-live demo; and Hawaliik, whose mobile app he built, with screens from its designs) and six interactive designs of our own with invented names (`concept: true`; the section says they are our
+live demo; and Hawaliik, whose mobile app he built, with screens from its designs: its case page runs an interactive version built from those designs, whose prices,
+ratings and reviews are the designs' sample figures) and six interactive designs of our own with invented names (`concept: true`; the section says they are our
 designs, not client work). Bundled projects show until one is published from the dashboard; the designs can be
 hidden (`projectsText.showSamples`). A live demo runs only from an origin listed in `src/lib/embed.js` and in
 the `frame-src` rule of `vercel.json`.
@@ -85,15 +86,19 @@ Each large one is a separate chunk, requested only where it is used (sizes are g
 - `lenis` (about 6 kB): smooth mouse-wheel scrolling, which CSS `scroll-behavior` cannot do. It moves
   the native scroll position, so sticky sections and scroll effects keep working. Not loaded under
   reduced motion.
+- `motion` and `@fontsource/poppins` (about 60 kB of script): used only by the interactive Hawaliik demo
+  (`src/prototypes/hawaliik/`). Motion gives it what an app needs and CSS alone does not: screens that
+  leave as the next arrives, sheets and stories that can be pulled closed, swipes and springs. Poppins
+  is the app design's own font. Both are in the demo's separate chunk, loaded when that demo opens.
 
 The wireframe solid behind the portrait is drawn on a 2D canvas (`src/lib/polyhedron.js`), "how we
 work" is held with CSS `position: sticky` plus one scroll listener (`src/lib/hold.js`), a project card
 grows into its page with the browser's View Transitions where supported, and section backgrounds and mouse
-effects are plain canvas and CSS on one shared frame loop, so there is no 3D or animation library. Line
+effects are plain canvas and CSS on one shared frame loop, so the site itself needs no 3D or animation library. Line
 icons are drawn for this site (`src/components/Icon.jsx`).
 
 Fonts are self-hosted through the `@fontsource` packages (all SIL Open Font License), so the page does not
-depend on a third-party font server: Manrope for Latin, Alexandria for Arabic headings and IBM Plex Sans
+depend on a third-party font server (Poppins is only for the Hawaliik demo, above): Manrope for Latin, Alexandria for Arabic headings and IBM Plex Sans
 Arabic for Arabic text.
 
 ## Icons
