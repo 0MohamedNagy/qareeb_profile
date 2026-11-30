@@ -67,3 +67,7 @@
 - Hawaliik (حواليك) is a real app: the owner says he built the whole mobile app, and asked for it as a
   large project card like AmanX Executive, with screens from the design files he sent. Do not claim he
   designed it, and add no stack, store link or numbers he has not given.
+
+## Owner, 2026-11-30 18:55
+- The large project cards sit side by side in a slider that swipes and moves on by itself with a smooth
+  transition (not stacked).

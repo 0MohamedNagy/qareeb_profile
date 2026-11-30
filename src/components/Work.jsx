@@ -7,6 +7,7 @@ import { imageUrl } from '../lib/url.js'
 import { DEMOS, SYSTEMS } from '../prototypes/ids.js'
 import Backdrop from './Backdrop.jsx'
 import FeatureCard from './FeatureCard.jsx'
+import FeatureSlider from './FeatureSlider.jsx'
 import Icon from './Icon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import SectionHead from './SectionHead.jsx'
@@ -49,11 +50,8 @@ export default function Work({ lang }) {
           <Empty lang={lang} />
         ) : (
           <>
-            {featured.length > 0 && (
-              <div className="work__featured">
-                {featured.map((project) => <FeatureCard key={project.slug} project={project} lang={lang} />)}
-              </div>
-            )}
+            {featured.length > 1 ? <FeatureSlider projects={featured} lang={lang} />
+              : featured.map((project) => <FeatureCard key={project.slug} project={project} lang={lang} />)}
             {kinds.length > 0 && (
               <div className="work__kinds" role="group" aria-label={t.kinds}>
                 {kinds.map(([id, icon]) => (

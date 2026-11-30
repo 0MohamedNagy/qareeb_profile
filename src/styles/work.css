@@ -997,20 +997,149 @@
   }
 }
 
-.work__featured {
+/* The real apps side by side: swipe, use the controls, or let them move on. */
+.slider__track {
   display: grid;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  grid-auto-columns: 90%;
+  grid-auto-flow: column;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  /* Room for the focus ring, which the scroll box would clip. */
+  padding: 0.5rem;
+  margin-inline: -0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-/* Every second card puts its screens on the other side. */
-@media (min-width: 60rem) {
-  .feature:nth-child(even) {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  }
+.slider__track::-webkit-scrollbar {
+  display: none;
+}
 
-  .feature:nth-child(even) .feature__media {
-    order: -1;
-  }
+.slider__track > li {
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+/* The first and last slides rest against their own edge. */
+.slider__track > li:first-child {
+  scroll-snap-align: start;
+}
+
+.slider__track > li:last-child {
+  scroll-snap-align: end;
+}
+
+/* The one in front is full size and full colour; its screens step forward as it arrives. */
+.slider__track .feature {
+  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease), scale 0.6s var(--ease), filter 0.6s var(--ease);
+}
+
+.slider__track > li[data-active='false'] .feature {
+  scale: 0.94;
+  filter: brightness(0.7) saturate(0.7);
+}
+
+.slider__track .feature__media img {
+  transition: translate 0.7s var(--ease);
+}
+
+.slider__track .feature__media img:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.slider__track .feature__media img:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.slider__track > li[data-active='false'] .feature__media img {
+  translate: 0 45%;
+}
+
+.slider__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.slider__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  transition: border-color 0.18s, scale 0.15s;
+}
+
+.slider__arrow:hover {
+  border-color: var(--accent);
+}
+
+.slider__arrow:active {
+  scale: 0.94;
+}
+
+.slider__arrow--back .icon {
+  rotate: 180deg;
+}
+
+.slider__dots {
+  display: flex;
+}
+
+.slider__dots button {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+}
+
+.slider__dots i {
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 99rem;
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+  transition: width 0.35s var(--ease), background-color 0.2s;
+}
+
+.slider__dots [aria-current='true'] i {
+  width: 2.75rem;
+}
+
+/* Stopped, or under reduced motion: the current dot is simply filled. */
+.slider__dots [aria-current='true'] i:empty {
+  background: var(--accent);
+}
+
+/* The timer: when the bar is full the next slide comes. */
+.slider__dots b {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: slide-timer 6s linear forwards;
+}
+
+[dir='rtl'] .slider__dots b {
+  transform-origin: right;
+}
+
+.slider__dots b[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes slide-timer {
+  from { transform: scaleX(0); }
 }
 
 .work__kinds {
