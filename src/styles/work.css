@@ -731,75 +731,12 @@
   width: 100%;
 }
 
-.live__fit {
-  display: grid;
-  justify-items: center;
-  width: 100%;
-  min-width: 0;
-}
-
-.live__room {
-  position: relative;
-}
-
-/* Drawn at 410 x 864 (a 390px wide screen), then scaled as one piece. */
-.live__phone {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  width: 410px;
-  height: 864px;
-  padding: 10px;
-  overflow: hidden;
-  border-radius: 58px;
-  background: #0b0f1f;
-  box-shadow: inset 0 0 0 1.5px #4a5272, 0 24px 48px -20px rgb(3 8 28 / 0.55);
-  transform-origin: top left;
-}
-
-.live__status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  direction: ltr;
-  height: 44px;
-  flex: none;
-  padding: 0 30px;
-  border-radius: 48px 48px 0 0;
-  background: #0f0f14;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.live__status i {
-  width: 110px;
-  height: 30px;
-  border-radius: 30px;
-  background: #000;
-}
-
-.live__status b {
-  width: 24px;
-  height: 12px;
-  border: 1.5px solid #fff;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #fff 70%, transparent 0) content-box;
-  padding: 1.5px;
-}
-
 .live__view {
   display: grid;
   flex: 1;
   min-height: 0;
   overflow: hidden;
   background: #0f0f14;
-}
-
-.live__phone .live__view {
-  border-radius: 0 0 48px 48px;
 }
 
 .live__view > * {
