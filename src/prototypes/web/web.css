@@ -1,0 +1,258 @@
+/* The browser window and the controls shared by the two web demos. */
+.wb {
+  --ink: #12211d;
+  --soft: #51615d;
+  --rule: #e3e9e7;
+  --paper: #f4f7f6;
+  --tint: color-mix(in srgb, var(--c) 10%, #fff);
+  --lift: 0 1px 2px rgb(10 40 32 / 0.05), 0 10px 24px -16px rgb(10 40 32 / 0.28);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 500px;
+  overflow: clip;
+  border: 1px solid #c9d3d0;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 24px 48px -24px rgb(3 20 15 / 0.45);
+  color: var(--ink);
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: start;
+}
+
+.wb :is(h2, h3, h4, p, ul, ol, figure) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.wb :is(h2, h3, h4) {
+  font-family: inherit;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wb ul,
+.wb ol {
+  list-style: none;
+}
+
+.wb button,
+.wb input {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.wb button {
+  cursor: pointer;
+}
+
+.wb button:disabled,
+.wb button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.wb :focus-visible {
+  outline: 2px solid var(--text-c);
+  outline-offset: 2px;
+}
+
+.wb__chrome {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;
+  height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid #cfd9d6;
+  background: #e6ecea;
+}
+
+.wb__dots {
+  display: flex;
+  gap: 5px;
+}
+
+.wb__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef6a5f;
+}
+
+.wb__dots i:nth-child(2) { background: #f2bd4a; }
+.wb__dots i:nth-child(3) { background: #57bd62; }
+
+.wb__url {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: min(250px, 100%);
+  min-width: 0;
+  height: 23px;
+  margin-inline: auto;
+  border-radius: 8px;
+  background: #fff;
+  color: #46544f;
+  font-size: 11px;
+}
+
+.wb__url .wb-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.wb__spacer {
+  width: 37px;
+}
+
+.wb__view {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+}
+
+.wb .wb-icon {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wb[dir='rtl'] .wb-icon--flip {
+  transform: scaleX(-1);
+}
+
+.wb .wb-logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.wb-logo rect {
+  fill: var(--c);
+}
+
+.wb-logo path {
+  fill: var(--on-c);
+}
+
+.wb-logo .wb-logo__tape {
+  fill: #ffd36b;
+}
+
+.wb .wb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: var(--c);
+  color: var(--on-c);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: filter 0.2s, scale 0.15s, background-color 0.2s;
+}
+
+.wb .wb-btn:hover {
+  filter: brightness(1.1);
+}
+
+.wb .wb-btn:active {
+  scale: 0.97;
+}
+
+.wb .wb-btn--line {
+  border-color: var(--rule);
+  background: #fff;
+  color: var(--ink);
+}
+
+.wb .wb-btn--line:hover {
+  border-color: var(--c);
+  filter: none;
+}
+
+.wb .wb-btn[aria-disabled='true'] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--soft);
+  filter: none;
+  scale: 1;
+}
+
+.wb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wb-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  direction: ltr;
+}
+
+.wb .wb-stepper button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--tint);
+}
+
+.wb .wb-stepper button:disabled {
+  opacity: 0.4;
+}
+
+.wb-stepper .wb-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.wb-stepper output {
+  min-width: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@keyframes wb-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes wb-pop {
+  50% {
+    scale: 1.16;
+  }
+}

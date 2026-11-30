@@ -7,6 +7,7 @@ import Picture from '../components/Picture.jsx'
 import ProjectArt from '../components/ProjectArt.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import Screens from '../components/Screens.jsx'
+import WebDemos from '../components/WebDemos.jsx'
 import { useContent } from '../content/context.js'
 import { brandOf } from '../lib/brands.js'
 import { embedUrl } from '../lib/embed.js'
@@ -14,7 +15,7 @@ import { categoryIcon, skillIcon } from '../lib/iconFor.js'
 import { clamp, onScrollFrame } from '../lib/motion.js'
 import { accentStyle, related, textOf } from '../lib/projects.js'
 import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
-import { DEMOS } from '../prototypes/ids.js'
+import { DEMOS, SYSTEMS } from '../prototypes/ids.js'
 
 const Prototype = lazy(() => import('../prototypes/index.jsx'))
 
@@ -133,6 +134,8 @@ export default function CaseStudy({ project, list, lang }) {
           )}
         </div>
       </div>
+
+      {demo && SYSTEMS.includes(project.demo) && <WebDemos key={project.slug} project={project} lang={lang} title={title} />}
 
       {others.length > 0 && (
         <section className="section related tone-b backdrop-host" aria-labelledby="related-title">

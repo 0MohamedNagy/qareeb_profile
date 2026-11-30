@@ -30,7 +30,7 @@ export default function App({ ready = true }) {
   let description = hero[lang].lead
   if (route.name === 'projects') title = `${projectsText[lang].allTitle} | ${name}`
   else if (project) {
-    title = `${textOf(project, lang, 'title')}${project.concept ? ` (${projectsText[lang].concept})` : ''} | ${name}`
+    title = `${textOf(project, lang, 'title')} | ${name}`
     description = textOf(project, lang, 'summary') || description
   } else if (!home && ready) title = `${ui[lang].notFound} | ${name}`
 

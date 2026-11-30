@@ -801,3 +801,53 @@
 .card__media .mockup__phone.shot img {
   object-position: top;
 }
+
+.system {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.system__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.system__head h2 {
+  font-size: var(--heading);
+}
+
+.system__head p {
+  color: var(--muted);
+}
+
+.system__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.system__tabs button {
+  min-height: 2.75rem;
+}
+
+.system__tabs button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.system__view {
+  width: min(100%, 47.5rem);
+  min-height: 31.25rem;
+  margin-inline: auto;
+}
+
+.case:has(.system) {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
