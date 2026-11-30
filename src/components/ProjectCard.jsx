@@ -1,5 +1,6 @@
 import { useContent } from '../content/context.js'
 import { useReveal } from '../lib/motion.js'
+import { categoryIcon } from '../lib/iconFor.js'
 import { accentStyle, textOf } from '../lib/projects.js'
 import Icon from './Icon.jsx'
 import Mockup from './Mockup.jsx'
@@ -17,7 +18,7 @@ export default function ProjectCard({ project, lang, index = 0, level: Heading =
   const summary = textOf(project, lang, 'summary')
   return (
     <li className="reveal" ref={ref} style={{ '--i': index % 3 }}>
-      <article className="card" style={accentStyle(project)}>
+      <article className="card" style={accentStyle(project)} data-tilt="">
         <div className="card__media">
           <Mockup project={project} lang={lang} />
         </div>
@@ -26,7 +27,7 @@ export default function ProjectCard({ project, lang, index = 0, level: Heading =
           <Concept project={project} lang={lang} />
         </div>
         <div className="card__body">
-          {category && <span className="card__chip">{category}</span>}
+          {category && <span className="card__chip"><Icon name={categoryIcon(project.en?.category, project.ar?.category)} />{category}</span>}
           <Heading className="card__title">
             <Picture className="glyph" src={project.icon} />
             <a href={`/projects/${encodeURIComponent(project.slug)}`}>{textOf(project, lang, 'title')}</a>

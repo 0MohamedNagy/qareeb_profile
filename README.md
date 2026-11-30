@@ -74,21 +74,36 @@ preview servers already do). Add any new route in both places.
 Each large one is a separate chunk, requested only where it is used (sizes are gzipped).
 
 - `react`, `react-dom`
+- `simple-icons`: the real brand marks (Flutter, Dart, Firebase and others) on the skills, contact and
+  stack items, rather than redrawn or copied logos. Only the marks imported in `src/lib/brands.js` are
+  bundled. The package is CC0 1.0; marks it lists under another licence (Android, Git) are not used.
+  Every mark remains a trademark of its owner and is shown only to name that technology.
 - `lenis` (about 6 kB): smooth mouse-wheel scrolling, which CSS `scroll-behavior` cannot do. It moves
   the native scroll position, so sticky sections and scroll effects keep working. Not loaded under
   reduced motion.
 
 The wireframe solid behind the portrait is drawn on a 2D canvas (`src/lib/polyhedron.js`), the pinned
-education panels use CSS `position: sticky` plus one scroll listener, and skill tiles are lettered
-monograms drawn by the page, so there is no 3D, animation or icon library.
+education panels use CSS `position: sticky` plus one scroll listener, and section backgrounds and mouse
+effects are plain canvas and CSS on one shared frame loop, so there is no 3D or animation library. Line
+icons are drawn for this site (`src/components/Icon.jsx`).
 
 Fonts come from Google Fonts: Manrope (SIL Open Font License; its heaviest weight is 800) and IBM Plex
 Sans Arabic (SIL Open Font License).
 
+## Icons
+
+An icon uploaded in the dashboard comes first, then the brand mark, then a line icon chosen from the
+text (`src/lib/iconFor.js`).
+
 ## Motion
 
+With a mouse (and no reduced motion) there is also a cursor ring, magnetic buttons, tilting cards, a
+spotlight per section and parallax on the first screen; the native cursor stays. Touch screens get
+lighter backgrounds and none of the mouse effects.
+
 Reduced motion turns off the entrance, smooth scrolling, marquees and every transition; the education
-panels become a vertical stack (also on screens shorter than 34rem) and the wireframe is a still frame.
+panels become a vertical stack (also on screens shorter than 34rem) and the wireframe and section backgrounds
+are still frames.
 
 ## Layout
 
@@ -97,9 +112,9 @@ panels become a vertical stack (also on screens shorter than 34rem) and the wire
 - `src/prototypes/` the six built-in interactive phone apps (one chunk)
 - `src/admin/` the dashboard; its wording is in `strings.js`
 - `src/content/` text and the content context
-- `src/lib/` routing, motion, smooth scrolling, wireframe canvas, heading fit, language and theme, URL checks
+- `src/lib/` routing, motion, smooth scrolling, mouse effects, canvas drawings, icons, heading fit, language and theme, URL checks
 - `src/styles/` `tokens.css` (colours, type scale, spacing), `base.css`, `chrome.css`, `hero.css`,
-  `sections.css`, `work.css`
+  `sections.css`, `work.css`, `effects.css`
 - `public/` favicon and touch icon
 
 `src/lib/registrations.js`, `src/lib/requests.js` (imported by a test in `supabase/`) and the older

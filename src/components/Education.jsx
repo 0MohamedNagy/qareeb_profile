@@ -3,6 +3,8 @@ import { useContent } from '../content/context.js'
 import { fit } from '../lib/fit.js'
 import { clamp, onScrollFrame, useReducedMotion } from '../lib/motion.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
+import { studyIcon } from '../lib/iconFor.js'
+import Backdrop from './Backdrop.jsx'
 import Icon from './Icon.jsx'
 import { Eyebrow } from './SectionHead.jsx'
 
@@ -54,8 +56,9 @@ export default function Education({ lang }) {
   if (education.length === 0) return null
 
   return (
-    <section className="education tone-a" id="education" aria-labelledby="education-title" data-pinned={pinned || undefined} ref={section}>
+    <section className="education tone-a backdrop-host" id="education" aria-labelledby="education-title" data-pinned={pinned || undefined} ref={section}>
       <div className="education__view" ref={view}>
+        <Backdrop variant="orbits" />
         <div className="education__track" ref={track}>
           <div className="panel panel--intro">
             <div className="wrap fit">
@@ -73,9 +76,9 @@ export default function Education({ lang }) {
                   <div className="wrap fit">
                     <span className="panel__num" aria-hidden="true">{number(index + 1)}</span>
                     {study.example && <p className="example">{t.example || (lang === 'ar' ? 'مثال' : 'Example')}</p>}
-                    {item.years && <p className="panel__years">{item.years}</p>}
+                    {item.years && <p className="panel__years"><Icon name="calendar" />{item.years}</p>}
                     {item.degree && <h3 style={fit(item.degree)}>{item.degree}</h3>}
-                    {item.school && <p className="panel__school">{item.school}</p>}
+                    {item.school && <p className="panel__school"><Icon name={studyIcon(item.degree)} />{item.school}</p>}
                     {item.note && <p className="panel__note">{item.note}</p>}
                   </div>
                 </li>

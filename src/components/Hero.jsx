@@ -49,7 +49,7 @@ export default function Hero({ lang }) {
                 {t.primary}<i aria-hidden="true"><Icon name="arrow" /></i>
               </a>
             )}
-            {t.secondary && <a className="button" href="#contact">{t.secondary}</a>}
+            {t.secondary && <a className="button" href="#contact"><Icon name="chat" />{t.secondary}</a>}
           </div>
         </div>
 

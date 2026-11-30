@@ -41,24 +41,25 @@ export default function Farm({ lang, accent, name }) {
             {plots.map((plot) => (
               <button key={plot.id} type="button" data-dry={thirsty(plot)} onClick={() => nav.open(plot.id)}>
                 <b>{plot.crop}</b>
-                <small>{t('قطعة', 'Plot')} {plot.id} · {plot.area} {t('فدان', 'ac')}</small>
-                <span>{thirsty(plot) ? t('محتاجة ري', 'Needs water') : t('تمام', 'Fine')}</span>
+                <small>{t('قطعة', 'Plot')} {plot.id}</small>
+                <small>{t(`المساحة بالفدان: ${plot.area}`, `${plot.area} ac`)}</small>
+                <span>{thirsty(plot) ? t('تحتاج إلى ري', 'Needs water') : t('بحالة جيدة', 'Fine')}</span>
               </button>
             ))}
           </div>
-          <p className="px-note">{t('اضغط على قطعة لتسجيل رية.', 'Tap a plot to log an irrigation.')}</p>
+          <p className="px-note">{t('اضغط على قطعة لتسجيل ريّة.', 'Tap a plot to log an irrigation.')}</p>
         </>
       )}
       {opened && (
         <>
           <Card tone="solid">
-            <Tag>{thirsty(opened) ? t('محتاجة ري', 'Needs water') : t('تمام', 'Fine')}</Tag>
+            <Tag>{thirsty(opened) ? t('تحتاج إلى ري', 'Needs water') : t('بحالة جيدة', 'Fine')}</Tag>
             <p className="px-big">{opened.crop}</p>
-            <p>{opened.area} {t('فدان', 'acres')}</p>
+            <p>{t(`المساحة بالفدان: ${opened.area}`, `${opened.area} ${opened.area === 1 ? 'acre' : 'acres'}`)}</p>
           </Card>
           <Row title={t('مدة الري (دقيقة)', 'Minutes')} end={<Stepper label={t('المدة', 'Duration')} value={minutes} min={10} max={90} step={5} onChange={setMinutes} />} />
-          <Button onClick={irrigate}>{t('سجّل الرية', 'Log irrigation')}</Button>
-          {watered.some((w) => w.plot === opened.id) && <p className="px-note" role="status">{t('اتسجّلت على الجهاز', 'Saved on this phone')}</p>}
+          <Button onClick={irrigate}>{t('سجّل الريّة', 'Log irrigation')}</Button>
+          {watered.some((w) => w.plot === opened.id) && <p className="px-note" role="status">{t('حُفظت على الجهاز', 'Saved on this phone')}</p>}
         </>
       )}
       {nav.tab === 'tasks' && (
@@ -76,15 +77,15 @@ export default function Farm({ lang, accent, name }) {
         <>
           <Card tone={pending ? 'warn' : undefined}>
             <p className="px-split">
-              <b>{pending ? t(`${pending} في انتظار المزامنة`, `${pending} waiting to sync`) : t('كل حاجة متزامنة', 'Everything is synced')}</b>
+              <b>{pending ? t(`بانتظار المزامنة: ${pending}`, `${pending} waiting to sync`) : t('كل البيانات متزامنة', 'Everything is synced')}</b>
             </p>
-            {pending > 0 && <Button onClick={() => setPending(0)}>{t('زامن دلوقتي', 'Sync now')}</Button>}
+            {pending > 0 && <Button onClick={() => setPending(0)}>{t('زامن الآن', 'Sync now')}</Button>}
           </Card>
           <Head>{t('الأحدث', 'Latest')}</Head>
           {watered.map((entry, i) => (
-            <Row key={`${entry.plot}-${watered.length - i}`} lead={<Glyph name="drop" />} title={label(plots.find((p) => p.id === entry.plot))} text={`${entry.minutes} ${t('دقيقة ري', 'min irrigation')}`} />
+            <Row key={`${entry.plot}-${watered.length - i}`} lead={<Glyph name="drop" />} title={label(plots.find((p) => p.id === entry.plot))} text={t(`مدة الري: ${entry.minutes} د`, `${entry.minutes} min irrigation`)} />
           ))}
-          <Row lead={<Glyph name="box" />} title={t('حصاد القطعة 2', 'Harvest, plot 2')} text={t('أمس · 12 قفص', 'Yesterday · 12 crates')} />
+          <Row lead={<Glyph name="box" />} title={t('حصاد القطعة 2', 'Harvest, plot 2')} text={t('أمس · 12 قفصًا', 'Yesterday · 12 crates')} />
           <Row lead={<Glyph name="drop" />} title={t('ري القطعة 4', 'Irrigation, plot 4')} text={t('أمس · 45 دقيقة', 'Yesterday · 45 min')} />
         </>
       )}

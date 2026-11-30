@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
+import { NAV_ICONS } from '../lib/iconFor.js'
 import { onScrollFrame } from '../lib/motion.js'
 import { lockScroll } from '../lib/smooth.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
@@ -72,6 +73,7 @@ export default function Header({ lang, theme, onLang, onTheme, home }) {
             {shownSections(content).map((id, index) => (
               <li key={id} style={{ '--i': index }}>
                 <a href={home ? `#${id}` : `/#${id}`} aria-current={current === id ? 'location' : undefined} onClick={close}>
+                  <Icon className="nav__icon" name={NAV_ICONS[id]} />
                   {t.nav[id]}
                 </a>
               </li>

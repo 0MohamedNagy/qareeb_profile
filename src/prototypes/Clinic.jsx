@@ -15,16 +15,16 @@ export default function Clinic({ lang, accent, name }) {
     [t('دواء تجريبي ب', 'Sample medicine B'), t('2 ظهرًا', '2 pm')],
     [t('دواء تجريبي ج', 'Sample medicine C'), t('9 مساءً', '9 pm')],
   ]
-  const questions = [t('أقدر أغيّر ميعاد الجرعة؟', 'Can I move a dose?'), t('إمتى أعيد التحليل؟', 'When do I repeat the test?'), t('ينفع أتمرّن؟', 'Is exercise fine?')]
+  const questions = [t('هل يمكنني تغيير موعد الجرعة؟', 'Can I move a dose?'), t('متى أعيد التحليل؟', 'When do I repeat the test?'), t('هل يمكنني ممارسة الرياضة؟', 'Is exercise fine?')]
   const count = taken.filter(Boolean).length
   const visit = nav.detail === 'visit'
-  const titles = { home: t('النهارده', 'Today'), meds: t('الأدوية', 'Medicines'), log: t('القياسات', 'Readings'), ask: t('أسئلتي', 'My questions') }
+  const titles = { home: t('اليوم', 'Today'), meds: t('الأدوية', 'Medicines'), log: t('القياسات', 'Readings'), ask: t('أسئلتي', 'My questions') }
 
   return (
-    <Phone lang={lang} accent={accent} name={name} nav={nav} title={visit ? t('الزيارة الجاية', 'Next visit') : titles[nav.tab]}
+    <Phone lang={lang} accent={accent} name={name} nav={nav} title={visit ? t('الزيارة القادمة', 'Next visit') : titles[nav.tab]}
       subtitle={t('عيادة تجريبية', 'Sample clinic')}
       tabs={[
-        { id: 'home', icon: 'home', label: t('النهارده', 'Today') },
+        { id: 'home', icon: 'home', label: t('اليوم', 'Today') },
         { id: 'meds', icon: 'pill', label: t('الأدوية', 'Meds'), badge: meds.length - count },
         { id: 'log', icon: 'chart', label: t('القياسات', 'Log') },
         { id: 'ask', icon: 'ask', label: t('أسئلة', 'Ask') },
@@ -32,21 +32,21 @@ export default function Clinic({ lang, accent, name }) {
       {nav.tab === 'home' && !visit && (
         <>
           <Card tone="solid">
-            <Tag>{t('الزيارة الجاية', 'Next visit')}</Tag>
+            <Tag>{t('الزيارة القادمة', 'Next visit')}</Tag>
             <p className="px-big">{t('الخميس 11:30', 'Thursday 11:30')}</p>
             <p>{t('طبيب تجريبي · متابعة', 'Sample doctor · follow-up')}</p>
           </Card>
           <Row lead={<Glyph name="list" />} title={t('تعليمات قبل الزيارة', 'Before you come')} text={t('3 خطوات', '3 steps')} onClick={() => nav.open('visit')} />
-          <Row lead={<Glyph name="pill" />} title={t('جرعات اليوم', 'Doses today')} text={`${count} / ${meds.length}`} onClick={() => nav.go('meds')} />
+          <Row lead={<Glyph name="pill" />} title={t('جرعات اليوم', 'Doses today')} text={`\u2066${count} / ${meds.length}\u2069`} onClick={() => nav.go('meds')} />
           <Row lead={<Glyph name="chart" />} title={t('آخر قياس', 'Latest reading')} text={String(readings.at(-1))} onClick={() => nav.go('log')} />
         </>
       )}
       {visit && (
         <>
-          <Row lead={<span className="px-num">1</span>} title={t('هات آخر تحاليل', 'Bring your latest tests')} />
-          <Row lead={<span className="px-num">2</span>} title={t('سجّل القياسات كل يوم', 'Log a reading daily')} />
-          <Row lead={<span className="px-num">3</span>} title={t('اكتب أسئلتك', 'Note your questions')} />
-          <Button onClick={() => nav.go('ask')}>{t('أضف سؤال', 'Add a question')}</Button>
+          <Row lead={<span className="px-num">1</span>} title={t('أحضر أحدث التحاليل', 'Bring your latest tests')} />
+          <Row lead={<span className="px-num">2</span>} title={t('سجّل قياسًا كل يوم', 'Log a reading daily')} />
+          <Row lead={<span className="px-num">3</span>} title={t('دوّن أسئلتك', 'Note your questions')} />
+          <Button onClick={() => nav.go('ask')}>{t('أضف سؤالًا', 'Add a question')}</Button>
         </>
       )}
       {nav.tab === 'meds' && (
@@ -74,12 +74,12 @@ export default function Clinic({ lang, accent, name }) {
       )}
       {nav.tab === 'ask' && (
         <>
-          <Head>{t('اختار سؤال تضيفه', 'Tap a question to add it')}</Head>
+          <Head>{t('اختر سؤالًا لإضافته', 'Tap a question to add it')}</Head>
           {questions.map((q, i) => (
             <Check key={q} title={q} checked={asked.includes(i)} onChange={(on) => setAsked(on ? [...asked, i] : asked.filter((n) => n !== i))} />
           ))}
           <p className="px-note" role="status">
-            {asked.length ? t(`${asked.length} هتظهر للدكتور وقت الزيارة`, `${asked.length} ready for your visit`) : t('لسه ما ضفتش أسئلة', 'No questions yet')}
+            {asked.length ? t(`الأسئلة الجاهزة للزيارة: ${asked.length}`, `${asked.length} ready for your visit`) : t('لم تُضِف أسئلة بعد', 'No questions yet')}
           </p>
         </>
       )}

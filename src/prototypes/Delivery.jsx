@@ -37,7 +37,7 @@ export default function Delivery({ lang, accent, name }) {
   const titles = { route: t('خط السير', 'Route'), list: t('الشحنات', 'Shipments'), day: t('ملخص اليوم', 'Today') }
   const row = (stop) => (
     <Row key={stop.id} lead={<span className="px-num">{stops.indexOf(stop) + 1}</span>} title={stop.who} text={stop.where}
-      end={<Tag tone={delivered.includes(stop.id) ? 'quiet' : undefined}>{delivered.includes(stop.id) ? t('اتسلّمت', 'Done') : money(stop.cash)}</Tag>}
+      end={<Tag tone={delivered.includes(stop.id) ? 'quiet' : undefined}>{delivered.includes(stop.id) ? t('تم', 'Done') : money(stop.cash)}</Tag>}
       onClick={() => open(stop.id)} />
   )
 
@@ -51,32 +51,32 @@ export default function Delivery({ lang, accent, name }) {
       {!opened && nav.tab === 'route' && (
         <>
           <RouteMap stops={stops} delivered={delivered} label={t('خريطة تجريبية بثلاث محطات', 'Sample map with three stops')} />
-          <Head>{next ? t('المحطة الجاية', 'Next stop') : t('خلصت كل المحطات', 'All stops done')}</Head>
+          <Head>{next ? t('المحطة التالية', 'Next stop') : t('انتهت كل المحطات', 'All stops done')}</Head>
           {next && row(next)}
           {next && <Button onClick={() => open(next.id)}>{t('وصلت', 'I have arrived')}</Button>}
         </>
       )}
       {!opened && nav.tab === 'list' && (
         <>
-          <Chips label={t('الحالة', 'Status')} value={filter} onChange={setFilter} options={[['open', t('باقية', 'Open')], ['done', t('اتسلّمت', 'Delivered')]]} />
+          <Chips label={t('الحالة', 'Status')} value={filter} onChange={setFilter} options={[['open', t('متبقية', 'Open')], ['done', t('مُسلَّمة', 'Delivered')]]} />
           {stops.filter((s) => delivered.includes(s.id) === (filter === 'done')).map(row)}
-          {!stops.some((s) => delivered.includes(s.id) === (filter === 'done')) && <p className="px-note">{t('مفيش شحنات هنا لسه.', 'Nothing here yet.')}</p>}
+          {!stops.some((s) => delivered.includes(s.id) === (filter === 'done')) && <p className="px-note">{t('لا توجد شحنات هنا بعد.', 'Nothing here yet.')}</p>}
         </>
       )}
       {!opened && nav.tab === 'day' && (
         <>
           <Card tone="solid">
-            <p>{t('اتسلّم', 'Delivered')}</p>
+            <p>{t('المُسلَّم', 'Delivered')}</p>
             <p className="px-big" dir="ltr">{delivered.length} / {stops.length}</p>
             <Meter value={delivered.length} max={stops.length} label={t('تقدّم اليوم', 'Day progress')} />
           </Card>
           <Row title={t('تحصيل نقدي', 'Cash collected')} end={<b>{cash.toLocaleString('en-US')} {t('ج.م', 'EGP')}</b>} />
-          <Row title={t('باقي', 'Remaining')} end={<b>{stops.length - delivered.length}</b>} />
+          <Row title={t('المتبقي', 'Remaining')} end={<b>{stops.length - delivered.length}</b>} />
         </>
       )}
       {opened && (done ? (
         <Done title={t('تم التسليم', 'Delivered')} text={opened.who}>
-          <Button ghost onClick={() => nav.go('route')}>{t('كمّل خط السير', 'Continue the route')}</Button>
+          <Button ghost onClick={() => nav.go('route')}>{t('تابع خط السير', 'Continue the route')}</Button>
         </Done>
       ) : (
         <>
@@ -85,7 +85,7 @@ export default function Delivery({ lang, accent, name }) {
             <p>{opened.where}</p>
             <p className="px-split"><span>{t('المطلوب تحصيله', 'To collect')}</span><b>{money(opened.cash)}</b></p>
           </Card>
-          <Head>{t('رمز الاستلام (اضغط أي 4 أرقام)', 'Delivery code (tap any 4 digits)')}</Head>
+          <Head>{t('رمز الاستلام (اضغط على أي 4 أرقام)', 'Delivery code (tap any 4 digits)')}</Head>
           <p className="px-code" dir="ltr" aria-live="polite">{[0, 1, 2, 3].map((i) => <span key={i}>{code[i] ?? ''}</span>)}</p>
           <div className="px-keys" dir="ltr">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => (

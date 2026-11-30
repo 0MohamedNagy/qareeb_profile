@@ -2,6 +2,10 @@ import { useEffect, useRef } from 'react'
 import { useContent } from '../content/context.js'
 import { fit } from '../lib/fit.js'
 import { clamp, onScrollFrame, useReducedMotion, useReveal } from '../lib/motion.js'
+import { factIcon, pointIcon } from '../lib/iconFor.js'
+import { imageUrl } from '../lib/url.js'
+import Backdrop from './Backdrop.jsx'
+import Icon from './Icon.jsx'
 import Picture from './Picture.jsx'
 import { Eyebrow } from './SectionHead.jsx'
 
@@ -34,7 +38,8 @@ export default function About({ lang }) {
   }, [still, t.title])
 
   return (
-    <section className="section about tone-b" id="about" aria-labelledby="about-title">
+    <section className="section about tone-b backdrop-host" id="about" aria-labelledby="about-title">
+      <Backdrop variant="shapes" />
       <div className="wrap fit">
         <Eyebrow number="02">{t.label}</Eyebrow>
         <h2 id="about-title" className="giant" ref={lines} style={fit(...title)}>
@@ -47,7 +52,7 @@ export default function About({ lang }) {
               {facts.map((fact, index) => (
                 <div key={index}>
                   <dt style={fit(fact.value)}><bdi>{fact.value}</bdi></dt>
-                  <dd>{fact.label}</dd>
+                  <dd><Icon name={factIcon(fact.label)} />{fact.label}</dd>
                 </div>
               ))}
             </dl>
@@ -58,7 +63,9 @@ export default function About({ lang }) {
               <ul className="points">
                 {points.map((point, index) => (
                   <li key={index}>
-                    <Picture className="point__icon" src={point.icon} />
+                    {imageUrl(point.icon)
+                      ? <Picture className="point__icon" src={point.icon} />
+                      : <Icon className="point__icon point__icon--line" name={pointIcon(point.title, point.text)} />}
                     {point.title && <h3>{point.title}</h3>}
                     {point.text && <p>{point.text}</p>}
                   </li>

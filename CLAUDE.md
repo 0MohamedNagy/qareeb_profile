@@ -32,3 +32,7 @@
   Match its layout, type scale, section order and motion behaviour on all screen sizes (spec comes from the lead).
 - Colors remain ours. Never take the friend's text, personal history, projects, photos, logos or code.
 - Missing owner data is filled with clearly marked placeholders ("مثال / Example"), editable from the dashboard.
+
+## Owner feedback, 2026-11-30 12:56
+- Add icons throughout; the desktop design must react to the mouse; add background animation; fix copy problems.
+- Publish finished changes right away: the lead pushes to `main` after checks (this replaces the earlier "main only after approval").
