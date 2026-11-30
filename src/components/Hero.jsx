@@ -1,5 +1,9 @@
+import { useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
 import { fit } from '../lib/fit.js'
+import { useHeroMotion } from '../lib/heroMotion.js'
+import { useReducedMotion } from '../lib/motion.js'
+import HeroBackdrop from './HeroBackdrop.jsx'
 import Icon from './Icon.jsx'
 import Polyhedron from './Polyhedron.jsx'
 import Portrait from './Portrait.jsx'
@@ -10,9 +14,14 @@ export default function Hero({ lang }) {
   const name = profile.name[lang] ?? ''
   const [first = '', ...rest] = name.split(' ')
   const shown = stats.filter((stat) => stat.value)
+  const section = useRef(null)
+  const still = useReducedMotion()
+  const [paused, setPaused] = useState(false)
+  useHeroMotion(section, still)
 
   return (
-    <section className="hero tone-a" id="top" aria-labelledby="hero-title">
+    <section className="hero tone-a" id="top" aria-labelledby="hero-title" ref={section} data-paused={paused}>
+      <HeroBackdrop still={still} />
       <div className="wrap hero__grid">
         <div className="hero__copy">
           {t.eyebrow && <p className="eyebrow enter" style={{ '--d': 0 }}><span>{t.eyebrow}</span></p>}
@@ -49,6 +58,12 @@ export default function Hero({ lang }) {
           <Portrait photo={profile.photo} name={name} lang={lang} />
         </div>
       </div>
+
+      {!still && (
+        <button type="button" className="hero__pause" aria-label={paused ? ui[lang].play : ui[lang].pause} onClick={() => setPaused(!paused)}>
+          <Icon name={paused ? 'play' : 'pause'} />
+        </button>
+      )}
 
       <a className="cue" href="#about">
         <span>{ui[lang].scroll}</span>

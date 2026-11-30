@@ -42,8 +42,17 @@ export function mountPolyhedron(canvas, still) {
   const aim = { x: 0, y: 0 }
   const eased = { x: 0, y: 0 }
 
+  const host = canvas.closest('section')
+  let clock = 0
+  let last = 0
+
   const draw = (time) => {
-    const t = time / 1000
+    // The clock stands still while the section is paused.
+    const paused = host?.dataset.paused === 'true'
+    if (!paused && last) clock += Math.min(time - last, 50)
+    last = time
+    if (paused) Object.assign(aim, eased)
+    const t = clock / 1000
     eased.x += (aim.x - eased.x) * 0.05
     eased.y += (aim.y - eased.y) * 0.05
     const scroll = still ? 0 : window.scrollY / (window.innerHeight || 1)

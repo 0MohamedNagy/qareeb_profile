@@ -1,4 +1,4 @@
-/* The first screen: name and numbers beside a framed portrait (portrait first on narrow screens). */
+/* The first screen: name and numbers beside a portrait (portrait first on narrow screens). */
 .hero {
   position: relative;
   display: flex;
@@ -170,37 +170,43 @@
 
 .portrait {
   position: relative;
+  isolation: isolate;
   aspect-ratio: 402 / 538;
   margin: 0;
 }
 
+/* A soft pool of brand light in place of a frame, so a cut-out photo stands in the page itself. */
+.portrait::before {
+  position: absolute;
+  inset: -4% -22% 0;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 68% 62%, rgb(255 178 36 / 0.22), transparent),
+    radial-gradient(closest-side at 50% 46%, rgb(36 66 214 / 0.85), rgb(36 66 214 / 0.42) 52%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .portrait::before {
+  opacity: 0.8;
+}
+
+/* The lower edge melts into the section. */
 .portrait__frame {
   position: absolute;
-  inset: 0.75rem;
-  overflow: hidden;
-  background: var(--cobalt-deep);
+  inset: 0;
+  mask-image: linear-gradient(#000 94%, transparent);
 }
 
 .portrait img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: bottom;
 }
-
-/* Corner brackets. */
-.portrait > i {
-  position: absolute;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0 solid var(--accent);
-}
-
-.portrait > i:nth-of-type(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
-.portrait > i:nth-of-type(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
-.portrait > i:nth-of-type(3) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
-.portrait > i:nth-of-type(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
 
 .monogram {
+  border-radius: 50% 50% 0 0;
   display: grid;
   place-items: center;
   height: 100%;
@@ -292,4 +298,200 @@
   .hero__visual {
     --w: min(27.92vw, 44.7svh, 34rem);
   }
+}
+
+/* ---- Depth and motion. The variables come from useHeroMotion; all rest at zero without it. ---- */
+.hero {
+  isolation: isolate;
+}
+
+.hero__grid,
+.cue {
+  z-index: 1;
+}
+
+.hero__grid {
+  position: relative;
+}
+
+.backdrop {
+  --wire: var(--cobalt);
+  --spark: #b97400;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .backdrop {
+  --wire: #7d95ff;
+  --spark: var(--amber);
+}
+
+.backdrop > * {
+  position: absolute;
+}
+
+.backdrop canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop__aurora {
+  top: -25%;
+  inset-inline-start: -15%;
+  width: 70vmax;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(36 66 214 / 0.2), transparent);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.backdrop__aurora--warm {
+  top: auto;
+  bottom: -35%;
+  inset-inline: auto -15%;
+  background: radial-gradient(closest-side, rgb(255 178 36 / 0.16), transparent);
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+
+.backdrop__grid {
+  inset: -4rem;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 72%);
+  animation: slide 14s linear infinite;
+}
+
+.backdrop__grid--lit {
+  --line: var(--accent);
+  mask-image: radial-gradient(14rem circle at calc(var(--mx, 50%) + 4rem) calc(var(--my, 50%) + 4rem), #000, transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.backdrop__light {
+  top: 0;
+  left: 0;
+  width: 36rem;
+  height: 36rem;
+  margin: -18rem 0 0 -18rem;
+  background: radial-gradient(closest-side, rgb(66 100 255 / 0.2), transparent);
+  opacity: 0;
+  translate: var(--mx, 0) var(--my, 0);
+  transition: opacity 0.4s;
+}
+
+.hero[data-pointer] .backdrop__grid--lit { opacity: 0.55; }
+.hero[data-pointer] .backdrop__light { opacity: 1; }
+
+/* Layers move by different amounts, which reads as depth. */
+.hero__copy {
+  translate: calc(var(--px, 0) * -6px) calc(var(--py, 0) * -4px - var(--away, 0) * 3rem);
+}
+
+.hero__visual {
+  perspective: 62rem;
+}
+
+.hero__visual .wire {
+  margin-left: calc(var(--px, 0) * -22px);
+  margin-top: calc(var(--py, 0) * -16px + var(--away, 0) * 4rem);
+  mask-image: linear-gradient(#000 66%, transparent 81%);
+}
+
+.portrait {
+  transform: translateY(calc(var(--away, 0) * 3rem)) rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -4deg));
+  transform-style: preserve-3d;
+}
+
+.portrait::before {
+  translate: calc(var(--px, 0) * -30px) calc(var(--py, 0) * -20px);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* A turning arc of light around the shoulders. */
+.portrait::after {
+  position: absolute;
+  top: 6%;
+  left: -6%;
+  z-index: -1;
+  width: 112%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 52%, var(--cobalt) 72%, var(--amber) 80%, transparent 80.5%);
+  content: '';
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -12px);
+  animation: orbit 9s linear infinite;
+  pointer-events: none;
+}
+
+.portrait__frame {
+  translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 8px);
+}
+
+.portrait img {
+  animation:
+    arrive 1.2s var(--ease) 0.25s backwards,
+    float 7s ease-in-out 1.45s infinite;
+}
+
+.intro ~ main .portrait img {
+  animation-delay: 1.65s, 2.85s;
+}
+
+.hero__pause {
+  position: absolute;
+  bottom: 0.75rem;
+  inset-inline-end: var(--gutter);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.hero__pause svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.hero:is([data-paused='true'], [data-offscreen='true']) :is(.backdrop > *, .portrait img, .cue i),
+.hero:is([data-paused='true'], [data-offscreen='true']) .portrait::before,
+.hero:is([data-paused='true'], [data-offscreen='true']) .portrait::after {
+  animation-play-state: paused;
+}
+
+@keyframes drift {
+  to { transform: translate(14vw, 10vh) scale(1.18); }
+}
+
+@keyframes slide {
+  to { transform: translate(4rem, 4rem); }
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.07); }
+}
+
+@keyframes orbit {
+  to { rotate: 360deg; }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(3rem) scale(0.94); filter: blur(10px); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-0.5rem); }
 }
