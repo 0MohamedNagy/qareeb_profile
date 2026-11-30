@@ -10,7 +10,7 @@ npm install
 npm run dev       # local server
 npm run build     # output in dist/
 npm run lint
-node --test supabase/tests/*.mjs
+npm test          # node --test supabase/tests/*.test.mjs
 npm run preview   # serve dist/
 ```
 
@@ -50,8 +50,12 @@ Optional fields:
 Images must be `https://`, `http://`, `data:image/` or a path starting with `/`; links must be
 `http(s)`. Anything else is ignored.
 
-`index.html` repeats the Arabic title and description for search engines, link previews
-and visitors without JavaScript. Update it when those change.
+The titles, descriptions and preview images of search results and shared links come from `portfolio.js`:
+`scripts/meta.js` words them (the app uses it too), and the build (`scripts/seo-plugin.js`) writes them into
+`index.html`, one HTML file per bundled project (`projects/<slug>/index.html`), `app.html` (for projects added
+from the dashboard) and `sitemap.xml`. A project with its own screens needs a 1200x630
+`public/work/<slug>/share.jpg`; without one its link shows `og.jpg`. The build also adds the email and
+LinkedIn links to the no-JavaScript message.
 
 The page shows `portfolio.js` at once, then swaps in anything saved from the dashboard (`src/Root.jsx`).
 
@@ -137,12 +141,14 @@ docs remain from the previous site and are not used by the page.
 - Security headers (including a Content-Security-Policy) are in `vercel.json` and, for the server, in
   `deploy/nginx-headers.conf` (applied by hand, see `deploy/README.md`). A new Supabase project or any
   third-party script needs its address added there; inline scripts are blocked.
-- The site address is written in `index.html`, `public/robots.txt` and `public/sitemap.xml`; change all three
-  with the domain.
+- The site address is written in `scripts/meta.js`, `index.html` (structured data), `public/robots.txt` and
+  `deploy/`; change them together with the domain.
 - `public/og.jpg`, `public/avatar.webp` and `public/portrait.webp` are made from the same photo. The dashboard
-  changes only the large portrait, which should be a transparent cut-out.
+  changes only the large portrait, which should be a transparent cut-out. `portrait-400.webp`, `-600` and
+  `-800` are smaller copies of the bundled one (listed in `scripts/meta.js`): remake them when it changes.
 
 ## Deploy
 
-`https://hawy.tech` runs on the owner's VPS, which pulls `main` every two minutes, builds it and publishes it
-(`deploy/`). Vercel also still builds `main`.
+`https://hawy.tech` runs on the owner's VPS, which pulls `main` every two minutes, checks and builds it and
+publishes it (`deploy/`). GitHub Actions runs the same checks on pushes and pull requests. Vercel also still
+builds `main`, and sends `qareeb-profile.vercel.app` to `hawy.tech`.

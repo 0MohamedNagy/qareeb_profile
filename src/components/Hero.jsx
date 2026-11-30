@@ -5,9 +5,35 @@ import { useReducedMotion } from '../lib/motion.js'
 import HeroBackdrop from './HeroBackdrop.jsx'
 import Icon from './Icon.jsx'
 import Polyhedron from './Polyhedron.jsx'
-import Portrait from './Portrait.jsx'
 import { useLines } from '../lib/lines.js'
 import Words from './Words.jsx'
+import { imageUrl } from '../lib/url.js'
+import { PORTRAIT } from '../../scripts/meta.js'
+
+// First letter of up to two words: "Mohamed Nagy" -> "MN", «محمد ناجي» -> «م ن».
+const initials = (name, lang) =>
+  name.trim().split(/\s+/).slice(0, 2).map((word) => [...word][0]).join(lang === 'ar' ? '\u200c ' : '')
+
+/** The photo standing on the page (best as a transparent cut-out); a monogram when there is no photo (or it fails to load). */
+function Portrait({ photo, name, lang }) {
+  const url = imageUrl(photo)
+  const [failed, setFailed] = useState('')
+  // Only the bundled photo has smaller copies.
+  const bundled = url === PORTRAIT.src
+  return (
+    <figure className="portrait">
+      <div className="portrait__frame">
+        {url && failed !== url ? (
+          <img sizes={bundled ? PORTRAIT.sizes : undefined} srcSet={bundled ? PORTRAIT.srcSet : undefined} src={url} alt={name} width="1086" height="1358" fetchPriority="high" decoding="async" onError={() => setFailed(url)} />
+        ) : (
+          <div className="monogram" aria-hidden="true">
+            <span>{initials(name, lang)}</span>
+          </div>
+        )}
+      </div>
+    </figure>
+  )
+}
 
 export default function Hero({ lang }) {
   const { hero, profile, stats, ui } = useContent()

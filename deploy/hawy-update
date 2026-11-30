@@ -1,6 +1,10 @@
 #!/bin/bash
-# Pulls main from GitHub and, when it moved, builds it and publishes the result.
+# Pulls main from GitHub and, when it moved, checks it, builds it and publishes the result.
+# Any step that fails leaves the live site as it is.
 set -euo pipefail
+# One run at a time (a run started by hand can overlap the timer's).
+exec 9>"$HOME/lock"
+flock -n 9 || exit 0
 cd "$HOME/repo"
 git fetch -q origin main
 new=$(git rev-parse origin/main)
@@ -10,11 +14,19 @@ if [ "$new" = "$(cat "$HOME/tried" 2>/dev/null)" ] && [ -n "$(find "$HOME/tried"
 echo "$new" > "$HOME/tried"
 git reset -q --hard "$new"
 npm ci --no-audit --no-fund
+npm run lint
+# The tests use no network and no database.
+node --test supabase/tests/*.test.mjs
+# Files left by an earlier build must not pass for this one's.
+rm -rf dist
 npm run build
+test -s dist/index.html
+test -d dist/assets
 echo "$new" > dist/version.txt
 # New assets first, so a page never points at a file that is not there yet.
 rsync -a dist/assets/ /var/www/hawy/assets/
 rsync -a --delay-updates --delete-after --exclude=/assets/ dist/ /var/www/hawy/
+# Old assets stay a month for pages still open; the ones just published stay however old they are.
 find /var/www/hawy/assets -type f -mtime +30 -delete
 echo "$new" > "$HOME/deployed"
 echo "Published $new"
