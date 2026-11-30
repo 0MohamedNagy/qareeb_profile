@@ -162,7 +162,7 @@ export const projects = [
     id: 'amanx-executive', slug: 'amanx-executive', concept: false, builtin: true, accent: '#9c2a30', demo: '', icon: '', cover: '',
     screens: ['home', 'indicators', 'sites', 'reports'].map((name) => `/work/amanx-executive/${name}.webp`),
     embed: 'https://amanx-executive.web.app/?role=ceo&theme=dark&style=glass',
-    stack: [], links: [{ label: '', url: 'https://amanx-executive.web.app/?role=ceo&theme=dark&style=glass' }],
+    stack: [], links: [],
     ar: { title: 'AmanX Executive', category: 'الأمن والحراسة', role: 'تصميم التطبيق وبناؤه بالكامل', summary: 'تطبيق للإدارة التنفيذية يعرض المؤشر العام للأمن وحالة المنشآت والتنبيهات في مكان واحد.', features: ['مؤشر عام للأمن مع طريقة حسابه', 'متابعة التغطية وجاهزية الأنظمة والثغرات وجولات الدوريات', 'حالة كل منشأة ونقاطها الأمنية وحالاتها المفتوحة', 'ملخص تنفيذي قابل للنسخ والمشاركة', 'تصميم Liquid Glass بالوضع الداكن وواجهة عربية'] },
     en: { title: 'AmanX Executive', category: 'Security', role: 'Designed and built the whole app', summary: 'An executive app that puts the overall security score, the state of every site and the alerts in one place.', features: ['An overall security score with how it is calculated', 'Coverage, system readiness, open gaps and patrol rounds', 'Every site with its security points and open cases', 'An executive summary to copy and share', 'A dark Liquid Glass design with an Arabic interface'] },
   },
