@@ -71,6 +71,10 @@
   color: var(--accent);
 }
 
+.hero h1 .words-tail {
+  display: inline-block;
+}
+
 /* Entrance: each line of the heading rises after the one above it. */
 .hero h1 .word {
   display: inline-block;
