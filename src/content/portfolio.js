@@ -14,13 +14,13 @@ export const profile = {
 }
 
 export const ui = {
-  ar: { nav: { about: 'عنّي', services: 'الخدمات', work: 'المشاريع', education: 'التعليم', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'العودة للأعلى', scroll: 'مرّر للأسفل', skip: 'انتقل إلى المحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'هذه الصفحة غير موجودة.', loading: 'جارٍ التحميل…' },
-  en: { nav: { about: 'About', services: 'Services', work: 'Work', education: 'Education', experience: 'Experience', skills: 'Skills', contact: 'Contact' }, langSwitch: 'العربية', theme: 'Toggle theme', menu: 'Menu', top: 'Back to top', scroll: 'Scroll', skip: 'Skip to content', pause: 'Pause motion', play: 'Play motion', home: 'Home', notFound: 'This page does not exist.', loading: 'Loading…' },
+  ar: { nav: { about: 'كيف نعمل', services: 'الخدمات', work: 'المشاريع', education: 'التعليم', experience: 'أين أعمل', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'العودة للأعلى', scroll: 'مرّر للأسفل', skip: 'انتقل إلى المحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'هذه الصفحة غير موجودة.', loading: 'جارٍ التحميل…' },
+  en: { nav: { about: 'How we work', services: 'Services', work: 'Work', education: 'Education', experience: 'Where I work', skills: 'Skills', contact: 'Contact' }, langSwitch: 'العربية', theme: 'Toggle theme', menu: 'Menu', top: 'Back to top', scroll: 'Scroll', skip: 'Skip to content', pause: 'Pause motion', play: 'Play motion', home: 'Home', notFound: 'This page does not exist.', loading: 'Loading…' },
 }
 
 export const hero = {
-  ar: { eyebrow: 'مهندس برمجيات أول · قائد فريق تطبيقات الموبايل', headline: 'من الفكرة إلى منظومة تعمل.', lead: 'نصمّم ونبني تطبيقات الموبايل ومواقع الويب والأنظمة المتكاملة، انطلاقًا من احتياج عملك ومستخدميك.', primary: 'اكتشف خدماتنا', secondary: 'تواصل معي' },
-  en: { eyebrow: 'Senior Software Engineer · Mobile Team Lead', headline: 'From an idea to a working system.', lead: 'We design and build mobile apps, websites and complete systems, starting from what your business and its users need.', primary: 'Explore our services', secondary: 'Contact me' },
+  ar: { eyebrow: 'مهندس برمجيات أول · قائد فريق تطبيقات الموبايل', headline: 'من الفكرة إلى منظومة تعمل.', lead: 'نصمّم ونبني تطبيقات الموبايل ومواقع الويب والأنظمة المتكاملة، انطلاقًا من احتياج عملك ومستخدميك.', primary: 'شاهد أعمالنا', secondary: 'تواصل معنا' },
+  en: { eyebrow: 'Senior Software Engineer · Mobile Team Lead', headline: 'From an idea to a working system.', lead: 'We design and build mobile apps, websites and complete systems, starting from what your business and its users need.', primary: 'See our work', secondary: 'Contact us' },
 }
 
 export const stats = [
@@ -31,30 +31,26 @@ export const stats = [
 
 export const about = {
   ar: {
-    label: 'عنّي',
-    title: ['أفهم.', 'أصمّم.', 'أُنجز.'],
+    label: 'كيف نعمل',
+    title: ['نفهم.', 'نصمّم.', 'نُنجز.'],
     body: [
-      'الكود عندي وسيلة لا غاية. قبل تصميم أول شاشة أسأل: من سيستخدمها؟ وأي قرار يجب أن تسهّله؟',
-      'أهتم بأن يكون الكود منظّمًا وسهل الفهم، حتى تُضاف كل ميزة جديدة دون أن تُربك ما قبلها.',
+      'الكود عندنا وسيلة لا غاية: نسأل أولًا من سيستخدم الشاشة، وأي قرار يجب أن تسهّله.',
     ],
     points: [
-      { title: 'قيادة تقنية', text: 'مسؤولية كاملة عن تطبيق الموبايل، وقيادة الفريق الذي يبنيه.' },
+      { title: 'قيادة تقنية', text: 'خبرة في قيادة فريق تطبيقات الموبايل ومتابعة عمله حتى النشر.' },
       { title: 'فهم احتياج العمل', text: 'قرارات تقنية تنطلق من احتياج المستخدم وصاحب المشروع.' },
       { title: 'من التطبيق إلى الخادم', text: 'موبايل وويب ولوحة تحكم وباك إند ضمن تصوّر واحد.' },
       { title: 'بنية قابلة للنمو', text: 'Clean Architecture وإدارة حالة منظّمة، لتُضاف الميزات بثقة.' },
     ],
-    facts: [
-      { value: '4', label: 'جهات عملت بها' },
-      { value: '6', label: 'تصاميم تفاعلية يمكنك تجربتها' },
-    ],
+    facts: [],
     // The interactive example: one screen goes from questions to a sketch to a working app.
     journey: {
-      pick: 'اختر فكرة، وشاهد كيف أحوّلها إلى تطبيق', next: 'المرحلة التالية', again: 'ابدأ من جديد', cta: 'ابدأ مشروعك',
+      pick: 'اختر فكرة، وشاهد كيف نحوّلها إلى تطبيق', next: 'المرحلة التالية', again: 'ابدأ من جديد', cta: 'ابدأ مشروعك',
       who: 'من سيستخدمه؟', decision: 'ما القرار الذي تسهّله الشاشة؟', pain: 'ما الذي يعطّله اليوم؟',
       stages: [
-        { text: 'قبل أي تصميم أفهم من سيستخدم التطبيق، وما الذي يريد إنجازه.', checks: ['المستخدم وهدفه', 'القرار الأهم في الشاشة', 'العقبة المطلوب إزالتها'] },
-        { text: 'أرتّب الشاشة حول ذلك القرار في رسم مبدئي، وأعدّله قبل كتابة الكود.', checks: ['المحتوى مرتّب حسب أهميته', 'إجراء رئيسي واحد وواضح', 'تعديل سريع قبل البناء'] },
-        { text: 'أبني الشاشة وأربطها بالبيانات وأختبرها. الآن دورك: التطبيق أمامك، تنقّل بين شاشاته وجرّبه.', checks: ['كود منظّم قابل للنمو', 'حالات التحميل والخطأ', 'اختبار ثم نشر'] },
+        { text: 'قبل أي تصميم نفهم من سيستخدم التطبيق، وما الذي يريد إنجازه.', checks: ['المستخدم وهدفه', 'القرار الأهم في الشاشة', 'العقبة المطلوب إزالتها'] },
+        { text: 'نرتّب الشاشة حول ذلك القرار في رسم مبدئي، ونعدّله قبل كتابة الكود.', checks: ['المحتوى مرتّب حسب أهميته', 'إجراء رئيسي واحد وواضح', 'تعديل سريع قبل البناء'] },
+        { text: 'نبني الشاشة ونربطها بالبيانات ونختبرها. الآن دورك: التطبيق أمامك، تنقّل بين شاشاته وجرّبه.', checks: ['كود منظّم قابل للنمو', 'حالات التحميل والخطأ', 'اختبار ثم نشر'] },
       ],
       ideas: [
         { name: 'متجر', demo: 'wholesale', icon: 'store', user: 'صاحب محل يعيد طلب بضاعته', problem: 'الطلب بالمكالمات ونسيان بعض الأصناف', choice: 'ماذا أطلب اليوم؟' },
@@ -75,29 +71,25 @@ export const about = {
     },
   },
   en: {
-    label: 'About',
+    label: 'How we work',
     title: ['Think.', 'Design.', 'Ship.'],
     body: [
-      'Code is a means, not the goal. Before the first screen I ask who will use it and which decision it should make easier.',
-      'I like code that is organised and easy to follow, so a new feature can land without breaking what came before it.',
+      'Code is a means, not the goal: we first ask who will use the screen and which decision it should make easier.',
     ],
     points: [
-      { title: 'Technical leadership', text: 'Responsible for the mobile app and leading its team.' },
+      { title: 'Technical leadership', text: 'Experience leading a mobile app team through to release.' },
       { title: 'Business sense', text: 'Technical decisions driven by what users and owners need.' },
       { title: 'From app to server', text: 'Mobile, web, dashboard and backend planned as one picture.' },
       { title: 'Built to grow', text: 'Clean Architecture and organised state management, so new features are added with confidence.' },
     ],
-    facts: [
-      { value: '4', label: 'companies I have worked with' },
-      { value: '6', label: 'interactive designs to try' },
-    ],
+    facts: [],
     journey: {
-      pick: 'Pick an idea and watch it become an app', next: 'Next stage', again: 'Start over', cta: 'Start your project',
+      pick: 'Pick an idea and watch us turn it into an app', next: 'Next stage', again: 'Start over', cta: 'Start your project',
       who: 'Who will use it?', decision: 'Which decision should the screen make easy?', pain: 'What gets in the way today?',
       stages: [
-        { text: 'Before any design, I find out who will use the app and what they want to get done.', checks: ['The user and the goal', 'The key decision on the screen', 'The obstacle to remove'] },
-        { text: 'I arrange the screen around that decision in a rough sketch, and change it before writing code.', checks: ['Content ordered by importance', 'One clear main action', 'Cheap changes before building'] },
-        { text: 'I build the screen, connect it to data and test it. Your turn: the app is in front of you, move around and try it.', checks: ['Organised code that can grow', 'Loading and error states', 'Test, then publish'] },
+        { text: 'Before any design, we find out who will use the app and what they want to get done.', checks: ['The user and the goal', 'The key decision on the screen', 'The obstacle to remove'] },
+        { text: 'We arrange the screen around that decision in a rough sketch, and change it before writing code.', checks: ['Content ordered by importance', 'One clear main action', 'Cheap changes before building'] },
+        { text: 'We build the screen, connect it to data and test it. Your turn: the app is in front of you, move around and try it.', checks: ['Organised code that can grow', 'Loading and error states', 'Test, then publish'] },
       ],
       ideas: [
         { name: 'Shop', demo: 'wholesale', icon: 'store', user: 'A shop owner restocking', problem: 'Ordering by phone and forgetting items', choice: 'What do I order today?' },
@@ -190,15 +182,15 @@ export const projectsText = {
   // Built-in samples can be hidden from the dashboard.
   showSamples: true,
   ar: {
-    label: 'المشاريع', title: 'مشاريعنا وتصاميمنا، جرّبها', empty: 'المشاريع قيد التجهيز.', features: 'أبرز المزايا', stack: 'التقنيات',
-    concept: 'نموذج تصوّري', conceptNote: 'تطبيق عملت عليه، ومعه تصاميم تفاعلية من إعدادنا. افتح أيًّا منها وتنقّل داخله.', mine: 'تطبيق عملت عليه', live: 'جرّبه هنا', liveClose: 'إغلاق', system: 'المنظومة كاملة', systemHint: 'مع التطبيق: موقع للمتجر ولوحة تحكم للإدارة. جرّبهما.', site: 'موقع المتجر', dashboard: 'لوحة التحكم', loading: 'جارٍ تحميل التطبيق…', suggested: 'تقنيات مقترحة',
+    label: 'المشاريع', title: 'شاهد وجرّب', empty: 'المشاريع قيد التجهيز.', features: 'أبرز المزايا', stack: 'التقنيات',
+    concept: 'نموذج تصوّري', conceptNote: 'تطبيق بنيناه، وتصاميم تفاعلية من إعدادنا. افتح أيًّا منها وجرّبه.', mine: 'من تنفيذنا', open: 'افتح المشروع', kinds: 'نوع العمل', mobile: 'موبايل', web: 'ويب', whole: 'منظومة', wholeNote: 'تطبيق وموقع متجر ولوحة تحكم، صُمّمت معًا.', live: 'جرّبه هنا', liveClose: 'إغلاق', system: 'المنظومة كاملة', systemHint: 'مع التطبيق: موقع للمتجر ولوحة تحكم للإدارة. جرّبهما.', site: 'موقع المتجر', dashboard: 'لوحة التحكم', loading: 'جارٍ تحميل التطبيق…', suggested: 'تقنيات مقترحة',
     viewAll: 'كل المشاريع', allTitle: 'كل المشاريع', count: 'عدد المشاريع', filter: 'تصفية حسب التصنيف', all: 'الكل', back: 'العودة إلى المشاريع',
     role: 'الدور', category: 'التصنيف', tryIt: 'جرّب التطبيق', tryHint: 'اضغط على الشاشة وتنقّل بين التبويبات.', screens: 'شاشات التطبيق', screen: 'شاشة', previous: 'السابق', next: 'التالي',
     related: 'مشاريع أخرى', links: 'روابط', progress: 'تقدّم القراءة',
   },
   en: {
-    label: 'Work', title: 'Our work and designs. Try them', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
-    concept: 'Concept', conceptNote: 'An app I worked on, alongside interactive designs of our own. Open one and move around inside it.', mine: 'An app I worked on', live: 'Try it here', liveClose: 'Close', system: 'The whole system', systemHint: 'Alongside the app: a storefront and a management dashboard. Try them.', site: 'Storefront', dashboard: 'Dashboard', loading: 'Loading the app…', suggested: 'Suggested stack',
+    label: 'Work', title: 'See it and try it', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
+    concept: 'Concept', conceptNote: 'An app we built, alongside interactive designs of our own. Open one and try it.', mine: 'Built by us', open: 'Open the project', kinds: 'Kind of work', mobile: 'Mobile', web: 'Web', whole: 'System', wholeNote: 'An app, a storefront and a dashboard, designed together.', live: 'Try it here', liveClose: 'Close', system: 'The whole system', systemHint: 'Alongside the app: a storefront and a management dashboard. Try them.', site: 'Storefront', dashboard: 'Dashboard', loading: 'Loading the app…', suggested: 'Suggested stack',
     viewAll: 'View all projects', allTitle: 'All projects', count: 'Projects', filter: 'Filter by category', all: 'All', back: 'Back to projects',
     role: 'Role', category: 'Category', tryIt: 'Try the app', tryHint: 'Tap the screen and move between the tabs.', screens: 'App screens', screen: 'Screen', previous: 'Previous', next: 'Next',
     related: 'More projects', links: 'Links', progress: 'Reading progress',
@@ -216,7 +208,7 @@ export const skills = [
 // `uses`: one line per skill, shown when it is tapped. Keyed by the skill's name.
 export const skillsText = {
   ar: {
-    label: 'المهارات', title: 'مهاراتي التقنية', lead: 'اضغط على أي مهارة لتعرف دورها في بناء التطبيق.',
+    label: 'المهارات', title: 'أدواتنا وتقنياتنا', lead: 'اضغط على أي مهارة لتعرف دورها في بناء التطبيق.',
     uses: {
       'Flutter': 'إطار من Google لبناء تطبيقات iOS وAndroid من قاعدة كود واحدة.',
       'Dart': 'اللغة التي تُكتب بها تطبيقات Flutter.',
@@ -252,7 +244,7 @@ export const skillsText = {
     },
   },
   en: {
-    label: 'Skills', title: 'Technical skills', lead: 'Tap any skill to see its part in building an app.',
+    label: 'Skills', title: 'Tools and technology', lead: 'Tap any skill to see its part in building an app.',
     uses: {
       'Flutter': 'Google’s framework for iOS and Android apps from one codebase.',
       'Dart': 'The language Flutter apps are written in.',
@@ -289,14 +281,14 @@ export const skillsText = {
   },
 }
 export const experienceText = {
-  ar: { label: 'الخبرة', title: 'خبرتي العملية', now: 'حاليًا', companies: 'جهات عمل' },
-  en: { label: 'Experience', title: 'Work experience', now: 'Now', companies: 'companies' },
+  ar: { label: 'أين أعمل', title: 'خبرتي العملية', now: 'حاليًا', companies: 'جهات عمل' },
+  en: { label: 'Where I work', title: 'Work experience', now: 'Now', companies: 'companies' },
 }
 // `availability` shows as a badge only when filled in. In `form`, {min} and {max} are filled in by the page.
 export const contact = {
   ar: {
     label: 'تواصل', title: 'لنبنِ معًا', accent: 'مشروعك.', availability: '', note: 'لديك فكرة تطبيق أو موقع أو نظام، أو فرصة عمل؟ أرسل التفاصيل.', email: 'البريد', linkedin: 'LinkedIn',
-    next: { title: 'ماذا تكتب في رسالتك؟', one: 'لمشروع جديد: ما تريد بناءه ومن سيستخدمه.', two: 'لفرصة عمل: تفاصيل الوظيفة وطبيعة الفريق.', three: 'وفي الحالتين: بريدًا إلكترونيًا صحيحًا لأتمكّن من الرد عليك.' },
+    next: { title: 'ماذا تكتب في رسالتك؟', one: 'لمشروع جديد: ما تريد بناءه ومن سيستخدمه.', two: 'لفرصة عمل: تفاصيل الوظيفة وطبيعة الفريق.', three: 'وفي الحالتين: بريدًا إلكترونيًا صحيحًا لنتمكّن من الرد عليك.' },
     form: {
       title: 'أرسل رسالة', name: 'الاسم', email: 'البريد الإلكتروني', topic: 'الموضوع',
       topics: { app: 'مشروع برمجي', job: 'فرصة عمل', other: 'موضوع آخر' },
@@ -319,7 +311,7 @@ export const contact = {
   },
   en: {
     label: 'Contact', title: "Let's build your", accent: 'project.', availability: '', note: 'Have an app, website or system in mind, or an open role? Send the details.', email: 'Email', linkedin: 'LinkedIn',
-    next: { title: 'What to include', one: 'For a new project: what you want built and who will use it.', two: 'For a job: the role and the team around it.', three: 'In both cases: a working email address, so I can reply.' },
+    next: { title: 'What to include', one: 'For a new project: what you want built and who will use it.', two: 'For a job: the role and the team around it.', three: 'In both cases: a working email address, so we can reply.' },
     form: {
       title: 'Send a message', name: 'Name', email: 'Email address', topic: 'Topic',
       topics: { app: 'Software project', job: 'Job opportunity', other: 'Something else' },

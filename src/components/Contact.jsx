@@ -9,6 +9,8 @@ import { webUrl } from '../lib/url.js'
 import { length, LIMITS, submitTicket, ticketErrors, tidyTicket, TOPICS } from '../lib/tickets.js'
 import Backdrop from './Backdrop.jsx'
 import Icon from './Icon.jsx'
+import { useLines } from '../lib/lines.js'
+import Words from './Words.jsx'
 import { Eyebrow } from './SectionHead.jsx'
 
 const TOPIC_ICONS = { app: 'phone', job: 'briefcase', other: 'chat' }
@@ -200,6 +202,7 @@ export default function Contact({ lang }) {
   const t = contact[lang]
   const intro = useReveal()
   const card = useReveal()
+  useLines(intro, t.title, t.accent)
   const steps = [['one', t.next.one], ['two', t.next.two], ['three', t.next.three]].filter(([, text]) => text)
   const linkedin = webUrl(profile.linkedin)
 
@@ -207,10 +210,10 @@ export default function Contact({ lang }) {
     <section className="section contact tone-a backdrop-host" id="contact" aria-labelledby="contact-title">
       <Backdrop variant="network" />
       <div className="wrap contact__grid">
-        <div className="contact__intro fit reveal" ref={intro}>
+        <div className="contact__intro fit rise-head" ref={intro}>
           <Eyebrow number={sectionNumber(content, 'contact')}>{t.label}</Eyebrow>
           <h2 id="contact-title" style={fit(t.title, t.accent)}>
-            {t.title} <span>{t.accent}</span>
+            <Words text={t.title} /><span className="contact__accent"><Words text={t.accent} /></span>
           </h2>
           {t.availability && <p className="available">{t.availability}</p>}
           {t.note && <p className="contact__note">{t.note}</p>}

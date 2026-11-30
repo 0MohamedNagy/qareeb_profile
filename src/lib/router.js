@@ -1,6 +1,8 @@
 // Three public routes, so no router package: '/', '/projects' and '/projects/<slug>'.
 // Links stay ordinary <a href> elements; one listener turns same-origin clicks into history entries.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { openWith } from './transition.js'
 import { jumpTo } from './smooth.js'
 
 export function parsePath(pathname) {
@@ -65,7 +67,11 @@ export function useRouter() {
         key.current = newKey()
         window.history.pushState({ key: key.current }, '', url)
       }
-      if (!samePage) return go(null)
+      if (!samePage) {
+        // A project card's picture grows into the case page, where the browser can do that.
+        const picture = link.closest('.card-link')?.querySelector('[data-shared]')
+        return openWith(picture, () => flushSync(() => go(null)))
+      }
       // After any menu has released its scroll lock.
       requestAnimationFrame(() => {
         if (!showHash(url.hash, true)) jumpTo(0, true)

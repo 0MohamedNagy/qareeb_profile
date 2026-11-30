@@ -851,3 +851,331 @@
 .case:has(.system) {
   padding-bottom: clamp(3rem, 6vw, 5rem);
 }
+
+/* ---------- The featured app, the filter and the two web sides ---------- */
+.card-link {
+  position: relative;
+}
+
+/* The heading's link covers the whole card. */
+.card-link h3 a {
+  text-decoration: none;
+}
+
+.card-link h3 a::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.card-link:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card-link h3 a:focus-visible {
+  outline: none;
+}
+
+.feature {
+  display: grid;
+  gap: 1.5rem;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  padding-bottom: 0;
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(120% 90% at 80% 100%, color-mix(in srgb, var(--hue) 85%, #ff6a5c), transparent 70%),
+    color-mix(in srgb, var(--hue) 62%, #0a0306);
+  color: #fff;
+}
+
+.feature__body {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.875rem;
+  min-width: 0;
+  padding-bottom: 0.5rem;
+}
+
+.feature__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.feature h3 {
+  font-size: var(--step-hero);
+  font-weight: 800;
+}
+
+.feature__body > p:not(.feature__chips) {
+  max-width: 32rem;
+  color: #f4e4e6;
+  font-size: var(--text);
+}
+
+.feature__role {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.feature .button--solid,
+.whole .button--solid {
+  margin-top: 0.5rem;
+  border-color: #fff;
+  background: #fff;
+  color: #0a1230;
+}
+
+.feature .button--lead i,
+.whole .button--lead i {
+  background: #0a1230;
+  color: #fff;
+}
+
+.feature__media {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: clamp(17rem, 34vw, 27rem);
+  overflow: hidden;
+  direction: ltr;
+}
+
+.feature__media img {
+  width: min(44%, 13.5rem);
+  height: auto;
+  border: 5px solid #0b0f1f;
+  border-bottom: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
+  transition: translate 0.5s var(--ease);
+  translate: 0 18%;
+}
+
+.feature__media img:first-child {
+  z-index: 1;
+  translate: 0 4%;
+}
+
+/* The first screen stands in the middle, the others half behind it. */
+.feature__media img:nth-child(2) {
+  order: -1;
+  margin-right: -7%;
+}
+
+.feature__media img:nth-child(3) {
+  margin-left: -7%;
+}
+
+.feature:hover img {
+  translate: 0 10%;
+}
+
+.feature:hover img:first-child {
+  translate: 0 0;
+}
+
+@media (min-width: 60rem) {
+  .feature {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2.5rem;
+  }
+
+  .feature__body {
+    padding-bottom: clamp(1.25rem, 3.5vw, 3rem);
+  }
+
+  .feature__media {
+    align-self: end;
+    margin-top: -1rem;
+  }
+}
+
+.work__kinds {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block: clamp(2rem, 4vw, 3rem) 1.5rem;
+}
+
+.work__kinds button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 99rem;
+  background: transparent;
+  font-weight: 700;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.work__kinds button:hover {
+  border-color: var(--accent);
+}
+
+.work__kinds button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Phones: the designs share one row to swipe through. */
+@media (max-width: 39.99rem) {
+  .cards.cards--row {
+    grid-auto-columns: min(78%, 20rem);
+    grid-auto-flow: column;
+    width: 100%;
+    margin: 0;
+    padding: 0.375rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .cards--row > li {
+    scroll-snap-align: center;
+  }
+}
+
+.window {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.35);
+}
+
+.window img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.webcards {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.webcards > li {
+  min-width: 0;
+}
+
+.webcard {
+  display: grid;
+  gap: 0.875rem;
+  border-radius: var(--radius);
+}
+
+.webcard .window {
+  transition: translate 0.25s var(--ease);
+}
+
+.webcard:hover .window {
+  translate: 0 -4px;
+}
+
+.webcard h3 {
+  font-size: var(--step-lead);
+  font-weight: 800;
+}
+
+.whole {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.whole__body {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.875rem;
+}
+
+.whole h3 {
+  font-size: var(--step-hero);
+  font-weight: 800;
+}
+
+.whole__body p {
+  color: var(--muted);
+  font-size: var(--text);
+}
+
+.whole__media {
+  position: relative;
+  padding-bottom: 12%;
+  direction: ltr;
+}
+
+.whole__media > .window:first-child {
+  width: 80%;
+  margin-left: auto;
+}
+
+.whole__media > .window:nth-child(2) {
+  position: absolute;
+  bottom: 0;
+  left: 14%;
+  width: 52%;
+}
+
+.whole__phone {
+  border-radius: 13% / 6.4%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 22%;
+  height: auto;
+  filter: drop-shadow(0 0.75rem 1.5rem rgb(0 0 0 / 0.45));
+}
+
+@media (min-width: 40rem) {
+  .webcards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .whole {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+  }
+}
+
+/* ---------- A project opens: its picture grows into the case page ---------- */
+:root.vt .case__stage {
+  view-transition-name: project;
+}
+
+::view-transition-group(project) {
+  animation-duration: 0.4s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+::view-transition-old(project),
+::view-transition-new(project) {
+  height: 100%;
+  object-fit: contain;
+  animation-duration: 0.4s;
+}

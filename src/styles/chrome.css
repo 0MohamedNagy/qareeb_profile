@@ -1,4 +1,4 @@
-/* Skip link, entrance curtain, header, footer, back to top. */
+/* Skip link, header, footer, back to top. */
 .skip {
   position: fixed;
   z-index: 60;
@@ -14,105 +14,6 @@
 
 .skip:focus {
   translate: 0;
-}
-
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  background: var(--night);
-  color: var(--paper);
-  /* An amber and a cobalt edge trail the curtain as it lifts. */
-  pointer-events: none;
-  animation: curtain 0.7s cubic-bezier(0.75, 0, 0.2, 1) 1.25s forwards;
-}
-
-.intro::before,
-.intro::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 0.6rem;
-  background: var(--amber);
-}
-
-.intro::after {
-  bottom: 0.6rem;
-  background: var(--cobalt);
-}
-
-.intro__inner {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  text-align: center;
-}
-
-.intro p {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 0.28em;
-  font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.intro p span {
-  animation: rise 0.6s var(--ease) 0.25s both;
-}
-
-.intro p span + span {
-  color: var(--night);
-  -webkit-text-stroke: 3px var(--paper);
-  paint-order: stroke fill;
-  animation-delay: 0.4s;
-}
-
-.intro i {
-  width: 11rem;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(var(--amber), var(--amber)) 0 0 / 0 100% no-repeat rgb(246 241 230 / 0.2);
-  animation: load 1.15s cubic-bezier(0.6, 0, 0.3, 1) forwards;
-}
-
-[dir='rtl'] .intro i {
-  background-position: 100% 0;
-}
-
-.intro .mark {
-  width: 3.5rem;
-  height: 3.5rem;
-}
-
-.intro .mark path {
-  animation: drop 0.55s var(--ease) both;
-}
-
-.intro .mark__mid {
-  animation-delay: 0.1s !important;
-}
-
-.intro .mark__top {
-  animation-delay: 0.2s !important;
-}
-
-@keyframes load {
-  to {
-    background-size: 100% 100%;
-  }
-}
-
-@keyframes curtain {
-  to {
-    translate: 0 -101%;
-    visibility: hidden;
-  }
 }
 
 @keyframes rise {
@@ -501,5 +402,49 @@
   .header .brand span {
     line-height: 1.15;
     white-space: normal;
+  }
+}
+
+/* Phones: contact stays under the thumb. */
+.dock {
+  position: fixed;
+  z-index: 15;
+  inset-inline-start: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1rem;
+  transition: opacity 0.25s, translate 0.25s var(--ease), visibility 0s 0.25s;
+}
+
+.dock .button {
+  min-height: 3rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(3 8 28 / 0.35);
+  --accent: var(--amber);
+  --on-accent: #0a1230;
+}
+
+.dock .button:hover {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: #0a1230;
+}
+
+.dock[data-show='true'] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition-delay: 0s;
+}
+
+@media (min-width: 52rem) {
+  .dock {
+    display: none;
+  }
+}
+
+@media print {
+  .dock {
+    display: none;
   }
 }

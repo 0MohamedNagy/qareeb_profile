@@ -153,10 +153,6 @@
   height: 100%;
 }
 
-.education[data-pinned] .panel--item:nth-child(odd) {
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-}
-
 /* Fade out towards the edges, so neighbouring sections of one colour show no seam. */
 .backdrop--light {
   -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);

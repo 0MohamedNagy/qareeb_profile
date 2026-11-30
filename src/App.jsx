@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import BackToTop from './components/BackToTop.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
-import Intro from './components/Intro.jsx'
+import ContactDock from './components/ContactDock.jsx'
 import PointerEffects from './components/PointerEffects.jsx'
 import { useContent } from './content/context.js'
 import { useLanguage, useTheme } from './lib/prefs.js'
@@ -53,11 +53,11 @@ export default function App({ ready = true }) {
   return (
     <>
       <a className="skip" href="#main">{ui[lang].skip}</a>
-      <Intro lang={lang} />
       <PointerEffects />
       <Header lang={lang} theme={theme} onLang={toggleLang} onTheme={toggleTheme} home={home} />
       <main id="main" tabIndex={-1}>{page}</main>
       <Footer lang={lang} home={home} />
+      <ContactDock lang={lang} home={home} />
       <BackToTop lang={lang} />
     </>
   )

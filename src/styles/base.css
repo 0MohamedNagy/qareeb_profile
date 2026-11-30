@@ -137,7 +137,7 @@ main:focus {
 
 .head {
   max-width: 62rem;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4.5rem);
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 .head h2 {
@@ -192,7 +192,11 @@ main:focus {
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.25s var(--ease), background-color 0.25s, color 0.25s, border-color 0.25s;
+  transition: transform 0.18s var(--ease), scale 0.15s var(--ease), background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.button:active {
+  scale: 0.96;
 }
 
 .button:hover {
@@ -269,13 +273,34 @@ main:focus {
 }
 
 .reveal {
-  transition: opacity 0.7s var(--ease), translate 0.7s var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
 }
 
 .reveal[data-reveal='pending'] {
   opacity: 0;
-  translate: 0 2.5rem;
+  translate: 0 1.5rem;
+}
+
+/* Section headings arrive once, line by line (see components/Words.jsx). */
+.rise-head .word {
+  display: inline-block;
+  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease);
+  transition-delay: calc(var(--line, 0) * 0.1s);
+}
+
+.rise-head[data-reveal='pending'] .word {
+  opacity: 0;
+  translate: 0 0.5em;
+}
+
+.rise-head > :not(h2) {
+  transition: opacity 0.5s var(--ease) 0.15s, translate 0.5s var(--ease) 0.15s;
+}
+
+.rise-head[data-reveal='pending'] > :not(h2) {
+  opacity: 0;
+  translate: 0 0.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

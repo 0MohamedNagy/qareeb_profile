@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { clamp } from './motion.js'
 
-const REACH = 7 // how far, in px, a button leans toward the mouse
+const REACH = 3 // how far, in px, a button leans toward the mouse
 
 /**
  * Drives the first screen. Sets on the section: --px and --py (-1 to 1, eased) for depth layers,

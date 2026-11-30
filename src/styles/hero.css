@@ -22,47 +22,52 @@
   min-width: 0;
 }
 
-.hero .eyebrow {
-  margin-bottom: 0.875rem;
+.hero__who {
+  display: grid;
+  gap: 0.1rem;
+  margin-bottom: clamp(0.75rem, 2svh, 1.25rem);
+  padding-inline-start: 0.875rem;
+  border-inline-start: 3px solid var(--accent);
+  line-height: 1.5;
 }
 
+.hero__who strong {
+  font-family: var(--display);
+  font-size: var(--step-card);
+  font-weight: 800;
+}
+
+.hero__who span {
+  color: var(--muted);
+  font-size: var(--step-small);
+  font-weight: 600;
+}
+
+/* The promise is the biggest line on the page; the name sits above it. */
 .hero h1 {
-  --size: clamp(2.5rem, 7.22vw, 8.75rem);
-  --k: 1.45;
-  font-size: min(var(--size), calc(100cqi / var(--chars) * var(--k)));
-  font-weight: 700;
-  line-height: 0.95;
+  --size: clamp(2.25rem, 1.2rem + 4.4vw, 5.5rem);
+  max-width: 11em;
+  font-size: var(--size);
+  font-weight: 800;
 }
 
 :lang(en) .hero h1 {
   letter-spacing: -0.04em;
-  line-height: 0.95;
+  line-height: 1.04;
 }
 
 :lang(ar) .hero h1 {
-  --k: 1.55;
-  font-size: min(var(--size), calc(100cqi / var(--chars) * var(--k)));
-  line-height: 1.22;
+  line-height: 1.32;
 }
 
-/* Room under the last line for descenders and Arabic dots. */
-.hero h1 span:last-child {
-  padding-bottom: 0.1em;
+.hero h1 .word--accent {
+  color: var(--accent);
 }
 
-:lang(ar) .hero h1 span:last-child {
-  padding-bottom: 0.24em;
-}
-
-.hero h1 span {
-  display: block;
-}
-
-/* Outline: the stroke sits behind a fill in the section colour, so joined letters stay clean. */
-.hero h1 .outline {
-  color: var(--bg);
-  -webkit-text-stroke: max(2px, 0.034em) var(--accent);
-  paint-order: stroke fill;
+/* Entrance: each line of the heading rises after the one above it. */
+.hero h1 .word {
+  display: inline-block;
+  animation: word-in 0.5s var(--ease) calc(0.08s + var(--line, 0) * 0.1s) both;
 }
 
 .hero__stats {
@@ -263,13 +268,12 @@
 }
 
 .enter {
-  animation: rise 0.8s var(--ease) both;
-  animation-delay: calc(var(--d) * 90ms + 0.1s);
+  animation: rise 0.45s var(--ease) both;
+  animation-delay: calc(var(--d) * 90ms + 0.05s);
 }
 
-/* Wait for the curtain when there is one. */
-.intro ~ main .enter {
-  animation-delay: calc(var(--d) * 90ms + 1.5s);
+@keyframes word-in {
+  from { opacity: 0; translate: 0 0.5em; }
 }
 
 /* Two columns: the text starts the line, the portrait ends it (so the portrait is left in Arabic). */
@@ -285,7 +289,7 @@
   }
 
   .hero h1 {
-    --size: min(clamp(2.5rem, 7.22vw, 8.75rem), 13svh);
+    --size: min(clamp(2.25rem, 1.2rem + 4.4vw, 5.5rem), 11.5svh);
   }
 
   .hero__visual {
@@ -345,7 +349,6 @@
   width: 70vmax;
   aspect-ratio: 1;
   background: radial-gradient(closest-side, rgb(36 66 214 / 0.2), transparent);
-  animation: drift 18s ease-in-out infinite alternate;
 }
 
 .hero-backdrop__aurora--warm {
@@ -353,8 +356,6 @@
   bottom: -35%;
   inset-inline: auto -15%;
   background: radial-gradient(closest-side, rgb(255 178 36 / 0.16), transparent);
-  animation-duration: 23s;
-  animation-direction: alternate-reverse;
 }
 
 .hero-backdrop__grid {
@@ -365,7 +366,6 @@
   background-size: 4rem 4rem;
   opacity: 0.45;
   mask-image: radial-gradient(ellipse at 50% 45%, #000, transparent 72%);
-  animation: grid-slide 14s linear infinite;
 }
 
 .hero-backdrop__grid--lit {
@@ -387,8 +387,16 @@
   transition: opacity 0.4s;
 }
 
-.hero[data-pointer] .hero-backdrop__grid--lit { opacity: 0.55; }
-.hero[data-pointer] .hero-backdrop__light { opacity: 1; }
+.hero[data-pointer] .hero-backdrop__grid--lit { opacity: 0.3; }
+.hero[data-pointer] .hero-backdrop__light { opacity: 0.55; }
+
+.hero-backdrop canvas {
+  opacity: 0.45;
+}
+
+.hero__visual .wire {
+  opacity: 0.6;
+}
 
 /* Layers move by different amounts, which reads as depth. */
 .hero__copy {
@@ -406,13 +414,12 @@
 }
 
 .portrait {
-  transform: translateY(calc(var(--away, 0) * 3rem)) rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -4deg));
+  transform: translateY(calc(var(--away, 0) * 3rem)) rotateY(calc(var(--px, 0) * 3deg)) rotateX(calc(var(--py, 0) * -2deg));
   transform-style: preserve-3d;
 }
 
 .portrait::before {
-  translate: calc(var(--px, 0) * -30px) calc(var(--py, 0) * -20px);
-  animation: breathe 6s ease-in-out infinite;
+  translate: calc(var(--px, 0) * -12px) calc(var(--py, 0) * -8px);
 }
 
 /* A turning arc of light around the shoulders. */
@@ -428,7 +435,8 @@
   content: '';
   mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
   translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -12px);
-  animation: orbit 9s linear infinite;
+  opacity: 0.6;
+  rotate: -35deg;
   pointer-events: none;
 }
 
@@ -437,13 +445,7 @@
 }
 
 .portrait img {
-  animation:
-    arrive 1.2s var(--ease) 0.25s backwards,
-    float 7s ease-in-out 1.45s infinite;
-}
-
-.intro ~ main .portrait img {
-  animation-delay: 1.65s, 2.85s;
+  animation: arrive 0.6s var(--ease) 0.3s backwards;
 }
 
 .hero__pause {
@@ -473,28 +475,8 @@
   animation-play-state: paused;
 }
 
-@keyframes drift {
-  to { transform: translate(14vw, 10vh) scale(1.18); }
-}
-
-@keyframes grid-slide {
-  to { transform: translate(4rem, 4rem); }
-}
-
-@keyframes breathe {
-  50% { transform: scale(1.07); }
-}
-
-@keyframes orbit {
-  to { rotate: 360deg; }
-}
-
 @keyframes arrive {
   from { transform: translateY(2rem) scale(0.96); }
-}
-
-@keyframes float {
-  50% { transform: translateY(-0.5rem); }
 }
 
 /* Short, narrow screens: the buttons need the room the scroll cue would take. */
@@ -506,13 +488,6 @@
   .hero .actions .button {
     flex: 1 1 auto;
     white-space: nowrap;
-  }
-}
-
-/* The long English title above the name: tighter on phones so it takes two lines at most. */
-@media (max-width: 30rem) {
-  :lang(en) .hero .eyebrow {
-    letter-spacing: 0.12rem;
   }
 }
 

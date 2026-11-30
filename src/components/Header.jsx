@@ -36,7 +36,7 @@ export default function Header({ lang, theme, onLang, onTheme, home }) {
 
   useEffect(() => {
     if (!menuOpen) return undefined
-    const behind = document.querySelectorAll('main, .footer, .to-top, .skip')
+    const behind = document.querySelectorAll('main, .footer, .to-top, .dock, .skip')
     behind.forEach((el) => { el.inert = true })
     const release = lockScroll()
     unlock.current = release

@@ -19,12 +19,12 @@
   --step-card: clamp(1.25rem, 1.15rem + 0.45vw, 1.625rem);
   --step-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
   --step-hero: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
-  --heading: clamp(2.125rem, 1.35rem + 3.2vw, 4.25rem); /* every section title */
-  --giant: clamp(3.25rem, 1.6rem + 6.4vw, 7.5rem); /* the two display moments: About and Contact */
+  --heading: clamp(2.125rem, 1.6rem + 1.9vw, 3.25rem); /* every section title */
+  --giant: clamp(3rem, 1.8rem + 4.4vw, 5.5rem); /* the two display moments: About and Contact */
 
   --gutter: clamp(1.5rem, 4vw, 4rem);
-  --section: clamp(6rem, 8.9vw, 10.67rem); /* 96 to 128 */
-  --section-s: clamp(5rem, 7.8vw, 9.33rem); /* 80 to 112 */
+  --section: clamp(4.5rem, 7vw, 7.5rem);
+  --section-s: clamp(4rem, 6vw, 6.5rem);
   --radius-s: 0.625rem;
   --radius: 1rem;
   --radius-l: 1.5rem;

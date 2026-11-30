@@ -1,38 +1,37 @@
 import { useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
-import { fit } from '../lib/fit.js'
 import { useHeroMotion } from '../lib/heroMotion.js'
 import { useReducedMotion } from '../lib/motion.js'
 import HeroBackdrop from './HeroBackdrop.jsx'
 import Icon from './Icon.jsx'
 import Polyhedron from './Polyhedron.jsx'
 import Portrait from './Portrait.jsx'
+import { useLines } from '../lib/lines.js'
+import Words from './Words.jsx'
 
 export default function Hero({ lang }) {
   const { hero, profile, stats, ui } = useContent()
   const t = hero[lang]
   const name = profile.name[lang] ?? ''
-  const [first = '', ...rest] = name.split(' ')
   const shown = stats.filter((stat) => stat.value)
   const section = useRef(null)
   const still = useReducedMotion()
   const [paused, setPaused] = useState(false)
   useHeroMotion(section, still)
+  const heading = t.headline || name
+  useLines(section, heading)
 
   return (
     <section className="hero tone-a" id="top" aria-labelledby="hero-title" ref={section} data-paused={paused}>
       <HeroBackdrop still={still} />
       <div className="wrap hero__grid">
         <div className="hero__copy">
-          {t.eyebrow && <p className="eyebrow enter" style={{ '--d': 0 }}><span>{t.eyebrow}</span></p>}
-          <h1 id="hero-title" style={{ ...fit(name), '--d': 1 }} className="enter">
-            <span>{first}</span>{' '}
-            {rest.length > 0 && <span className="outline">{rest.join(' ')}</span>}
-          </h1>
-          <p className="hero__lead enter" style={{ '--d': 2 }}>
-            {t.headline && <strong>{t.headline} </strong>}
-            {t.lead}
+          <p className="hero__who enter" style={{ '--d': 0 }}>
+            <strong>{name}</strong>
+            {t.eyebrow && <span>{t.eyebrow}</span>}
           </p>
+          <h1 id="hero-title"><Words text={heading} accent={t.headline ? 2 : 0} /></h1>
+          {t.lead && <p className="hero__lead enter" style={{ '--d': 2 }}>{t.lead}</p>}
           {shown.length > 0 && (
             <ul className="hero__stats enter" style={{ '--d': 3 }}>
               {shown.map((stat, index) => (
@@ -45,7 +44,7 @@ export default function Hero({ lang }) {
           )}
           <div className="actions enter" style={{ '--d': 4 }}>
             {t.primary && (
-              <a className="button button--solid button--lead" href="#services">
+              <a className="button button--solid button--lead" href="#work">
                 {t.primary}<i aria-hidden="true"><Icon name="arrow" /></i>
               </a>
             )}
@@ -53,7 +52,7 @@ export default function Hero({ lang }) {
           </div>
         </div>
 
-        <div className="hero__visual enter" style={{ '--d': 1 }}>
+        <div className="hero__visual enter" style={{ '--d': 4 }}>
           <Polyhedron />
           <Portrait photo={profile.photo} name={name} lang={lang} />
         </div>
@@ -65,7 +64,7 @@ export default function Hero({ lang }) {
         </button>
       )}
 
-      <a className="cue" href="#about">
+      <a className="cue" href="#work">
         <span>{ui[lang].scroll}</span>
         <i aria-hidden="true" />
       </a>

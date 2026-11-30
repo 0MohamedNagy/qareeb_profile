@@ -15,8 +15,8 @@ export default function ProjectCard({ project, lang, index = 0, level: Heading =
   const summary = textOf(project, lang, 'summary')
   return (
     <li className="reveal" ref={ref} style={{ '--i': index % 3 }}>
-      <article className="card" style={accentStyle(project)} data-tilt="">
-        <div className="card__media">
+      <article className="card card-link" style={accentStyle(project)} data-tilt="">
+        <div className="card__media" data-shared="">
           <Mockup project={project} lang={lang} />
         </div>
         <div className="card__top">

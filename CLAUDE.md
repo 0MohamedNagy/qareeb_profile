@@ -55,3 +55,10 @@
   real design, animation, clear flows. No "example / sample / مثال / تجريبي" wording or badges on them.
 - They are shown as our own designs. Never present them as client or delivered work, and give them no user numbers,
   ratings, testimonials or store links. Real projects use real pictures and facts from the owner.
+
+## Owner decision, 2026-11-30 16:18 (approved all of the lead's proposals; overrides older text above that conflicts)
+- Page order: hero, work, services, how we work, experience (education as a line), skills, contact.
+- Company voice ("we") everywhere except experience. The hero's biggest line is the headline, the name above it.
+- One title and one line per section; the rest appears through interaction.
+- Motion: short entrance without a curtain, headings arrive line by line (never split Arabic letters),
+  one main movement per screen, card-to-page transition, "how we work" follows the scroll where it fits.

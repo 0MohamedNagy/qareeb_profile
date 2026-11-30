@@ -1,4 +1,6 @@
 import { useReveal } from '../lib/motion.js'
+import { useLines } from '../lib/lines.js'
+import Words from './Words.jsx'
 
 /** The mono line above a heading: section number and name. */
 export function Eyebrow({ number, children }) {
@@ -13,10 +15,11 @@ export function Eyebrow({ number, children }) {
 
 export default function SectionHead({ id, number, label, title, lead }) {
   const ref = useReveal()
+  useLines(ref, title)
   return (
-    <header className="head reveal" ref={ref}>
+    <header className="head rise-head" ref={ref}>
       <Eyebrow number={number}>{label}</Eyebrow>
-      <h2 id={id}>{title}</h2>
+      <h2 id={id}><Words text={title} /></h2>
       {lead && <p className="head__lead">{lead}</p>}
     </header>
   )

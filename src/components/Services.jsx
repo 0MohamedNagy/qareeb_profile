@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { useContent } from '../content/context.js'
-import { fit } from '../lib/fit.js'
 import { useReveal } from '../lib/motion.js'
 import { prefillTicket } from '../lib/prefill.js'
 import { sectionNumber } from '../lib/sections.js'
 import { jumpTo } from '../lib/smooth.js'
 import Backdrop from './Backdrop.jsx'
 import Icon from './Icon.jsx'
-import { Eyebrow } from './SectionHead.jsx'
+import SectionHead from './SectionHead.jsx'
 
 /**
  * What can be built for a client. They pick parts, see them join into one system and send the
@@ -46,11 +45,7 @@ export default function Services({ lang }) {
     <section className="section services tone-a backdrop-host" id="services" aria-labelledby="services-title">
       <Backdrop variant="light" />
       <div className="wrap">
-        <div className="skills__head fit">
-          <Eyebrow number={sectionNumber(content, 'services')}>{offer.label}</Eyebrow>
-          <h2 id="services-title" style={fit(offer.title)}>{offer.title}</h2>
-          {offer.lead && <p className="head__lead">{offer.lead}</p>}
-        </div>
+        <SectionHead id="services-title" number={sectionNumber(content, 'services')} label={offer.label} title={offer.title} lead={offer.lead} />
         <ul className="offers reveal" ref={list}>
           {items.map((item, index) => (
             <li data-tilt="" data-on={has(index)} key={index} style={{ '--i': index }}>

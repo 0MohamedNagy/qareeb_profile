@@ -10,6 +10,7 @@ import Icon from './Icon.jsx'
 import Journey from './Journey.jsx'
 import Picture from './Picture.jsx'
 import { Eyebrow } from './SectionHead.jsx'
+import { useLines } from '../lib/lines.js'
 
 /** The introduction, then the way of working as something to try, then what stands behind it. */
 export default function About({ lang }) {
@@ -19,6 +20,7 @@ export default function About({ lang }) {
   const more = useReveal()
   const [open, setOpen] = useState(0)
   const title = t.title.filter(Boolean)
+  useLines(intro, title.join(' '))
   const [lead, ...rest] = t.body.filter(Boolean)
   const facts = (t.facts ?? []).filter((fact) => fact.value)
   const points = t.points.filter((p) => p.title || p.text || p.icon)
@@ -28,10 +30,10 @@ export default function About({ lang }) {
     <section className="section about tone-b backdrop-host" id="about" aria-labelledby="about-title">
       <Backdrop variant="shapes" />
       <div className="wrap">
-        <div className="about__intro reveal" ref={intro}>
+        <div className="about__intro rise-head" ref={intro}>
           <Eyebrow number={sectionNumber(content, 'about')}>{t.label}</Eyebrow>
           <h2 id="about-title" style={fit(...title)}>
-            {title.map((word, index) => <span key={index}>{word} </span>)}
+            {title.map((word, index) => <span key={index}><span className="word">{word}</span> </span>)}
           </h2>
           <div className="about__body">
             {lead && <p>{lead}</p>}

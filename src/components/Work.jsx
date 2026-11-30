@@ -1,11 +1,16 @@
+import { useState } from 'react'
 import { useContent } from '../content/context.js'
 import { useReveal } from '../lib/motion.js'
 import { listProjects } from '../lib/projects.js'
 import { sectionNumber } from '../lib/sections.js'
+import { imageUrl } from '../lib/url.js'
+import { DEMOS, SYSTEMS } from '../prototypes/ids.js'
 import Backdrop from './Backdrop.jsx'
+import FeatureCard from './FeatureCard.jsx'
 import Icon from './Icon.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import SectionHead from './SectionHead.jsx'
+import { SystemCard, WebCard } from './SystemCard.jsx'
 
 /** Shown while there is nothing to list. */
 function Empty({ lang }) {
@@ -17,11 +22,22 @@ function Empty({ lang }) {
   )
 }
 
+const isApp = (project) => DEMOS.includes(project.demo) || project.screens?.some(imageUrl)
+
+/** The real app first and large; under it our designs, sorted by what kind of work they are. */
 export default function Work({ lang }) {
   const content = useContent()
   const t = content.projectsText[lang]
   const list = listProjects(content)
   const more = useReveal()
+  const [kind, setKind] = useState('mobile')
+  const featured = list.find((project) => !project.concept && project.screens?.some(imageUrl))
+  const rest = list.filter((project) => project !== featured)
+  const system = list.find((project) => SYSTEMS.includes(project.demo))
+  const apps = rest.filter(isApp)
+  // Without a whole system among the projects there is nothing to filter between.
+  const kinds = system && apps.length ? [['mobile', 'phone'], ['web', 'globe'], ['whole', 'layers']] : []
+  const shown = kinds.length ? kind : ''
 
   return (
     <section className="section work tone-b backdrop-host" id="work" aria-labelledby="work-title">
@@ -33,11 +49,29 @@ export default function Work({ lang }) {
           <Empty lang={lang} />
         ) : (
           <>
-            <ul className="cards cards--featured">
-              {list.slice(0, 3).map((project, index) => (
-                <ProjectCard key={project.slug} project={project} lang={lang} index={index} />
-              ))}
-            </ul>
+            {featured && <FeatureCard project={featured} lang={lang} />}
+            {kinds.length > 0 && (
+              <div className="work__kinds" role="group" aria-label={t.kinds}>
+                {kinds.map(([id, icon]) => (
+                  <button type="button" key={id} aria-pressed={shown === id} onClick={() => setKind(id)}>
+                    <Icon name={icon} />{t[id]}
+                  </button>
+                ))}
+              </div>
+            )}
+            {shown === 'web' ? (
+              <ul className="webcards" key="web">
+                {['site', 'dashboard'].map((view, index) => <WebCard key={view} project={system} view={view} lang={lang} index={index} />)}
+              </ul>
+            ) : shown === 'whole' ? (
+              <SystemCard project={system} lang={lang} />
+            ) : (
+              <ul className={kinds.length ? 'cards cards--row' : 'cards'} key={shown}>
+                {(kinds.length ? apps : rest.slice(0, 6)).map((project, index) => (
+                  <ProjectCard key={project.slug} project={project} lang={lang} index={index} />
+                ))}
+              </ul>
+            )}
             <div className="work__more reveal" ref={more}>
               <a className="button button--solid" href="/projects">
                 <Icon name="grid" />{t.viewAll} <span className="count">{list.length}</span><Icon name="arrow" />

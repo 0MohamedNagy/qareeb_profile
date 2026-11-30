@@ -9,9 +9,11 @@ const VIEWS = [['site', 'globe'], ['dashboard', 'grid']]
 export default function WebDemos({ project, lang, title }) {
   const { projectsText } = useContent()
   const t = projectsText[lang]
-  const [view, setView] = useState('site')
+  // A link such as /projects/wholesale#dashboard opens that side and scrolls to it.
+  const [asked] = useState(() => VIEWS.map(([id]) => id).find((id) => window.location.hash === `#${id}`))
+  const [view, setView] = useState(asked ?? 'site')
   return (
-    <section className="wrap system" aria-labelledby="system-title">
+    <section className="wrap system" id={asked} aria-labelledby="system-title">
       <div className="system__head">
         <div>
           <h2 id="system-title">{t.system}</h2>

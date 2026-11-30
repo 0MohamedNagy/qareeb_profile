@@ -84,7 +84,7 @@ export const S = {
   tabs: {
     profile: 'البيانات الشخصية',
     hero: 'الواجهة',
-    about: 'عنّي',
+    about: 'كيف نعمل',
     education: 'التعليم',
     experience: 'الخبرة',
     skills: 'المهارات',

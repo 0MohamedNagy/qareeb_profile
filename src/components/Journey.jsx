@@ -1,4 +1,5 @@
 import { lazy, Suspense, useRef, useState } from 'react'
+import { useHold } from '../lib/hold.js'
 import { useContent } from '../content/context.js'
 import { useNear } from '../lib/motion.js'
 import { accentOf, textOf } from '../lib/projects.js'
@@ -10,7 +11,8 @@ const number = (n) => String(n).padStart(2, '0')
 
 /**
  * Understand, design, ship: the visitor picks an idea and moves one phone through the three stages:
- * questions, the app as a wireframe, then the same app in full and working.
+ * questions, the app as a wireframe, then the same app in full and working. On a screen with room
+ * for it the scroll moves through the stages too.
  */
 export default function Journey({ journey, words, lang }) {
   const { projects } = useContent()
@@ -22,6 +24,7 @@ export default function Journey({ journey, words, lang }) {
   const stages = (journey?.stages ?? []).slice(0, words.length)
   const idea = ideas[pick] ?? ideas[0]
   const step = stages[stage] ?? stages[0]
+  const { pinned, style, go } = useHold(ref, stages.length, setStage)
   if (!idea || !step) return null
 
   const last = stage === stages.length - 1
@@ -35,6 +38,7 @@ export default function Journey({ journey, words, lang }) {
   ]
 
   return (
+    <div className="journey-track" data-pinned={pinned || undefined} style={style}>
     <div className="journey" data-stage={stage} ref={ref}>
       <div className="journey__pick">
         <p id="journey-pick">{journey.pick}</p>
@@ -50,7 +54,7 @@ export default function Journey({ journey, words, lang }) {
       <ol className="journey__stages">
         {stages.map((_, index) => (
           <li key={index} data-passed={index <= stage}>
-            <button type="button" aria-current={index === stage ? 'step' : undefined} onClick={() => setStage(index)}>
+            <button type="button" aria-current={index === stage ? 'step' : undefined} onClick={() => go(index)}>
               <bdi dir="ltr" aria-hidden="true">{number(index + 1)}</bdi>
               <span>{words[index].replace(/[.。]$/, '')}</span>
             </button>
@@ -73,10 +77,10 @@ export default function Journey({ journey, words, lang }) {
               <a className="button button--solid button--lead" href="#contact">
                 {journey.cta}<i aria-hidden="true"><Icon name="arrow" /></i>
               </a>
-              <button type="button" className="button" onClick={() => setStage(0)}>{journey.again}</button>
+              <button type="button" className="button" onClick={() => go(0)}>{journey.again}</button>
             </>
           ) : (
-            <button type="button" className="button button--solid button--lead" onClick={() => setStage(stage + 1)}>
+            <button type="button" className="button button--solid button--lead" onClick={() => go(stage + 1)}>
               {journey.next}: {words[stage + 1].replace(/[.。]$/, '')}<i aria-hidden="true"><Icon name="arrow" /></i>
             </button>
           )}
@@ -104,6 +108,7 @@ export default function Journey({ journey, words, lang }) {
           </div>
         </div>
       </div>
+    </div>
     </div>
   )
 }

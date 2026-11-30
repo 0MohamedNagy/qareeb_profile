@@ -18,12 +18,11 @@ npm run preview   # serve dist/
 
 The site text is in `src/content/portfolio.js`. Empty values render nothing: `email`, `linkedin`,
 `photo` and `contact.<lang>.availability` (a badge) appear once filled in; without a photo the hero
-frame shows a monogram. An empty `education` list hides that section and its links.
+frame shows a monogram. An empty `education` list hides the study line in the experience section.
 
-The home page order is: hero, about, projects, education, experience, skills, contact, footer.
-
-**Placeholders to replace:** the three `education` items are examples, not facts. They carry
-`example: true`, which shows a "مثال / Example" badge.
+The home page order is: hero, projects, services, how we work, experience (with the study line), skills,
+contact, footer. Pictures of the Gomla demos on the home page live in `public/work/wholesale/`; retake them
+when those demos change.
 
 `projects` holds one real app the owner designed and built (AmanX Executive, with screenshots and a live demo)
 and six interactive designs of our own with invented names (`concept: true`; the section says they are our
@@ -87,8 +86,9 @@ Each large one is a separate chunk, requested only where it is used (sizes are g
   the native scroll position, so sticky sections and scroll effects keep working. Not loaded under
   reduced motion.
 
-The wireframe solid behind the portrait is drawn on a 2D canvas (`src/lib/polyhedron.js`), the pinned
-education panels use CSS `position: sticky` plus one scroll listener, and section backgrounds and mouse
+The wireframe solid behind the portrait is drawn on a 2D canvas (`src/lib/polyhedron.js`), "how we
+work" is held with CSS `position: sticky` plus one scroll listener (`src/lib/hold.js`), a project card
+grows into its page with the browser's View Transitions where supported, and section backgrounds and mouse
 effects are plain canvas and CSS on one shared frame loop, so there is no 3D or animation library. Line
 icons are drawn for this site (`src/components/Icon.jsx`).
 
@@ -107,9 +107,8 @@ With a mouse (and no reduced motion) there is also a cursor ring, magnetic butto
 spotlight per section and parallax on the first screen; the native cursor stays. Touch screens get
 lighter backgrounds and none of the mouse effects.
 
-Reduced motion turns off the entrance, smooth scrolling and every transition; the education
-panels become a vertical stack (also on screens shorter than 34rem) and the wireframe and section backgrounds
-are still frames.
+Reduced motion turns off the entrance, smooth scrolling and every transition; "how we work" is no
+longer held (nor on screens too short for it) and the wireframe and section backgrounds are still frames.
 
 ## Layout
 
