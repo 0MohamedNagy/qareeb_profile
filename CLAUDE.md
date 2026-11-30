@@ -76,3 +76,8 @@
 - The Hawaliik case page is interactive, built from his designs (`src/prototypes/hawaliik/`), using Motion.
   Keep it faithful to the designs. It must never take real sign-in details or send anything. The
   Woolmark mark in the designs is left out.
+
+## Owner, 2026-11-30 20:35 (hosting)
+- The site moves to the owner's Hostinger VPS at https://hawy.tech. A push to `main` reaches it by itself
+  (`deploy/`). A change to headers or routes in `vercel.json` must also be made in `deploy/` and applied on
+  the server by hand.

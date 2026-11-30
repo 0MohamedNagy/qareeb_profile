@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /admin
 
-Sitemap: https://qareeb-profile.vercel.app/sitemap.xml
+Sitemap: https://hawy.tech/sitemap.xml

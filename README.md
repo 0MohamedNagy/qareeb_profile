@@ -131,7 +131,8 @@ longer held (nor on screens too short for it) and the wireframe and section back
 docs remain from the previous site and are not used by the page.
 
 ## Production notes
-- Security headers (including a Content-Security-Policy) are in `vercel.json`. A new Supabase project or any
+- Security headers (including a Content-Security-Policy) are in `vercel.json` and, for the server, in
+  `deploy/nginx-headers.conf` (applied by hand, see `deploy/README.md`). A new Supabase project or any
   third-party script needs its address added there; inline scripts are blocked.
 - The site address is written in `index.html`, `public/robots.txt` and `public/sitemap.xml`; change all three
   with the domain.
@@ -140,4 +141,5 @@ docs remain from the previous site and are not used by the page.
 
 ## Deploy
 
-Vercel builds `main`; a push to `main` goes to production.
+`https://hawy.tech` runs on the owner's VPS, which pulls `main` every two minutes, builds it and publishes it
+(`deploy/`). Vercel also still builds `main`.

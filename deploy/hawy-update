@@ -1,0 +1,20 @@
+#!/bin/bash
+# Pulls main from GitHub and, when it moved, builds it and publishes the result.
+set -euo pipefail
+cd "$HOME/repo"
+git fetch -q origin main
+new=$(git rev-parse origin/main)
+[ "$new" = "$(cat "$HOME/deployed" 2>/dev/null)" ] && exit 0
+# A commit that failed is tried again after 15 minutes, not on every run.
+if [ "$new" = "$(cat "$HOME/tried" 2>/dev/null)" ] && [ -n "$(find "$HOME/tried" -mmin -15)" ]; then exit 0; fi
+echo "$new" > "$HOME/tried"
+git reset -q --hard "$new"
+npm ci --no-audit --no-fund
+npm run build
+echo "$new" > dist/version.txt
+# New assets first, so a page never points at a file that is not there yet.
+rsync -a dist/assets/ /var/www/hawy/assets/
+rsync -a --delay-updates --delete-after --exclude=/assets/ dist/ /var/www/hawy/
+find /var/www/hawy/assets -type f -mtime +30 -delete
+echo "$new" > "$HOME/deployed"
+echo "Published $new"

@@ -1,0 +1,12 @@
+[Unit]
+Description=Publish the latest hawy.tech from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=qareeb
+Environment=HOME=/srv/qareeb
+ExecStart=/usr/local/bin/hawy-update
+TimeoutStartSec=10min
+NoNewPrivileges=true
