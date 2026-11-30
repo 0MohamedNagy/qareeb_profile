@@ -1,6 +1,6 @@
-# قريب Qareeb
+# محمد ناجي · Mohamed Nagy
 
-Landing page where service providers register. React 19, Vite, plain CSS. Arabic (Egyptian), RTL.
+Personal portfolio: one page, Arabic (RTL, default) and English, light and dark. React 19, Vite, plain CSS.
 
 ## Run
 
@@ -12,23 +12,49 @@ npm run lint
 npm run preview   # serve dist/
 ```
 
-## Registration (Supabase)
+## Content
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`): in `.env.local`
-locally, and in Vercel for production. Use only the public anon / publishable key. The values are
-read at build time, so redeploy after changing them. Database setup steps are in
-`docs/team/04-backend.md`.
+The site text is in `src/content/portfolio.js`. Empty values render nothing: `email`, `linkedin`
+and `photo` appear once filled in, and while `projects` is empty the work section shows its empty state.
 
-Without the two values the page still works: the form is replaced by a notice with a WhatsApp link.
+Components read content only through `useContent()` (`src/content/context.js`). Its default is
+`portfolio.js`; to supply other data, wrap `<App />` in `<ContentContext value={...}>` with the same
+shape (every export of `portfolio.js`).
+
+Optional fields:
+
+| Where | Field |
+| --- | --- |
+| `profile` | `photo` (image URL), shown in the hero and the about section |
+| `about.<lang>.points[]` | `icon` (image URL) |
+| `skills[].items[]` | a name, or `{ name, icon }` |
+| `projects[]` | `id`, `ar`, `en`, `stack`, `icon`, `cover` (image URL), `links: [{ label, url }]` |
+
+Images must be `https://`, `http://`, `data:image/` or a path starting with `/`; links must be
+`http(s)`. Anything else is ignored. A project without a cover gets generated abstract art.
+
+`index.html` repeats the Arabic title, description and GitHub link for search engines, link previews
+and visitors without JavaScript. Update it when those change.
+
+## Dependencies
+
+- `react`, `react-dom`
+- `lenis`: smooth mouse-wheel scrolling, which CSS `scroll-behavior` cannot do. It moves the native
+  scroll position, so sticky sections and scroll effects keep working. It is loaded as a separate
+  chunk (about 6 kB gzipped) and not at all when the visitor asks for reduced motion.
+
+## Layout
+
+- `src/components/` page sections
+- `src/content/` text and the content context
+- `src/lib/` motion, smooth scrolling, language and theme, URL checks
+- `src/styles/` `tokens.css` (colours, type, spacing), `base.css`, `chrome.css`, `hero.css`, `sections.css`
+- `public/` favicon and touch icon
+
+The page does not load remote content yet. The content backend (`src/lib/cms.js`, `supabase/`) is
+described in `docs/team/13-cms.md`. `src/lib/registrations.js`, `src/lib/requests.js` (imported by a
+test in `supabase/`) and the older docs remain from the previous site and are not used by the page.
 
 ## Deploy
 
 Vercel builds `main`; a push to `main` goes to production.
-
-## Layout
-
-- `src/components/` page sections and the form
-- `src/lib/registrations.js` data client; `src/lib/whatsapp.js` WhatsApp links
-- `src/data/categories.js` sector list
-- `src/styles/` `tokens.css` (design values) and `app.css`
-- `docs/team/` product, UX, design and engineering notes

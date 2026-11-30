@@ -1,5 +1,5 @@
 {
-  "name": "qareeb-profile",
+  "name": "mohamed-nagy-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "lenis": "^1.3.29",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

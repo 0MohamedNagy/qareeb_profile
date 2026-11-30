@@ -3,34 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>قريب Qareeb | تطبيقات ومواقع وأنظمة لشغلك</title>
-    <meta name="description" content="قريب شركة برمجيات بتحوّل فكرتك أو شغلك لمنتج: تطبيق موبايل، موقع، لوحة تحكم، منصة SaaS أو نظام إداري. جرّب الأمثلة وابعت طلب مشروعك." />
-    <link rel="canonical" href="https://qareeb-profile.vercel.app/" />
+    <title>محمد ناجي | مطوّر Flutter أول · قائد فريق الموبايل</title>
+    <meta name="description" content="أنا محمد ناجي، مطوّر Flutter أول وقائد فريق الموبايل في AmanX. أحوّل المتطلبات إلى تطبيق واضح، منظّم، وسهل يكبر." />
+    <meta name="author" content="Mohamed Nagy" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://qareeb-profile.vercel.app/" />
-    <meta property="og:site_name" content="قريب Qareeb" />
+    <meta property="og:site_name" content="محمد ناجي | Mohamed Nagy" />
     <meta property="og:locale" content="ar_EG" />
-    <meta property="og:title" content="قريب Qareeb | تطبيقات ومواقع وأنظمة لشغلك" />
-    <meta property="og:description" content="قريب شركة برمجيات بتحوّل فكرتك أو شغلك لمنتج: تطبيق موبايل، موقع، لوحة تحكم، منصة SaaS أو نظام إداري. جرّب الأمثلة وابعت طلب مشروعك." />
-    <meta property="og:image" content="https://qareeb-profile.vercel.app/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="قريب: من الفكرة للمنتج" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#06142e" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="محمد ناجي | مطوّر Flutter أول · قائد فريق الموبايل" />
+    <meta property="og:description" content="أنا محمد ناجي، مطوّر Flutter أول وقائد فريق الموبايل في AmanX. أحوّل المتطلبات إلى تطبيق واضح، منظّم، وسهل يكبر." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f6f1e6" />
 
-    <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <script>
+      // Saved language and theme, applied before the first paint (see src/lib/prefs.js).
+      ;(function () {
+        var root = document.documentElement
+        var lang, theme
+        try {
+          lang = localStorage.getItem('lang')
+          theme = localStorage.getItem('theme')
+        } catch (e) {}
+        if (lang === 'en') {
+          root.lang = 'en'
+          root.dir = 'ltr'
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        root.dataset.theme = theme
+      })()
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" />
   </head>
   <body>
     <noscript>
-      <p style="margin: 0; padding: 1rem; text-align: center; font-family: system-ui, sans-serif">
-        فعّل JavaScript في المتصفح عشان تشوف الأمثلة وتبعت طلب مشروعك.
+      <p style="margin: 0; padding: 2rem 1rem; text-align: center; font-family: system-ui, sans-serif">
+        محمد ناجي · <span lang="en" dir="ltr">Mohamed Nagy</span><br />
+        <a href="https://github.com/0MohamedNagy" dir="ltr">github.com/0MohamedNagy</a>
       </p>
     </noscript>
     <div id="root"></div>

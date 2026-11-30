@@ -1,45 +1,101 @@
-import { useEffect, useRef } from 'react'
-import { HEADER } from '../content/site'
-import { clamp, onScrollFrame } from '../lib/motion'
-import AnchorLink from './AnchorLink'
-import Logo from './Logo'
+import { useEffect, useRef, useState } from 'react'
+import { useContent } from '../content/context.js'
+import { onScrollFrame } from '../lib/motion.js'
+import { lockScroll } from '../lib/smooth.js'
+import { useMediaQuery } from '../lib/useMediaQuery.js'
+import { SECTIONS } from '../lib/sections.js'
+import Icon from './Icon.jsx'
+import Mark from './Mark.jsx'
 
-export default function Header() {
-  const header = useRef(null)
-  const progress = useRef(null)
+export default function Header({ lang, theme, onLang, onTheme }) {
+  const { profile, ui } = useContent()
+  const t = ui[lang]
+  const other = lang === 'ar' ? 'en' : 'ar'
+  const wide = useMediaQuery('(min-width: 60rem)')
+  const [open, setOpen] = useState(false)
+  const [floating, setFloating] = useState(false)
+  const [current, setCurrent] = useState('')
+  const toggle = useRef(null)
+  const unlock = useRef(null)
+  const menuOpen = open && !wide
 
   useEffect(
     () =>
       onScrollFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight
-        progress.current.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max) : 0})`
-        header.current.dataset.scrolled = window.scrollY > 8
-        const link = header.current.querySelector('a[href="#services"]')
-        const top = document.getElementById('services').getBoundingClientRect().top
-        if (top <= window.innerHeight * 0.4) link.setAttribute('aria-current', 'location')
-        else link.removeAttribute('aria-current')
+        setFloating(window.scrollY > 24)
+        const line = window.innerHeight * 0.4
+        const passed = SECTIONS.filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= line)
+        setCurrent(passed.at(-1) ?? '')
       }),
     [],
   )
 
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const behind = document.querySelectorAll('main, .footer, .to-top, .skip')
+    behind.forEach((el) => { el.inert = true })
+    const release = lockScroll()
+    unlock.current = release
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      behind.forEach((el) => { el.inert = false })
+      release()
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
+
+  // Unlock before the click reaches the smooth scroller, or it ignores the jump.
+  const close = () => {
+    unlock.current?.()
+    setOpen(false)
+  }
+
   return (
-    <>
-      <div ref={progress} className="progress" aria-hidden="true" />
-      <header ref={header} className="header">
-        <div className="header__row glass">
-          <AnchorLink to="top" className="header__logo">
-            <Logo />
-          </AnchorLink>
-          <nav aria-label={HEADER.navLabel}>
-            <AnchorLink to="services" focusId="services-title" className="nav__link">
-              {HEADER.services}
-            </AnchorLink>
-          </nav>
-          <AnchorLink to="demo" className="button button--primary button--small">
-            {HEADER.cta}
-          </AnchorLink>
+    <header className="header tone-a" data-floating={floating || menuOpen} data-open={menuOpen}>
+      <div className="header__bar">
+        <a className="brand" href="#top" onClick={close}>
+          <Mark />
+          <span>{profile.name[lang]}</span>
+        </a>
+
+        <nav className="nav" id="site-nav" aria-label={t.menu}>
+          <ul>
+            {SECTIONS.map((id, index) => (
+              <li key={id} style={{ '--i': index }}>
+                <a href={`#${id}`} aria-current={current === id ? 'location' : undefined} onClick={close}>
+                  {t.nav[id]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="header__tools">
+          <button type="button" className="tool tool--lang" lang={other} onClick={onLang}>
+            <span className="tool__long">{t.langSwitch}</span>
+            <span className="tool__short" aria-hidden="true">{other === 'en' ? 'EN' : 'ع'}</span>
+          </button>
+          <button type="button" className="tool" aria-label={t.theme} title={t.theme} onClick={onTheme}>
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+          </button>
+          <button
+            ref={toggle}
+            type="button"
+            className="tool tool--menu"
+            aria-label={t.menu}
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            onClick={() => setOpen(!menuOpen)}
+          >
+            <Icon name={menuOpen ? 'close' : 'menu'} />
+          </button>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   )
 }

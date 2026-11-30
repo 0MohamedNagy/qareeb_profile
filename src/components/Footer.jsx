@@ -1,22 +1,29 @@
-import { FOOTER, HEADER } from '../content/site'
-import AnchorLink from './AnchorLink'
-import Logo from './Logo'
+import { useContent } from '../content/context.js'
+import { SECTIONS } from '../lib/sections.js'
+import { webUrl } from '../lib/url.js'
+import Mark from './Mark.jsx'
 
-export default function Footer() {
+export default function Footer({ lang }) {
+  const { contact, profile, ui } = useContent()
+  const t = ui[lang]
   return (
-    <footer className="footer">
-      <div className="container footer__row">
-        <Logo />
-        <p>{FOOTER.line}</p>
-        <nav aria-label={FOOTER.navLabel} className="footer__nav">
-          <AnchorLink to="services" focusId="services-title" className="nav__link">
-            {HEADER.services}
-          </AnchorLink>
-          <AnchorLink to="demo" className="nav__link">
-            {HEADER.demo}
-          </AnchorLink>
+    <footer className="footer tone-a">
+      <div className="wrap footer__grid">
+        <div>
+          <a className="brand" href="#top"><Mark /><span>{profile.name[lang]}</span></a>
+          <p>{profile.title[lang]}</p>
+        </div>
+        <nav aria-label={profile.name[lang]}>
+          <ul>
+            {SECTIONS.map((id) => <li key={id}><a href={`#${id}`}>{t.nav[id]}</a></li>)}
+            {webUrl(profile.github) && (
+              <li>
+                <a href={profile.github} target="_blank" rel="noreferrer">{contact[lang].github}</a>
+              </li>
+            )}
+          </ul>
         </nav>
-        <p>{FOOTER.rights(new Date().getFullYear())}</p>
+        <p className="footer__year">© {new Date().getFullYear()} {profile.name[lang]}</p>
       </div>
     </footer>
   )
