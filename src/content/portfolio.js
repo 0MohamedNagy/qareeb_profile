@@ -191,14 +191,14 @@ export const projectsText = {
   showSamples: true,
   ar: {
     label: 'المشاريع', title: 'مشاريعنا وتصاميمنا، جرّبها', empty: 'المشاريع قيد التجهيز.', features: 'أبرز المزايا', stack: 'التقنيات',
-    concept: 'نموذج تصوّري', conceptNote: 'تطبيق عملت عليه، ومعه تصاميم تفاعلية من إعدادنا. افتح أيًّا منها وتنقّل داخله.', mine: 'تطبيق عملت عليه', live: 'جرّبه هنا', liveStop: 'العودة إلى اللقطات', suggested: 'تقنيات مقترحة',
+    concept: 'نموذج تصوّري', conceptNote: 'تطبيق عملت عليه، ومعه تصاميم تفاعلية من إعدادنا. افتح أيًّا منها وتنقّل داخله.', mine: 'تطبيق عملت عليه', live: 'جرّبه هنا', liveStop: 'العودة إلى اللقطات', liveClose: 'إغلاق', loading: 'جارٍ تحميل التطبيق…', suggested: 'تقنيات مقترحة',
     viewAll: 'كل المشاريع', allTitle: 'كل المشاريع', count: 'عدد المشاريع', filter: 'تصفية حسب التصنيف', all: 'الكل', back: 'العودة إلى المشاريع',
     role: 'الدور', category: 'التصنيف', tryIt: 'جرّب التطبيق', tryHint: 'اضغط على الشاشة وتنقّل بين التبويبات.', screens: 'شاشات التطبيق', screen: 'شاشة', previous: 'السابق', next: 'التالي',
     related: 'مشاريع أخرى', links: 'روابط', progress: 'تقدّم القراءة',
   },
   en: {
     label: 'Work', title: 'Our work and designs. Try them', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
-    concept: 'Concept', conceptNote: 'An app I worked on, alongside interactive designs of our own. Open one and move around inside it.', mine: 'An app I worked on', live: 'Try it here', liveStop: 'Back to the screens', suggested: 'Suggested stack',
+    concept: 'Concept', conceptNote: 'An app I worked on, alongside interactive designs of our own. Open one and move around inside it.', mine: 'An app I worked on', live: 'Try it here', liveStop: 'Back to the screens', liveClose: 'Close', loading: 'Loading the app…', suggested: 'Suggested stack',
     viewAll: 'View all projects', allTitle: 'All projects', count: 'Projects', filter: 'Filter by category', all: 'All', back: 'Back to projects',
     role: 'Role', category: 'Category', tryIt: 'Try the app', tryHint: 'Tap the screen and move between the tabs.', screens: 'App screens', screen: 'Screen', previous: 'Previous', next: 'Next',
     related: 'More projects', links: 'Links', progress: 'Reading progress',
