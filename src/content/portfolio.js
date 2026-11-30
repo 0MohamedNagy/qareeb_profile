@@ -8,7 +8,7 @@ export const profile = {
   // Rendered only when filled in.
   email: '',
   linkedin: '',
-  photo: '',
+  photo: 'https://github.com/0MohamedNagy.png?size=640',
 }
 
 export const ui = {
