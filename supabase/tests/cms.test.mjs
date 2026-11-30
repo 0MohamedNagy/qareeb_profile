@@ -98,8 +98,9 @@ test('loadContent merges saved content and asks only for published projects, ano
   assert.deepEqual(content.hero, portfolio.hero)
   assert.equal('unknown' in content, false)
   assert.deepEqual(content.projects, [{ id: ID, image: 'u', stack: [], icon: '', cover: '', links: [],
-    ar: { title: '', category: '', summary: '', features: [] },
-    en: { title: 'P', category: '', summary: '', features: [] } }])
+    slug: '', concept: false, accent: '', demo: '', screens: [],
+    ar: { title: '', category: '', role: '', summary: '', features: [] },
+    en: { title: 'P', category: '', role: '', summary: '', features: [] } }])
   const projects = m.calls.find((c) => c.path.startsWith('/rest/v1/projects'))
   assert.match(projects.path, /published=eq\.true/)
   for (const call of m.calls) assert.equal(call.headers.Authorization, `Bearer ${config.key}`)
@@ -124,6 +125,33 @@ test('skills keep both item forms; project links are always safe to render', () 
     [{ group: { ar: '', en: 'G' }, items: ['Dart', { name: 'Flutter', icon: 'https://x/i.png' }] }])
   assert.deepEqual(content.projects.map((p) => p.links), [[], [{ label: '', url: 'https://x' }]])
   assert.equal(content.projects[0].cover, '')
+})
+
+test('services, process and the new project fields are shaped safely', () => {
+  const content = lib.mergeContent(
+    { services: [{ en: { title: 'S', tags: ['a', 3] } }, 'junk'], process: [{ ar: { title: 'P' } }],
+      projectsText: { showSamples: false } },
+    [{ id: ID, data: { concept: 'yes', screens: ['https://x/1.png', 7, null], demo: 4 } },
+      { id: 'b', data: { concept: true, slug: 's', accent: '#112233' } }])
+  assert.deepEqual(content.services,
+    [{ icon: '', ar: { title: '', text: '', tags: [] }, en: { title: 'S', text: '', tags: ['a'] } }])
+  assert.deepEqual(content.process, [{ ar: { title: 'P', text: '' }, en: { title: '', text: '' } }])
+  assert.equal(content.projectsText.showSamples, false)
+  assert.equal(content.projectsText.en.concept, portfolio.projectsText.en.concept)
+  const [bad, good] = content.projects
+  assert.deepEqual([bad.concept, bad.screens, bad.demo], [false, ['https://x/1.png'], ''])
+  assert.deepEqual([good.concept, good.slug, good.accent], [true, 's', '#112233'])
+  for (const key of ['services', 'servicesText', 'process', 'processText']) assert.ok(lib.SECTION_KEYS.includes(key))
+})
+
+test('sample projects are labelled concepts with unique slugs and both languages', () => {
+  const slugs = portfolio.projects.map((p) => p.slug)
+  assert.equal(new Set(slugs).size, 6)
+  for (const project of portfolio.projects) {
+    assert.equal(project.concept, true)
+    assert.deepEqual(project.links, [])
+    for (const lang of ['ar', 'en']) assert.ok(project[lang].title && project[lang].summary && project[lang].features.length)
+  }
 })
 
 test('merge ignores prototype keys', async () => {

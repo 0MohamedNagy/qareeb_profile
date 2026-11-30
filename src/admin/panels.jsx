@@ -72,6 +72,16 @@ export function About({ section }) {
       {lines('title', f.titleLines, f.line)}
       {lines('body', f.body, f.paragraph, true)}
       <Group>
+        <List title={f.facts} noun={f.fact} lists={[ar.at('facts'), en.at('facts')]} blank={{ value: '', label: '' }} level={2}>
+          {([a, b]) => (
+            <>
+              <Both label={f.value} ar={a.at('value')} en={b.at('value')} />
+              <Both label={f.caption} ar={a.at('label')} en={b.at('label')} />
+            </>
+          )}
+        </List>
+      </Group>
+      <Group>
         <List title={f.points} noun={f.point} lists={[ar.at('points'), en.at('points')]} blank={{ title: '', text: '' }} level={2}>
           {([a, b]) => (
             <>
@@ -159,12 +169,60 @@ export function Skills({ section }) {
   )
 }
 
-export function ProjectTexts({ section }) {
+const newService = { icon: '', ar: { title: '', text: '', tags: [] }, en: { title: '', text: '', tags: [] } }
+
+export function Services({ section }) {
   return (
-    <details className="block">
-      <summary>{f.sectionTexts}</summary>
-      <Texts root={section('projectsText')} items={[['label', f.label], ['title', f.title], ['empty', f.empty], ['more', f.more], ['close', f.close], ['features', f.features], ['stack', f.stack]]} />
-    </details>
+    <>
+      <Group title={f.sectionTexts}>
+        <Texts root={section('servicesText')} items={[['label', f.label], ['title', f.title], ['lead', f.sectionLead, true]]} />
+      </Group>
+      <Group>
+        <List title={f.services} noun={f.service} lists={[section('services')]} blank={newService} level={2}>
+          {([service]) => (
+            <>
+              <Texts root={service} items={[['title', f.title], ['text', f.serviceText, true]]} />
+              <List title={f.tags} noun={f.tag} lists={[service.at('ar').at('tags'), service.at('en').at('tags')]} blank="">
+                {([a, b]) => <Both label={f.tag} ar={a} en={b} />}
+              </List>
+              <ImageField label={f.icon} fields={service.at('icon')} hint={`${f.serviceIconHint} ${S.upload.hint}`} />
+            </>
+          )}
+        </List>
+      </Group>
+    </>
+  )
+}
+
+export function Process({ section }) {
+  return (
+    <>
+      <Group title={f.sectionTexts}>
+        <Texts root={section('processText')} items={[['label', f.label], ['title', f.title], ['lead', f.sectionLead, true]]} />
+      </Group>
+      <Group>
+        <List title={f.steps} noun={f.step} lists={[section('process')]} blank={{ ar: { title: '', text: '' }, en: { title: '', text: '' } }} level={2}>
+          {([step]) => <Texts root={step} items={[['title', f.title], ['text', f.stepText, true]]} />}
+        </List>
+      </Group>
+    </>
+  )
+}
+
+const PROJECT_TEXTS = ['label', 'title', 'conceptNote', 'concept', 'empty', 'viewAll', 'allTitle', 'count', 'filter', 'all', 'back', 'role', 'category', 'features', 'stack', 'suggested', 'links', 'tryIt', 'tryHint', 'screens', 'screen', 'previous', 'next', 'related', 'progress']
+
+export function ProjectTexts({ section }) {
+  const texts = section('projectsText')
+  return (
+    <>
+      <Group>
+        <Checkbox label={f.showSamples} field={texts.at('showSamples')} hint={f.showSamplesHint} />
+      </Group>
+      <details className="block">
+        <summary>{f.sectionTexts}</summary>
+        <Texts root={texts} items={PROJECT_TEXTS.map((name) => [name, f.projectText[name], name === 'conceptNote' || name === 'tryHint'])} />
+      </details>
+    </>
   )
 }
 
@@ -181,12 +239,12 @@ export function Interface({ section }) {
   return (
     <>
       <Group title={f.nav}>
-        {['about', 'work', 'experience', 'skills', 'contact'].map((name) => (
+        {['about', 'services', 'work', 'experience', 'skills', 'contact'].map((name) => (
           <Both key={name} label={S.tabs[name === 'work' ? 'projects' : name]} ar={ui.at('ar').at('nav').at(name)} en={ui.at('en').at('nav').at(name)} />
         ))}
       </Group>
       <Group title={f.buttons}>
-        <Texts root={ui} items={['langSwitch', 'theme', 'menu', 'top', 'scroll', 'skip', 'pause', 'play'].map((name) => [name, f[name]])} />
+        <Texts root={ui} items={['langSwitch', 'theme', 'menu', 'top', 'scroll', 'skip', 'pause', 'play', 'home', 'notFound', 'loading'].map((name) => [name, f[name]])} />
       </Group>
     </>
   )

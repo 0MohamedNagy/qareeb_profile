@@ -2,8 +2,9 @@ import { useContext } from 'react'
 import Icon from '../components/Icon.jsx'
 import { imageUrl } from '../lib/url.js'
 import { AdminContext } from './context.js'
-import { Both, Checkbox, Field, ImageField, List, Texts } from './fields.jsx'
-import { badUrl, lens } from './model.js'
+import { Both, Checkbox, Field, ImageField, List, Select, Texts } from './fields.jsx'
+import { badColor, badSlug, badUrl, lens } from './model.js'
+import { DEMOS } from '../prototypes/ids.js'
 import SaveBar from './SaveBar.jsx'
 import { S } from './strings.js'
 
@@ -20,7 +21,13 @@ export function ProjectList({ projects }) {
         <button type="button" className="button button--small button--solid" disabled={busy} onClick={() => projects.start()}>{P.add}</button>
       </div>
       {note && <p className={note.error ? 'notice notice--error' : 'notice'} role={note.error ? 'alert' : 'status'}>{note.text}</p>}
-      {list.length === 0 && <p className="field__hint">{P.none}</p>}
+      {list.length === 0 && (
+        <>
+          <p className="field__hint">{P.none}</p>
+          <p className="field__hint">{P.importHint}</p>
+          <button type="button" className="button button--small" disabled={busy} onClick={projects.importSamples}>{P.importSamples}</button>
+        </>
+      )}
       <ol className="items">
         {list.map((project, index) => {
           const name = titleOf(project)
@@ -70,7 +77,17 @@ export function ProjectEditor({ projects }) {
       <fieldset disabled={busy}>
         <section className="block">
           <Checkbox label={P.show} field={root.at('published')} hint={P.showHint} />
-          <Texts root={data} items={[['title', P.title], ['category', P.category], ['summary', P.summary, true]]} />
+          <Checkbox label={P.concept} field={data.at('concept')} hint={P.conceptHint} />
+          <Texts root={data} items={[['title', P.title], ['category', P.category], ['role', P.role], ['summary', P.summary, true]]} />
+          <Field label={P.slug} field={data.at('slug')} dir="ltr" hint={P.slugHint} error={badSlug(data.at('slug').value) ? P.slugError : null} />
+          <Field label={P.accent} field={data.at('accent')} dir="ltr" hint={P.accentHint} error={badColor(data.at('accent').value) ? P.accentError : null} />
+        </section>
+        <section className="block">
+          <List title={P.screens} noun={P.screen} lists={[data.at('screens')]} blank="">
+            {([shot]) => <ImageField label={P.screen} fields={shot} />}
+          </List>
+          <p className="field__hint">{P.screensHint}</p>
+          <Select label={P.demo} field={data.at('demo')} hint={P.demoHint} options={[['', P.demoNone], ...DEMOS.map((id) => [id, P.demos[id]])]} />
         </section>
         <section className="block">
           <ImageField label={P.cover} fields={data.at('cover')} hint={`${P.coverHint} ${S.upload.hint}`} wide />

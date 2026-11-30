@@ -1,9 +1,10 @@
+/* The first screen: headline beside the object, numbers along the bottom edge. */
 .hero {
   position: relative;
   display: grid;
-  align-content: center;
-  min-height: 100svh;
-  padding-block: 6rem 4.5rem;
+  /* Fills a laptop screen; on very tall screens the next section starts to show. */
+  min-height: min(100svh, 56rem);
+  padding-block: 4.75rem 1rem;
   overflow: clip;
   background: var(--bg);
   transition: background-color 0.35s, color 0.35s;
@@ -15,100 +16,120 @@
   position: absolute;
   inset: 0;
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 3.5rem 3.5rem;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 70%, #000, transparent 70%);
-  mask-image: radial-gradient(ellipse at 50% 70%, #000, transparent 70%);
-  opacity: 0.55;
+  background-size: 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 60%, #000, transparent 68%);
+  mask-image: radial-gradient(ellipse at 50% 60%, #000, transparent 68%);
+  opacity: 0.5;
 }
 
 .hero__grid {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'copy' 'stage' 'stats';
-  gap: 2.5rem;
+  grid-template-areas: 'copy' 'object' 'foot';
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
 }
 
 .hero__copy {
   grid-area: copy;
+  padding-top: 0.75rem;
 }
 
-.hero__name {
-  display: grid;
-  margin-bottom: 1.25rem;
-  line-height: 1.5;
-}
-
-.hero__name strong {
-  font-size: var(--step-lead);
-}
-
-.hero__name span {
-  color: var(--muted);
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
   font-size: var(--step-small);
+  font-weight: 700;
+}
+
+.hero__eyebrow::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 0.15rem;
+  background: var(--amber);
+  rotate: 45deg;
 }
 
 .hero h1 {
+  max-width: 16em;
   font-size: var(--step-hero);
 }
 
 .hero__lead {
-  max-width: 34rem;
-  margin-block: 1.25rem 2rem;
+  max-width: 32rem;
+  margin-block: 0.9rem 1.5rem;
   color: var(--muted);
   font-size: var(--step-lead);
 }
 
+/* ---------- The object: 3D canvas over a CSS fallback ---------- */
+.object {
+  grid-area: object;
+  position: relative;
+  height: clamp(17rem, 80vw, 24rem);
+}
+
+.object__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.object[data-ready='true'] .object__canvas {
+  opacity: 1;
+}
+
+.hero__foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+
 .stats {
-  grid-area: stats;
   display: grid;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--line);
+  flex: 1;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 0.625rem;
 }
 
 .stats li {
   display: grid;
-  align-content: center;
-  padding: 1rem 1.25rem;
-  background: var(--surface);
+  align-content: start;
+}
+
+.stats li + li {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 0.625rem;
 }
 
 .stats strong {
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-  line-height: 1.3;
+  font-size: clamp(0.875rem, 0.6rem + 0.8vw, 1.25rem);
+  line-height: 1.6;
+  white-space: nowrap;
 }
 
 .stats span {
   color: var(--muted);
-  font-size: var(--step-small);
+  font-size: var(--step-micro);
+  line-height: 1.5;
 }
 
-.hero__cue {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  color: var(--muted);
-  font-size: var(--step-small);
-  text-decoration: none;
-  white-space: nowrap;
-  translate: -50% 0;
-}
-
-.hero__cue .icon {
-  animation: nudge 1.8s ease-in-out infinite;
-}
-
-@keyframes nudge {
-  50% {
-    transform: translateY(5px);
-  }
+.cue {
+  display: none;
 }
 
 .enter {
@@ -118,21 +139,70 @@
 
 /* Wait for the curtain when there is one. */
 .intro ~ main .enter {
-  animation-delay: calc(var(--d) * 90ms + 1.05s);
+  animation-delay: calc(var(--d) * 90ms + 1.5s);
 }
 
 @media (min-width: 40rem) {
-  .stats {
-    grid-template-columns: repeat(3, 1fr);
+  .stats li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .stats span {
+    font-size: var(--step-small);
   }
 }
 
 @media (min-width: 60rem) {
   .hero__grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    grid-template-areas: 'copy stage' 'stats stats';
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-areas: 'copy object' 'foot foot';
+    grid-template-rows: 1fr auto;
+    column-gap: 1.5rem;
+  }
+
+  .hero__copy {
+    align-self: center;
+  }
+
+  .object {
+    align-self: center;
+    height: clamp(22rem, calc(100svh - 12.5rem), 36rem);
+  }
+
+  .stats {
+    flex: 0 1 48rem;
+  }
+
+  .cue {
+    display: flex;
+    flex: none;
     align-items: center;
-    column-gap: 2rem;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    color: var(--muted);
+    font-size: var(--step-small);
+    text-decoration: none;
+  }
+
+  .cue i {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .cue .icon {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(4px);
   }
 }
 
@@ -140,21 +210,17 @@
 .stage {
   --px: 0;
   --py: 0;
-  grid-area: stage;
-  position: relative;
-  container-type: inline-size;
-  width: 100%;
-  max-width: 32rem;
-  margin-inline: auto;
+  position: absolute;
+  inset: 0;
+  container-type: size;
   touch-action: pan-y;
-  height: calc(min(41cqw, 12.5rem) * 2.8);
   perspective: 1800px;
   user-select: none;
 }
 
-/* cqw here resolves against the stage. */
+/* cq units here resolve against the stage. */
 .stage > * {
-  --w: min(41cqw, 12.5rem);
+  --w: min(40cqw, 33cqh, 11rem);
   --gap: calc(var(--w) * (0.3 + var(--s, 0) * 0.34));
 }
 
@@ -409,12 +475,3 @@
 .post--1 { top: 6%; left: 94%; }
 .post--2 { top: 94%; left: 6%; }
 .post--3 { top: 94%; left: 94%; }
-
-.hero__photo {
-  width: 4.5rem;
-  height: 4.5rem;
-  margin-bottom: 0.75rem;
-  border: 3px solid var(--amber);
-  border-radius: var(--radius);
-  object-fit: cover;
-}

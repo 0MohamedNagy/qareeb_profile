@@ -118,9 +118,10 @@ const DEFAULTS = Object.fromEntries(Object.entries(portfolio).filter(([, v]) => 
 /** Keys that saveSection accepts: every object or list exported by portfolio.js, except projects. */
 export const SECTION_KEYS = Object.keys(DEFAULTS).filter((key) => key !== 'projects')
 
-const PROJECT_TEXT = { title: '', category: '', summary: '', features: [''] }
+const PROJECT_TEXT = { title: '', category: '', role: '', summary: '', features: [''] }
 const PROJECT_SHAPE = {
   ar: PROJECT_TEXT, en: PROJECT_TEXT, stack: [''], icon: '', cover: '', links: [{ label: '', url: '' }],
+  slug: '', concept: false, accent: '', demo: '', screens: [''],
 }
 
 // A skill is a plain name or { name, icon }.
@@ -128,7 +129,13 @@ const skillItem = (value) => {
   if (typeof value === 'string') return value
   return isObject(value) ? fit({ name: '', icon: '' }, value) : undefined
 }
-const SECTION_SHAPES = { skills: [{ group: { ar: '', en: '' }, items: [skillItem] }] }
+const SERVICE_TEXT = { title: '', text: '', tags: [''] }
+const STEP_TEXT = { title: '', text: '' }
+const SECTION_SHAPES = {
+  skills: [{ group: { ar: '', en: '' }, items: [skillItem] }],
+  services: [{ icon: '', ar: SERVICE_TEXT, en: SERVICE_TEXT }],
+  process: [{ ar: STEP_TEXT, en: STEP_TEXT }],
+}
 
 /**
  * sections: { key: data }. projects: rows { id, data } already in display order.

@@ -1,0 +1,139 @@
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import Icon from '../components/Icon.jsx'
+import Picture from '../components/Picture.jsx'
+import ProjectArt from '../components/ProjectArt.jsx'
+import ProjectCard, { Concept } from '../components/ProjectCard.jsx'
+import Screens from '../components/Screens.jsx'
+import { useContent } from '../content/context.js'
+import { clamp, onScrollFrame } from '../lib/motion.js'
+import { accentStyle, related, textOf } from '../lib/projects.js'
+import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
+import { DEMOS } from '../prototypes/ids.js'
+
+const Prototype = lazy(() => import('../prototypes/index.jsx'))
+
+function Progress({ target, label }) {
+  const bar = useRef(null)
+  useEffect(
+    () =>
+      onScrollFrame(() => {
+        const box = target.current.getBoundingClientRect()
+        const value = clamp(-box.top / (box.height - window.innerHeight || 1))
+        bar.current.style.setProperty('--p', value.toFixed(4))
+        bar.current.setAttribute('aria-valuenow', String(Math.round(value * 100)))
+      }),
+    [target],
+  )
+  return <div className="reading" ref={bar} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} />
+}
+
+export default function CaseStudy({ project, list, lang }) {
+  const { projectsText } = useContent()
+  const t = projectsText[lang]
+  const ref = useRef(null)
+  const title = textOf(project, lang, 'title')
+  const summary = textOf(project, lang, 'summary')
+  const role = textOf(project, lang, 'role')
+  const category = textOf(project, lang, 'category')
+  const features = (project[lang]?.features?.some(Boolean) ? project[lang] : project[lang === 'ar' ? 'en' : 'ar'])?.features?.filter(Boolean) ?? []
+  const stack = project.stack?.filter(Boolean) ?? []
+  const links = (project.links ?? []).filter((link) => webUrl(link.url))
+  const shots = project.screens?.filter((url) => imageUrl(url)) ?? []
+  const demo = !shots.length && DEMOS.includes(project.demo)
+  const others = related(list, project)
+
+  return (
+    <article className="page case tone-a" style={accentStyle(project)} ref={ref} aria-labelledby="page-title">
+      <Progress target={ref} label={t.progress} />
+      <div className="wrap case__body">
+      <header className="case__head">
+        <div className="case__top">
+          <a className="back" href="/projects"><Icon name="arrow" />{t.back}</a>
+          <p className="case__num" dir="ltr"><strong>{project.number}</strong> / {String(list.length).padStart(2, '0')}</p>
+        </div>
+        <div className="case__title">
+          <span aria-hidden="true">{title}</span>
+          <h1 id="page-title">
+            <Picture className="glyph" src={project.icon} />
+            {title}
+          </h1>
+        </div>
+        {summary && <p className="case__summary">{summary}</p>}
+        <div className="case__meta">
+          <dl>
+            {role && <div><dt>{t.role}</dt><dd>{role}</dd></div>}
+            {category && <div><dt>{t.category}</dt><dd>{category}</dd></div>}
+          </dl>
+          <Concept project={project} lang={lang} />
+        </div>
+      </header>
+
+        <section className="case__demo" aria-label={shots.length ? t.screens : demo ? t.tryIt : title}>
+          <div className="case__stage">
+            {shots.length > 0 && <Screens key={project.slug} shots={shots} title={title} lang={lang} />}
+            {demo && (
+              <Suspense fallback={<div className="case__wait" />}>
+                <Prototype key={project.slug} demo={project.demo} lang={lang} accent={project.accent} name={title} />
+              </Suspense>
+            )}
+            {!shots.length && !demo && (imageUrl(project.cover)
+              ? <Picture className="case__cover" src={project.cover} />
+              : <ProjectArt seed={String(project.id)} />)}
+          </div>
+        </section>
+
+        <div className="case__text">
+          {demo && (
+            <section className="case__try">
+              <h2>{t.tryIt}</h2>
+              <p>{t.tryHint}</p>
+            </section>
+          )}
+          {shots.length > 0 && imageUrl(project.cover) && <Picture className="case__cover" src={project.cover} />}
+          {features.length > 0 && (
+            <section>
+              <h2>{t.features}</h2>
+              <ol className="features">
+                {features.map((feature, index) => <li key={index}>{feature}</li>)}
+              </ol>
+            </section>
+          )}
+          {stack.length > 0 && (
+            <section>
+              <h2>{project.concept ? t.suggested : t.stack}</h2>
+              <ul className="tags">{stack.map((tag, index) => <li key={index}><bdi dir="ltr">{tag}</bdi></li>)}</ul>
+            </section>
+          )}
+          {links.length > 0 && (
+            <section>
+              <h2>{t.links}</h2>
+              <ul className="actions">
+                {links.map((link) => (
+                  <li key={link.url}>
+                    <a className="button button--small" href={link.url} target="_blank" rel="noreferrer">
+                      <bdi>{link.label || shortUrl(link.url)}</bdi><Icon name="out" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      </div>
+
+      {others.length > 0 && (
+        <section className="section related tone-b" aria-labelledby="related-title">
+          <div className="wrap">
+            <div className="related__head">
+              <h2 id="related-title">{t.related}</h2>
+              <a className="button button--small" href="/projects">{t.viewAll}<Icon name="arrow" /></a>
+            </div>
+            <ul className="cards">
+              {others.map((item, index) => <ProjectCard key={item.slug} project={item} lang={lang} index={index} />)}
+            </ul>
+          </div>
+        </section>
+      )}
+    </article>
+  )
+}

@@ -58,7 +58,15 @@ function pair(data, name, blank) {
 }
 
 const cleaners = {
-  about: (data) => pair(pair(pair(data, 'title', ''), 'body', ''), 'points', { title: '', text: '' }),
+  about: (data) => pair(pair(pair(pair(data, 'title', ''), 'body', ''), 'points', { title: '', text: '' }), 'facts', { value: '', label: '' }),
+  services: (data) => data
+    .map((service) => ({
+      ...service,
+      ar: { ...service.ar, tags: (service.ar?.tags ?? []).filter(Boolean) },
+      en: { ...service.en, tags: (service.en?.tags ?? []).filter(Boolean) },
+    }))
+    .filter((service) => !blankValue(service)),
+  process: (data) => data.filter((step) => !blankValue(step)),
   stats: (data) => data.filter((stat) => !blankValue(stat)),
   experience: (data) =>
     data.map((job) => pair(job, 'points', '')).filter((job) => !blankValue({ ...job, current: false })),
@@ -92,7 +100,7 @@ export function sectionIsValid(key, data) {
 
 // ---------------------------------------------------------------- projects
 
-const text = () => ({ title: '', category: '', summary: '', features: [] })
+const text = () => ({ title: '', category: '', role: '', summary: '', features: [] })
 
 /** Stored project data may lack fields. */
 export const fullProject = (data = {}) => ({
@@ -103,16 +111,29 @@ export const fullProject = (data = {}) => ({
   icon: data.icon ?? '',
   cover: data.cover ?? '',
   links: data.links ?? [],
+  slug: data.slug ?? '',
+  concept: data.concept === true,
+  accent: data.accent ?? '',
+  demo: data.demo ?? '',
+  screens: data.screens ?? [],
 })
 
 export function cleanProject(data) {
   const tidy = pair(trim(fullProject(data)), 'features', '')
-  return { ...tidy, stack: tidy.stack.filter(Boolean), links: tidy.links.filter((link) => !blankValue(link)) }
+  return {
+    ...tidy,
+    stack: tidy.stack.filter(Boolean),
+    screens: tidy.screens.filter(Boolean),
+    links: tidy.links.filter((link) => !blankValue(link)),
+  }
 }
+
+export const badSlug = (value) => Boolean(value?.trim()) && !/^[a-z0-9\u0621-\u064a]+(-[a-z0-9\u0621-\u064a]+)*$/.test(value.trim())
+export const badColor = (value) => Boolean(value?.trim()) && !/^#[0-9a-f]{6}$/i.test(value.trim())
 
 export function projectProblem({ data, published }) {
   const tidy = cleanProject(data)
-  if (tidy.links.some((link) => !webUrl(link.url))) return 'fix'
+  if (tidy.links.some((link) => !webUrl(link.url)) || badSlug(tidy.slug) || badColor(tidy.accent)) return 'fix'
   if (published && !(tidy.ar.title && tidy.en.title)) return 'publishTitle'
   return null
 }

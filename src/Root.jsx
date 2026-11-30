@@ -5,7 +5,7 @@ import { loadContent } from './lib/cms.js'
 
 // Shows the built-in content at once, then swaps in what was saved from the dashboard.
 export default function Root() {
-  const [content, setContent] = useState(defaultContent)
+  const [content, setContent] = useState(null)
   useEffect(() => {
     let alive = true
     loadContent().then((remote) => alive && setContent(remote))
@@ -14,8 +14,8 @@ export default function Root() {
     }
   }, [])
   return (
-    <ContentContext value={content}>
-      <App />
+    <ContentContext value={content ?? defaultContent}>
+      <App ready={content !== null} />
     </ContentContext>
   )
 }

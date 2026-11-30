@@ -7,27 +7,29 @@ import { SECTIONS } from '../lib/sections.js'
 import Icon from './Icon.jsx'
 import Mark from './Mark.jsx'
 
-export default function Header({ lang, theme, onLang, onTheme }) {
+export default function Header({ lang, theme, onLang, onTheme, home }) {
   const { profile, ui } = useContent()
   const t = ui[lang]
   const other = lang === 'ar' ? 'en' : 'ar'
-  const wide = useMediaQuery('(min-width: 60rem)')
+  const wide = useMediaQuery('(min-width: 64rem)')
   const [open, setOpen] = useState(false)
   const [floating, setFloating] = useState(false)
-  const [current, setCurrent] = useState('')
+  const [passed, setPassed] = useState('')
   const toggle = useRef(null)
   const unlock = useRef(null)
   const menuOpen = open && !wide
+  // Away from the home page, the projects pages belong to "work".
+  const current = home ? passed : 'work'
 
   useEffect(
     () =>
       onScrollFrame(() => {
         setFloating(window.scrollY > 24)
         const line = window.innerHeight * 0.4
-        const passed = SECTIONS.filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= line)
-        setCurrent(passed.at(-1) ?? '')
+        const above = SECTIONS.filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= line)
+        setPassed(above.at(-1) ?? '')
       }),
-    [],
+    [home],
   )
 
   useEffect(() => {
@@ -49,8 +51,9 @@ export default function Header({ lang, theme, onLang, onTheme }) {
     }
   }, [menuOpen])
 
-  // Unlock before the click reaches the smooth scroller, or it ignores the jump.
+  // Make the page usable again before the router handles the click and jumps.
   const close = () => {
+    document.querySelectorAll('main, .footer').forEach((el) => { el.inert = false })
     unlock.current?.()
     setOpen(false)
   }
@@ -58,7 +61,7 @@ export default function Header({ lang, theme, onLang, onTheme }) {
   return (
     <header className="header tone-a" data-floating={floating || menuOpen} data-open={menuOpen}>
       <div className="header__bar">
-        <a className="brand" href="#top" onClick={close}>
+        <a className="brand" href={home ? '#top' : '/'} onClick={close}>
           <Mark />
           <span>{profile.name[lang]}</span>
         </a>
@@ -67,7 +70,7 @@ export default function Header({ lang, theme, onLang, onTheme }) {
           <ul>
             {SECTIONS.map((id, index) => (
               <li key={id} style={{ '--i': index }}>
-                <a href={`#${id}`} aria-current={current === id ? 'location' : undefined} onClick={close}>
+                <a href={home ? `#${id}` : `/#${id}`} aria-current={current === id ? 'location' : undefined} onClick={close}>
                   {t.nav[id]}
                 </a>
               </li>

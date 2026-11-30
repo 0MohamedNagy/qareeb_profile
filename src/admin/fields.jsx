@@ -62,6 +62,19 @@ export function Checkbox({ label, field, hint }) {
   )
 }
 
+export function Select({ label, field, options, hint }) {
+  const id = useId()
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <select id={id} value={field.value ?? ''} onChange={(event) => field.set(event.target.value)} aria-describedby={hint ? `${id}-note` : undefined}>
+        {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+      </select>
+      {hint && <p id={`${id}-note`} className="field__hint">{hint}</p>}
+    </div>
+  )
+}
+
 function fileProblem(file) {
   if (!MEDIA_TYPES.includes(file.type)) return S.upload.type
   if (file.size === 0) return S.upload.required

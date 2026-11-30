@@ -1,0 +1,40 @@
+import { useContent } from '../content/context.js'
+import { useReveal } from '../lib/motion.js'
+import { accentStyle, textOf } from '../lib/projects.js'
+import Icon from './Icon.jsx'
+import Mockup from './Mockup.jsx'
+import Picture from './Picture.jsx'
+
+export function Concept({ project, lang }) {
+  const { projectsText } = useContent()
+  if (!project.concept) return null
+  return <span className="concept">{projectsText[lang].concept || (lang === 'ar' ? 'نموذج تصوّري' : 'Concept')}</span>
+}
+
+export default function ProjectCard({ project, lang, index = 0, level: Heading = 'h3' }) {
+  const ref = useReveal()
+  const category = textOf(project, lang, 'category')
+  const summary = textOf(project, lang, 'summary')
+  return (
+    <li className="reveal" ref={ref} style={{ '--i': index % 3 }}>
+      <article className="card" style={accentStyle(project)}>
+        <div className="card__media">
+          <span className="card__num" aria-hidden="true">{project.number}</span>
+          {category && <span className="card__chip">{category}</span>}
+          <Mockup project={project} lang={lang} />
+        </div>
+        <div className="card__body">
+          <Heading className="card__title">
+            <Picture className="glyph" src={project.icon} />
+            <a href={`/projects/${encodeURIComponent(project.slug)}`}>{textOf(project, lang, 'title')}</a>
+          </Heading>
+          {summary && <p>{summary}</p>}
+          <div className="card__foot">
+            <Concept project={project} lang={lang} />
+            <span className="card__go" aria-hidden="true"><Icon name="arrow" /></span>
+          </div>
+        </div>
+      </article>
+    </li>
+  )
+}

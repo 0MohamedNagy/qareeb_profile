@@ -50,16 +50,30 @@ Remove an admin: `delete from public.admins where user_id = '...';` (immediate).
 
 ## Data shapes
 
-`site_content(key, data, updated_at)`: `key` is an export name of `src/content/portfolio.js`, `data` is that export's whole value. Keys: `profile`, `ui`, `hero`, `stats`, `about`, `experience`, `projectsText`, `skills`, `skillsText`, `experienceText`, `contact` (`SECTION_KEYS` follows the file automatically). `portfolio.js` remains the reference for each shape.
+`site_content(key, data, updated_at)`: `key` is an export name of `src/content/portfolio.js`, `data` is that export's whole value. Keys: `profile`, `ui`, `hero`, `stats`, `about`, `servicesText`, `services`, `processText`, `process`, `experienceText`, `experience`, `projectsText`, `skillsText`, `skills`, `contact` (`SECTION_KEYS` follows the file automatically). `portfolio.js` remains the reference for each shape. No SQL change is needed for new keys or project fields: both are JSON inside the existing columns.
+
+| Key | Shape (beyond plain bilingual texts) | Dashboard tab |
+|---|---|---|
+| `about` | `{ ar: { label, title: [''], body: [''], points: [{ title, text, icon? }], facts: [{ value, label }] }, en }` | عنّي |
+| `services` | `[{ icon, ar: { title, text, tags: [''] }, en }]`; without an icon a built-in drawing shows | الخدمات |
+| `process` | `[{ ar: { title, text }, en }]`, in order | طريقة الشغل |
+| `servicesText`, `processText` | `{ ar: { label, title, lead }, en }` | same tabs |
+| `skills` | `[{ group: { ar, en }, items: ['Dart' or { name, icon }] }]` | المهارات |
+| `projectsText` | `{ showSamples: true, ar: {...}, en }`: section, list page and case study wording, including the `concept` badge | المشاريع |
 
 `projects(id, position, published, data, created_at, updated_at)`. `data`:
 ```js
 {
-  ar: { title: '', category: '', summary: '', features: [''] },
-  en: { title: '', category: '', summary: '', features: [''] },
+  ar: { title: '', category: '', role: '', summary: '', features: [''] },
+  en: { title: '', category: '', role: '', summary: '', features: [''] },
+  slug: '',       // /projects/<slug>; empty: made from the English title, else the id. Repeats get a number
+  concept: false, // true shows the "concept" badge and calls the stack "suggested"
+  accent: '',     // '#rrggbb'; empty or invalid uses cobalt
+  demo: '',       // built-in prototype: guard, wholesale, delivery, clinic, salon, farm (src/prototypes/ids.js)
+  screens: [''],  // screenshot URLs; any valid one replaces the built-in prototype
   stack: [''],
   icon: '',   // image URL (uploadMedia)
-  cover: '',  // image URL; empty shows the generated art
+  cover: '',  // card picture; empty shows the first screenshot, the prototype or generated art
   links: [{ label: '', url: '' }],
 }
 ```
@@ -69,7 +83,10 @@ Icons elsewhere: a skill item is `'Dart'` or `{ name, icon }`; an About point ma
 - Objects merge field by field. A missing, `null` or wrong-type value keeps the default. An empty string is a real value (it hides the field).
 - A saved list replaces the default list, including an empty one. Items of the wrong type are dropped. Missing fields inside an item become empty, never another entry's text.
 - Extra fields are kept. Section keys that `portfolio.js` does not export are ignored.
-- Published projects replace `portfolio.projects`. With **no** published projects the default list is used, so keep it `[]` in `portfolio.js`.
+- Published projects replace `portfolio.projects`. With **no** published projects the default list is used: six sample concept apps (`concept: true`, `builtin: true`, invented names, no links). `projectsText.showSamples: false` hides them, leaving the empty state.
+- To edit the samples, use "نسخ النماذج للقائمة" on the empty projects list. It creates them as drafts (without `id` and `builtin`). Publishing **any** project replaces all the built-in samples, so publish every one you want to keep.
+- The words and sample data inside the built-in prototypes live in `src/prototypes/`; they are not editable from the dashboard. A real project should use `screens`.
+- The field is `demo`, not `prototype`: the merge drops keys named `prototype`, `constructor` and `__proto__`.
 - URLs are not checked here; the components filter them (`src/lib/url.js`).
 
 ## `src/lib/cms.js`
@@ -138,7 +155,8 @@ psql -v ON_ERROR_STOP=1 -f supabase/tests/cms.test.sql   # rolls itself back
 
 ## Handoff
 - **Done:** migration, client, tests, this document.
-- **Checked:** `cms.test.mjs`, 23 tests, mocked fetch. PostgreSQL 16 locally with stub `auth` / `storage` schemas: `cms.test.sql` (104 checks) on the CMS migration alone and on top of the first (live) migration; six deliberately weakened copies each made it fail. `oxlint` on the two JS files.
+- **Later front-end change:** `PROJECT_SHAPE` and `SECTION_SHAPES` extended, tabs for services and process, new project fields, sample import. `cms.test.mjs` now has 25 tests; the dashboard was exercised in headless Chrome against a mocked Supabase, not the live one.
+- **Checked:** `cms.test.mjs`, 23 tests at the time, mocked fetch. PostgreSQL 16 locally with stub `auth` / `storage` schemas: `cms.test.sql` (104 checks) on the CMS migration alone and on top of the first (live) migration; six deliberately weakened copies each made it fail. `oxlint` on the two JS files.
 - **Not checked:** the live project; real PostgREST, Auth and Storage (including the 5 MB and file type enforcement, which the stubs do not do, and the error bodies the client maps); permission to create policies on `storage.objects` on the hosted project; CORS and `sessionStorage` in a browser; the client against a real server end to end.
 - **Repo note:** applying all three migrations in order fails at `20261130010000_project_requests.sql` (the repo's copy of the first migration lacks a function it needs; see `04-backend.md`). The CMS migration does not depend on either.
 - **Front end:** call `loadContent()` and provide the result through `ContentContext`; build the dashboard on the calls above.

@@ -1,6 +1,6 @@
 // Motion basics. Content is visible by default: script only hides what is still below the screen,
 // and only when it can show it again.
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useMediaQuery } from './useMediaQuery.js'
 
 export const REDUCED = '(prefers-reduced-motion: reduce)'
@@ -101,4 +101,16 @@ export function usePointerTilt(ref) {
       el.style.removeProperty('--py')
     }
   }, [ref, still])
+}
+
+/** True once the element has come near the screen; used to load heavy parts late. */
+export function useNear(ref, margin = '500px') {
+  const [near, setNear] = useState(() => !('IntersectionObserver' in window))
+  useEffect(() => {
+    if (near || !ref.current) return undefined
+    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), { rootMargin: margin })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [near, ref, margin])
+  return near
 }

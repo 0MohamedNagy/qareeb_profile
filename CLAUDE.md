@@ -19,3 +19,10 @@
 - Mobile first, WCAG AA, honour reduced motion, no horizontal scroll at 360px.
 - React 19 + Vite, plain CSS. A dependency needs a written reason in README.
 - Only the lead commits and pushes. Work goes to branch `redesign`; `main` changes only after the owner approves.
+
+## Owner feedback, 2026-11-30 08:46 (overrides anything above that conflicts)
+- Sizes feel unnatural and text is far too big. Use a restrained type scale; the first screen must fit a 1366x700 laptop.
+- Much more content, and the experience must be much closer in richness to the portfolio he sent.
+- Include sample projects, each with a nice tappable prototype. Every sample project carries a visible
+  "نموذج تصوّري / Concept" label; no invented client names, metrics, ratings or store links.
+- Motion and 3D libraries are welcome (GSAP/ScrollTrigger, Three.js, Lenis); write the reason in README.

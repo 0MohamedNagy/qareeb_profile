@@ -15,7 +15,7 @@ export function useSmoothScroll() {
     Promise.all([import('lenis'), import('lenis/dist/lenis.css')])
       .then(([{ default: Lenis }]) => {
         if (cancelled) return
-        lenis = new Lenis({ autoRaf: true, anchors: true })
+        lenis = new Lenis({ autoRaf: true })
         if (locks) lenis.stop()
       })
       .catch(() => {}) // native scrolling remains
@@ -27,7 +27,7 @@ export function useSmoothScroll() {
   }, [still])
 }
 
-/** Stops page scrolling until the returned function is called (menu, dialog). */
+/** Stops page scrolling until the returned function is called (menu). */
 export function lockScroll() {
   locks += 1
   lenis?.stop()
@@ -43,7 +43,19 @@ export function lockScroll() {
   }
 }
 
-export function scrollToTop() {
-  if (lenis) lenis.scrollTo(0)
-  else window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })
+/** target: an element or a y position. Elements keep their CSS scroll-margin. */
+export function jumpTo(target, smooth = false) {
+  const animate = smooth && !reduced()
+  let y = target
+  if (typeof target !== 'number') {
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+    y = target.getBoundingClientRect().top + window.scrollY - margin
+  }
+  y = Math.max(0, y)
+  if (lenis) {
+    lenis.resize()
+    lenis.scrollTo(y, { immediate: !animate, force: true })
+  } else window.scrollTo({ top: y, behavior: animate ? 'smooth' : 'instant' })
 }
+
+export const scrollToTop = () => jumpTo(0, true)

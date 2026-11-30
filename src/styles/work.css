@@ -1,0 +1,658 @@
+/* ---------- Project cards ---------- */
+.cards {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cards > li {
+  display: grid;
+}
+
+@media (min-width: 42rem) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 62rem) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* The featured row: the middle card sits lower. */
+  .cards--featured {
+    padding-bottom: 2.5rem;
+  }
+
+  .cards--featured > li:nth-child(2) {
+    position: relative;
+    top: 2.5rem;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--fg);
+  transition: translate 0.4s var(--ease), box-shadow 0.4s, border-color 0.3s;
+}
+
+.card:hover,
+.card:focus-within {
+  translate: 0 -6px;
+  border-color: var(--accent);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(3 8 28 / 0.4);
+}
+
+.card__media {
+  position: relative;
+  height: 22rem;
+  overflow: hidden;
+  background: var(--hue);
+  isolation: isolate;
+}
+
+/* Layered shapes behind the phone, in the project's own colour. */
+.card__media::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 38% -30% -45%;
+  border-radius: 2.5rem;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: 0 -3.5rem 0 -1.25rem rgb(255 255 255 / 0.08);
+  rotate: -14deg;
+  transition: rotate 0.7s var(--ease), translate 0.7s var(--ease);
+}
+
+.card:hover .card__media::before {
+  translate: 0 -1.25rem;
+  rotate: -6deg;
+}
+
+.card__num,
+.card__chip {
+  position: absolute;
+  z-index: 1;
+  top: 0.9rem;
+}
+
+.card__num {
+  inset-inline-start: 1rem;
+  color: var(--on-hue);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card__chip {
+  inset-inline-end: 0.9rem;
+  max-width: 70%;
+  padding: 0.15rem 0.75rem;
+  border-radius: 99rem;
+  background: #fff;
+  color: #0a1230;
+  font-size: var(--step-micro);
+  font-weight: 700;
+}
+
+.mockup {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mockup__phone {
+  position: absolute;
+  top: 3.75rem;
+  left: 50%;
+  translate: -50% 0;
+  transition: translate 0.6s var(--ease), rotate 0.6s var(--ease);
+}
+
+.mockup__phone > .px,
+.mockup__phone.shot {
+  zoom: 0.74;
+}
+
+.card:hover .mockup__phone {
+  rotate: -4deg;
+  translate: -50% -1rem;
+}
+
+.mockup__cover,
+.mockup > .art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step-card);
+}
+
+.card__title a {
+  text-decoration: none;
+}
+
+/* The whole card is the link's hit area. */
+.card__title a::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.card__title a:focus-visible {
+  outline: none;
+}
+
+.card:has(a:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.card__body p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.card__go {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-inline-start: auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.card:hover .card__go,
+.card:focus-within .card__go {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.concept {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border: 1px dashed currentcolor;
+  border-radius: 99rem;
+  color: var(--accent);
+  font-size: var(--step-micro);
+  font-weight: 700;
+}
+
+.work__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding-inline: 0.4rem;
+  border-radius: 99rem;
+  background: var(--on-accent);
+  color: var(--accent);
+  font-size: var(--step-micro);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3rem 1.25rem;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-l);
+  text-align: center;
+}
+
+/* Generated art for a project with no picture. */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 20 / 13;
+}
+
+.art__bg {
+  fill: var(--cobalt-deep);
+}
+
+.art__ring {
+  fill: none;
+  stroke: rgb(246 241 230 / 0.28);
+}
+
+.art__sun {
+  fill: var(--amber);
+}
+
+.art__tile rect {
+  fill: #4d6bf5;
+}
+
+.art__tile--1 rect {
+  fill: var(--paper);
+}
+
+.art__tile--2 rect {
+  fill: var(--navy);
+}
+
+.art__tile path {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* ---------- Pages ---------- */
+.page {
+  padding-top: 5.75rem;
+  background: var(--bg);
+}
+
+.missing {
+  display: grid;
+  align-content: center;
+  min-height: 80svh;
+  padding-bottom: 3rem;
+}
+
+.missing h1 {
+  margin-bottom: 1.5rem;
+  font-size: var(--step-title);
+}
+
+.catalogue {
+  min-height: 100svh;
+  padding-bottom: var(--section);
+}
+
+.catalogue__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.catalogue__head h1 {
+  font-size: var(--step-hero);
+}
+
+.catalogue__head > div p {
+  max-width: 36rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.catalogue__count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+.catalogue__count strong {
+  color: var(--accent);
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.25rem 1.75rem;
+}
+
+.filters button {
+  min-height: 2.5rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 99rem;
+  background: transparent;
+  font-size: var(--step-small);
+  font-weight: 700;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filters button:hover {
+  border-color: var(--accent);
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Case study ---------- */
+.reading {
+  --p: 0;
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  inset-inline: 0;
+  height: 4px;
+}
+
+.reading::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  box-shadow: 0 1px 0 rgb(10 18 48 / 0.35);
+  transform: scaleX(var(--p));
+  transform-origin: left;
+}
+
+[dir='rtl'] .reading::after {
+  transform-origin: right;
+}
+
+.case__head {
+  grid-area: head;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.case__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-size: var(--step-small);
+  font-weight: 700;
+}
+
+/* "Back" points against the reading direction. */
+.back .icon--flip {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .back .icon--flip {
+  transform: none;
+}
+
+.case__num {
+  color: var(--muted);
+  font-size: var(--step-small);
+}
+
+.case__num strong {
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.case__title {
+  position: relative;
+  padding-block: 0.25rem;
+  overflow: clip;
+}
+
+/* The watermark sits at the far side, clear of the title. */
+.case__title span {
+  position: absolute;
+  inset-block-end: -0.2em;
+  inset-inline-end: 0;
+  color: var(--bg);
+  font-size: clamp(4rem, 2rem + 6vw, 7rem);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  -webkit-text-stroke: 2px var(--line);
+  paint-order: stroke fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.case__title h1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 2.25rem 0.5rem;
+  font-size: var(--step-hero);
+}
+
+.case__summary {
+  position: relative;
+  max-width: 40rem;
+  font-size: var(--step-lead);
+}
+
+.case__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+  margin: 0.75rem 0 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.case__meta dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin: 0;
+}
+
+.case__meta dt {
+  color: var(--muted);
+  font-size: var(--step-micro);
+}
+
+.case__meta dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.case__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'demo' 'text';
+  gap: 2rem;
+  padding-bottom: var(--section);
+}
+
+.case__demo {
+  grid-area: demo;
+}
+
+.case__stage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 1rem 0;
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--hue) 16%, var(--surface));
+}
+
+.case__wait {
+  width: 288px;
+  height: 584px;
+}
+
+.case__cover {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.case__stage .case__cover,
+.case__stage .art {
+  width: calc(100% - 2rem);
+}
+
+.case__text {
+  grid-area: text;
+  display: grid;
+  align-content: start;
+  gap: 2.25rem;
+}
+
+.case__text h2 {
+  margin-bottom: 0.75rem;
+  font-size: var(--step-card);
+}
+
+.case__try p {
+  color: var(--muted);
+}
+
+.features {
+  counter-reset: feature;
+}
+
+.features li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  counter-increment: feature;
+  font-size: var(--step-lead);
+}
+
+.features li::before {
+  content: counter(feature, decimal-leading-zero);
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 52rem) {
+  .case__body {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-areas: 'head demo' 'text demo';
+    grid-template-rows: auto 1fr;
+    column-gap: 3.5rem;
+  }
+
+  .case__demo {
+    position: sticky;
+    top: 4.75rem;
+    align-self: start;
+  }
+}
+
+/* Short laptop screens: keep the whole phone in view. */
+@media (min-width: 52rem) and (max-height: 44rem) {
+  .case__stage {
+    padding-block: 0.5rem;
+  }
+
+  .case__stage .px,
+  .case__stage .shot {
+    zoom: 0.96;
+  }
+}
+
+.shot {
+  width: 288px;
+  height: 584px;
+  padding: 8px;
+  border-radius: 42px;
+  background: #0b0f1f;
+  box-shadow: inset 0 0 0 1.5px #4a5272, 0 24px 48px -20px rgb(3 8 28 / 0.55);
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  object-fit: contain;
+}
+
+.screens {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.screens__phone {
+  touch-action: pan-y;
+}
+
+.screens__phone img {
+  animation: rise 0.35s var(--ease);
+}
+
+.screens__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: var(--step-small);
+  font-weight: 700;
+}
+
+.screens__prev .icon--flip {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .screens__prev .icon--flip {
+  transform: none;
+}
+
+.related__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.related__head h2 {
+  font-size: var(--step-title);
+}

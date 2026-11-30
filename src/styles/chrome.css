@@ -24,22 +24,70 @@
   place-items: center;
   background: var(--navy);
   color: var(--paper);
+  /* An amber and a cobalt edge trail the curtain as it lifts. */
   pointer-events: none;
-  animation: curtain 0.65s cubic-bezier(0.75, 0, 0.2, 1) 0.8s forwards;
+  animation: curtain 0.7s cubic-bezier(0.75, 0, 0.2, 1) 1.25s forwards;
+}
+
+.intro::before,
+.intro::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 0.6rem;
+  background: var(--amber);
+}
+
+.intro::after {
+  bottom: 0.6rem;
+  background: var(--cobalt);
 }
 
 .intro__inner {
   display: grid;
   justify-items: center;
-  gap: 0.75rem;
-  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.intro p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 3.5rem);
   font-weight: 700;
-  animation: rise 0.55s var(--ease) both;
+  line-height: 1.4;
+}
+
+.intro p span {
+  animation: rise 0.6s var(--ease) 0.25s both;
+}
+
+.intro p span + span {
+  color: var(--navy);
+  -webkit-text-stroke: 3px var(--paper);
+  paint-order: stroke fill;
+  animation-delay: 0.4s;
+}
+
+.intro i {
+  width: 11rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--amber), var(--amber)) 0 0 / 0 100% no-repeat rgb(246 241 230 / 0.2);
+  animation: load 1.15s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+[dir='rtl'] .intro i {
+  background-position: 100% 0;
 }
 
 .intro .mark {
-  width: 4rem;
-  height: 4rem;
+  width: 3.5rem;
+  height: 3.5rem;
 }
 
 .intro .mark path {
@@ -54,9 +102,15 @@
   animation-delay: 0.2s !important;
 }
 
+@keyframes load {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
 @keyframes curtain {
   to {
-    clip-path: inset(0 0 100% 0);
+    translate: 0 -101%;
     visibility: hidden;
   }
 }
@@ -64,7 +118,7 @@
 @keyframes rise {
   from {
     opacity: 0;
-    translate: 0 1.5rem;
+    translate: 0 1.25rem;
   }
 }
 
@@ -76,8 +130,8 @@
 }
 
 .mark {
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.6rem;
+  height: 1.6rem;
   flex: none;
 }
 
@@ -97,7 +151,7 @@
   position: fixed;
   z-index: 20;
   inset: 0 0 auto;
-  padding: 0.75rem calc(var(--gutter) / 2);
+  padding: 0.625rem calc(var(--gutter) / 2);
   pointer-events: none;
 }
 
@@ -107,9 +161,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  max-width: 77rem;
+  max-width: 73.5rem;
   margin-inline: auto;
-  padding: 0.5rem calc(var(--gutter) / 2);
+  padding: 0.3rem calc(var(--gutter) / 2);
   border: 1px solid transparent;
   border-radius: 99rem;
   pointer-events: auto;
@@ -117,7 +171,7 @@
 }
 
 .header[data-floating='true'] .header__bar {
-  max-width: 62rem;
+  max-width: 60rem;
   padding-inline: 0.9rem 0.5rem;
   border-color: var(--line);
   background: color-mix(in srgb, var(--surface) 90%, transparent);
@@ -131,6 +185,7 @@
   align-items: center;
   gap: 0.55rem;
   min-height: 2.75rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -144,8 +199,8 @@
 .tool {
   display: inline-grid;
   place-items: center;
-  min-width: 2.75rem;
-  height: 2.75rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
   padding: 0 0.5rem;
   border: 1px solid var(--line);
   border-radius: 99rem;
@@ -190,7 +245,7 @@
 .nav a {
   display: flex;
   align-items: center;
-  min-height: 3.25rem;
+  min-height: 2.875rem;
   padding-inline: 1rem;
   border-radius: var(--radius-s);
   font-size: var(--step-lead);
@@ -223,7 +278,7 @@
   }
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 64rem) {
   .nav {
     position: static;
     max-height: none;
@@ -243,8 +298,8 @@
   }
 
   .nav a {
-    min-height: 2.75rem;
-    padding-inline: 0.9rem;
+    min-height: 2.5rem;
+    padding-inline: 0.65rem;
     border-radius: 99rem;
     font-size: var(--step-small);
     font-weight: 500;
@@ -256,7 +311,7 @@
 }
 
 .footer {
-  padding-block: 3rem 6rem;
+  padding-block: 2.5rem 5.5rem;
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
@@ -280,6 +335,8 @@
 .footer nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 2rem;
   min-height: 2.75rem;
 }
 
@@ -289,7 +346,7 @@
 
 @media (min-width: 60rem) {
   .footer {
-    padding-bottom: 3rem;
+    padding-bottom: 2.5rem;
   }
 
   .footer__grid {
@@ -309,8 +366,8 @@
   bottom: max(1rem, env(safe-area-inset-bottom));
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
   border: 0;
   border-radius: 50%;

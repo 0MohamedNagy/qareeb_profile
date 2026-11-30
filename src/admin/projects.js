@@ -1,5 +1,6 @@
 // State and actions of the projects tab. It lives above the tabs so an open draft survives switching.
 import { useState } from 'react'
+import { projects as samples } from '../content/portfolio.js'
 import { cms } from '../lib/cms.js'
 import { cleanProject, fullProject, projectProblem, stable } from './model.js'
 import { S } from './strings.js'
@@ -97,5 +98,19 @@ export function useProjects(initial, confirm) {
     setNote(failed(result))
   }
 
-  return { list, draft, setDraft, busy, note, setNote, dirty, reload, start, back, save, toggle, remove, move }
+  // One at a time, so the order is kept. Drafts: nothing changes on the site until published.
+  async function importSamples() {
+    setBusy(true)
+    setNote(null)
+    for (const { id: _id, builtin: _builtin, ...data } of samples) {
+      const result = await cms.createProject({ data, published: false })
+      if (result.status !== 'ok') {
+        await reload(failed(result))
+        return
+      }
+    }
+    await reload({ text: P.imported })
+  }
+
+  return { list, draft, setDraft, busy, note, setNote, dirty, reload, start, back, save, toggle, remove, move, importSamples }
 }
