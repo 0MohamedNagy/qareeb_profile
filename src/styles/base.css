@@ -1,0 +1,356 @@
+/* Base elements and reusable pieces: glass, button, card, segmented, chip.
+   Base styles are the final, visible state: keyframes only describe where they start. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--size-header) + var(--space-5));
+  background: var(--color-night);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+}
+
+h2 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semi);
+  line-height: var(--lh-h3);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+/* Targets that receive focus from an in-page link. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--size-container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 40;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-mint);
+  color: var(--color-night);
+  font-weight: var(--fw-semi);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---- glass ---- */
+.glass {
+  --fill: var(--glass-base);
+  --edge: var(--edge-base);
+  --blur: var(--blur-base);
+  border: 1px solid var(--edge);
+  background: linear-gradient(var(--fill), var(--fill)), var(--glass-text-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--blur)) saturate(var(--glass-saturate));
+}
+
+.glass--thin {
+  --fill: var(--glass-thin);
+  --edge: var(--edge-thin);
+}
+
+.glass--raised {
+  --fill: var(--glass-raised);
+  --edge: var(--edge-raised);
+  --blur: var(--blur-raised);
+}
+
+/* Thin and repeated surfaces carry no blur on phones. */
+@media (max-width: 47.98rem) {
+  .glass--thin,
+  .card.glass {
+    --fill: var(--glass-flat);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---- button ---- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-button);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-h3);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform var(--motion-spring),
+    background-color var(--motion-fast),
+    box-shadow var(--motion-base);
+}
+
+.button--primary {
+  background: var(--color-mint);
+  color: var(--color-night);
+  box-shadow: 0 12px 32px -14px var(--color-mint);
+}
+
+.button--light {
+  background: var(--color-text);
+  color: var(--color-night);
+}
+
+.button--glass {
+  border-color: var(--edge-base);
+  background: var(--glass-base);
+  color: var(--color-text);
+  box-shadow: var(--glass-shadow);
+}
+
+.button--large {
+  min-height: var(--size-button-lg);
+  padding-inline: var(--space-6);
+}
+
+.button--small {
+  min-height: var(--size-tap);
+  padding-inline: var(--space-4);
+  font-size: var(--fs-small);
+}
+
+.button:disabled {
+  background: var(--color-disabled);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+}
+
+.button:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+/* ---- card ---- */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  transition:
+    transform var(--motion-spring),
+    border-color var(--motion-base);
+}
+
+/* Light that follows the mouse; --mx and --my come from useGlare. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    18rem circle at var(--mx, 50%) var(--my, 0%),
+    rgb(var(--rgb-white) / 0.16),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-base);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--edge-raised);
+    transform: translateY(-7px);
+  }
+
+  .card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---- segmented control ---- */
+.segmented {
+  --pad: var(--space-1);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  padding: var(--pad);
+  border-radius: var(--radius-pill);
+}
+
+.segmented__thumb {
+  position: absolute;
+  inset-block: var(--pad);
+  inset-inline-start: var(--pad);
+  width: calc((100% - 2 * var(--pad)) / var(--count));
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  box-shadow: 0 6px 24px var(--accent, transparent);
+  transform: translateX(calc(var(--index) * -100%)); /* RTL: the next one is to the left */
+  transition:
+    transform var(--motion-spring),
+    box-shadow var(--motion-base);
+}
+
+.segmented__option {
+  position: relative;
+  min-height: var(--size-tap);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semi);
+  line-height: var(--lh-display);
+  transition: color var(--motion-base);
+}
+
+.segmented__option[aria-selected='true'] {
+  color: var(--color-night);
+}
+
+/* ---- status chip ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--chip, var(--color-info));
+  color: var(--color-night);
+  font-size: var(--fs-min);
+  font-weight: var(--fw-semi);
+  line-height: var(--lh-body);
+  white-space: nowrap;
+}
+
+/* ---- scroll reveal (useReveal) ---- */
+[data-reveal] > * {
+  transition:
+    opacity var(--motion-reveal) calc(var(--order, 0) * var(--motion-stagger)),
+    translate var(--motion-reveal) calc(var(--order, 0) * var(--motion-stagger)),
+    transform var(--motion-spring),
+    border-color var(--motion-base);
+}
+
+[data-reveal='pending'] > * {
+  opacity: 0;
+  translate: 0 var(--space-7);
+  transition: none;
+}
+
+/* ---- fallbacks ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--color-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .card.glass,
+  .button--glass {
+    background: var(--color-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

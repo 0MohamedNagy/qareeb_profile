@@ -1,32 +1,35 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import AnchorLink from './components/AnchorLink'
-import Contact from './components/Contact'
+import Backdrop from './components/Backdrop'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import Providers from './components/Providers'
-import Register from './components/Register'
-import Sectors from './components/Sectors'
+import Services from './components/Services'
+import { HEADER } from './content/site'
 
 export default function App() {
-  // The page is rendered by script, so a link that opens at #register needs a scroll after mount.
+  const [service, setService] = useState('mobile')
+
+  // The page is rendered by script, so a link that opens at #services needs a scroll after mount.
   useEffect(() => {
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+    const target = document.getElementById(window.location.hash.slice(1))
+    const scroll = () => target?.scrollIntoView({ behavior: 'instant' })
+    scroll()
+    // The web font moves things when it arrives, so land on the target again.
+    if (target) document.fonts?.ready.then(scroll)
   }, [])
 
   return (
     <>
       <div id="top" tabIndex={-1} />
       <AnchorLink to="main" className="skip-link">
-        روح للمحتوى
+        {HEADER.skip}
       </AnchorLink>
+      <Backdrop />
       <Header />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <Sectors />
-        <Providers />
-        <Register />
-        <Contact />
+        <Hero service={service} onService={setService} />
+        <Services onTry={setService} />
       </main>
       <Footer />
     </>

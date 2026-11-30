@@ -1,22 +1,22 @@
+import { FOOTER, HEADER } from '../content/site'
 import AnchorLink from './AnchorLink'
-import WhatsAppLink from './WhatsAppLink'
+import Logo from './Logo'
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
-        <p>قريب Qareeb — منصة محلية للخدمات والأعمال</p>
-        <ul className="footer__links">
-          <li>
-            <AnchorLink to="privacy" className="text-link">
-              الخصوصية
-            </AnchorLink>
-          </li>
-          <li>
-            <WhatsAppLink className="text-link">واتساب</WhatsAppLink>
-          </li>
-        </ul>
-        <p className="muted small">© {new Date().getFullYear()} قريب</p>
+      <div className="container footer__row">
+        <Logo />
+        <p>{FOOTER.line}</p>
+        <nav aria-label={FOOTER.navLabel} className="footer__nav">
+          <AnchorLink to="services" focusId="services-title" className="nav__link">
+            {HEADER.services}
+          </AnchorLink>
+          <AnchorLink to="demo" className="nav__link">
+            {HEADER.demo}
+          </AnchorLink>
+        </nav>
+        <p>{FOOTER.rights(new Date().getFullYear())}</p>
       </div>
     </footer>
   )
