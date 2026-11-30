@@ -1,8 +1,11 @@
-/* Phone screens. A fixed 288 x 584 design; containers scale it with `zoom`. */
+/* Phone screens. A fixed 288 x 584 design; containers scale it with `zoom`.
+   Shared parts only: each app keeps its own styles in apps/<demo>.css. */
 .px {
   --ink: #131a2e;
   --soft: #566079;
-  --rule: #e3e5ee;
+  --rule: #e9ebf2;
+  --deep: color-mix(in srgb, var(--c) 62%, #070b18);
+  --lift: 0 1px 2px rgb(19 26 46 / 0.05), 0 8px 20px -12px rgb(19 26 46 / 0.22);
   --tint: color-mix(in srgb, var(--c) 11%, #fff);
   position: relative;
   flex: none;
@@ -43,7 +46,7 @@
   height: 100%;
   overflow: hidden;
   border-radius: 34px;
-  background: #f7f7fb;
+  background: #f5f6fa;
   color: var(--ink);
 }
 
@@ -109,20 +112,15 @@
   color: var(--ink);
 }
 
-.px__sample {
-  flex: none;
-  padding: 1px 8px;
-  border: 1px dashed #9aa1b8;
-  border-radius: 20px;
-  color: var(--soft);
-  font-size: 10px;
+.px__header {
+  padding: 8px 14px 6px;
 }
 
 .px__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   min-height: 0;
   padding: 6px 14px 14px;
   overflow-y: auto;
@@ -132,6 +130,20 @@
 
 .px__body > * {
   flex: none;
+  animation: px-rise 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+}
+
+.px__body > :nth-child(2) { animation-delay: 0.05s; }
+.px__body > :nth-child(3) { animation-delay: 0.1s; }
+.px__body > :nth-child(4) { animation-delay: 0.15s; }
+.px__body > :nth-child(5) { animation-delay: 0.2s; }
+.px__body > :nth-child(n + 6) { animation-delay: 0.25s; }
+
+@keyframes px-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
 }
 
 .px__body[data-move='tab'] {
@@ -177,9 +189,11 @@
 
 .px__tabs {
   display: flex;
-  padding: 4px 6px 12px;
-  border-top: 1px solid var(--rule);
+  margin: 0 10px 10px;
+  padding: 5px 4px;
+  border-radius: 24px;
   background: #fff;
+  box-shadow: 0 -1px 0 rgb(19 26 46 / 0.03), 0 10px 28px -10px rgb(19 26 46 / 0.28);
 }
 
 .px__tabs button {
@@ -250,14 +264,30 @@
   gap: 6px;
   padding: 12px 14px;
   border: 1px solid var(--rule);
-  border-radius: 18px;
+  border-radius: 20px;
   background: #fff;
+  box-shadow: var(--lift);
 }
 
 .px-card--solid {
-  border-color: var(--c);
-  background: var(--c);
+  position: relative;
+  overflow: hidden;
+  border-color: transparent;
+  background: linear-gradient(145deg, var(--c), var(--deep));
   color: var(--on-c);
+}
+
+/* A soft light in the corner gives the solid card depth. */
+.px-card--solid::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  inset-inline-end: -40px;
+  width: 150px;
+  height: 150px;
+  border: 22px solid rgb(255 255 255 / 0.08);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .px-card--warn {
@@ -320,8 +350,9 @@
   min-height: 52px;
   padding: 8px 12px;
   border: 1px solid var(--rule);
-  border-radius: 16px;
+  border-radius: 18px;
   background: #fff;
+  box-shadow: var(--lift);
   color: var(--ink);
   text-align: start;
 }
@@ -401,17 +432,25 @@ button.px-row:active {
 }
 
 .px-button {
-  min-height: 42px;
-  padding: 6px 14px;
-  border: 1.5px solid var(--c);
-  border-radius: 14px;
-  background: var(--c);
+  min-height: 46px;
+  padding: 6px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--c), var(--deep));
+  box-shadow: 0 10px 20px -12px var(--c);
   color: var(--on-c);
   font-weight: 700;
+  transition: scale 0.15s;
+}
+
+.px-button:active {
+  scale: 0.97;
 }
 
 .px-button--ghost {
+  border-color: var(--c);
   background: transparent;
+  box-shadow: none;
   color: var(--ink);
 }
 
@@ -766,4 +805,55 @@ button.px-row:active {
 .px-plots button[data-dry='true'] span {
   background: #ffd36b;
   color: #231600;
+}
+
+.px-avatar {
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--c), var(--deep));
+  color: var(--on-c);
+  font-size: calc(var(--s) * 0.38);
+  font-weight: 700;
+}
+
+.px-avatar--square {
+  border-radius: 32%;
+}
+
+.px-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  flex: none;
+}
+
+.px-ring svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+  fill: none;
+  stroke-width: 3.4;
+}
+
+.px-ring circle:first-child {
+  stroke: color-mix(in srgb, currentcolor 18%, transparent);
+}
+
+.px-ring circle:last-child {
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-dasharray: var(--p) 100;
+  transition: stroke-dasharray 0.6s ease;
+}
+
+.px-ring > span {
+  position: relative;
+  font-size: calc(var(--s) * 0.22);
+  font-weight: 700;
 }

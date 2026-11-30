@@ -3,6 +3,7 @@ import { useContent } from '../content/context.js'
 import { contact as defaults } from '../content/portfolio.js'
 import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
+import { PREFILL } from '../lib/prefill.js'
 import { useReveal } from '../lib/motion.js'
 import { webUrl } from '../lib/url.js'
 import { length, LIMITS, submitTicket, ticketErrors, tidyTicket, TOPICS } from '../lib/tickets.js'
@@ -49,6 +50,23 @@ function TicketForm({ lang }) {
     if (target === 'done') done.current?.focus()
     else form.current?.querySelector(target === 'topic' ? 'input[name="topic"]' : `[name="${target}"]`)?.focus()
   })
+
+  // The services section sends the visitor's selection here. Text they typed is kept.
+  const sent = useRef('')
+  useEffect(() => {
+    const fill = ({ detail }) => {
+      const previous = sent.current
+      sent.current = detail
+      setTicket('')
+      setValues((current) => {
+        const typed = previous ? current.message.replace(previous, '').trim() : current.message.trim()
+        return { ...current, topic: 'app', message: typed ? `${detail}\n${typed}` : `${detail}\n` }
+      })
+      setErrors({})
+    }
+    window.addEventListener(PREFILL, fill)
+    return () => window.removeEventListener(PREFILL, fill)
+  }, [])
 
   const set = (event) => {
     const { name, value } = event.target

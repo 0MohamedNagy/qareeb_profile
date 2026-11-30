@@ -1,89 +1,76 @@
-import { useEffect, useRef } from 'react'
 import { useContent } from '../content/context.js'
+import { useState } from 'react'
 import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
-import { clamp, onScrollFrame, useReducedMotion, useReveal } from '../lib/motion.js'
-import { factIcon, pointIcon } from '../lib/iconFor.js'
+import { useReveal } from '../lib/motion.js'
+import { pointIcon } from '../lib/iconFor.js'
 import { imageUrl } from '../lib/url.js'
 import Backdrop from './Backdrop.jsx'
-import CodeCard from './CodeCard.jsx'
 import Icon from './Icon.jsx'
+import Journey from './Journey.jsx'
 import Picture from './Picture.jsx'
 import { Eyebrow } from './SectionHead.jsx'
 
+/** The introduction, then the way of working as something to try, then what stands behind it. */
 export default function About({ lang }) {
   const content = useContent()
-  const { about } = content
-  const t = about[lang]
-  const lines = useRef(null)
-  const numbers = useReveal()
-  const body = useReveal()
-  const cards = useReveal()
-  const still = useReducedMotion()
+  const t = content.about[lang]
+  const intro = useReveal()
+  const more = useReveal()
+  const [open, setOpen] = useState(0)
   const title = t.title.filter(Boolean)
+  const [lead, ...rest] = t.body.filter(Boolean)
   const facts = (t.facts ?? []).filter((fact) => fact.value)
   const points = t.points.filter((p) => p.title || p.text || p.icon)
-
-  // The giant lines slide in and take their colour as they scroll into view.
-  useEffect(() => {
-    if (still) return undefined
-    const items = [...lines.current.children]
-    const stop = onScrollFrame(() => {
-      const view = window.innerHeight
-      const tops = items.map((item) => item.getBoundingClientRect().top)
-      items.forEach((item, i) => {
-        item.style.setProperty('--p', clamp((view * 0.98 - tops[i]) / (view * 0.32)).toFixed(3))
-      })
-    })
-    return () => {
-      stop()
-      items.forEach((item) => item.style.removeProperty('--p'))
-    }
-  }, [still, t.title])
+  const point = points[open] ?? points[0]
 
   return (
     <section className="section about tone-b backdrop-host" id="about" aria-labelledby="about-title">
       <Backdrop variant="shapes" />
       <div className="wrap">
-        <div className="about__top">
-          <div className="about__intro fit">
-            <Eyebrow number={sectionNumber(content, 'about')}>{t.label}</Eyebrow>
-            <h2 id="about-title" className="giant" ref={lines} style={fit(...title)}>
-              {title.map((line, index) => <span key={index}>{line} </span>)}
-            </h2>
-          </div>
-          <div className="about__story reveal" ref={body}>
-            <div className="about__body">
-              {t.body.filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            </div>
-            <CodeCard />
+        <div className="about__intro reveal" ref={intro}>
+          <Eyebrow number={sectionNumber(content, 'about')}>{t.label}</Eyebrow>
+          <h2 id="about-title" style={fit(...title)}>
+            {title.map((word, index) => <span key={index}>{word} </span>)}
+          </h2>
+          <div className="about__body">
+            {lead && <p>{lead}</p>}
+            {rest.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
         </div>
 
-        {facts.length > 0 && (
-          <dl className="facts reveal" ref={numbers}>
-            {facts.map((fact, index) => (
-              <div className="facts__card" data-tilt="" key={index} style={{ '--i': index }}>
-                <dt style={fit(fact.value)}><bdi>{fact.value}</bdi></dt>
-                <dd><Icon name={factIcon(fact.label)} />{fact.label}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <Journey journey={t.journey} words={title} lang={lang} />
 
-        {points.length > 0 && (
-          <ul className="points reveal" ref={cards}>
-            {points.map((point, index) => (
-              <li data-tilt="" key={index} style={{ '--i': index }}>
-                <span className="points__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                {imageUrl(point.icon)
-                  ? <Picture className="point__icon" src={point.icon} />
-                  : <Icon className="point__icon point__icon--line" name={pointIcon(point.title, point.text)} />}
-                {point.title && <h3>{point.title}</h3>}
-                {point.text && <p>{point.text}</p>}
-              </li>
-            ))}
-          </ul>
+        {(point || facts.length > 0) && (
+          <div className="about__more reveal" ref={more}>
+            {point && (
+              <div className="strengths">
+                <ul>
+                  {points.map((item, index) => (
+                    <li key={index}>
+                      <button type="button" aria-pressed={item === point} onClick={() => setOpen(index)}>
+                        {imageUrl(item.icon)
+                          ? <Picture className="strengths__image" src={item.icon} />
+                          : <Icon name={pointIcon(item.title, item.text)} />}
+                        {item.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p aria-live="polite" key={open}>{point.text}</p>
+              </div>
+            )}
+            {facts.length > 0 && (
+              <dl className="facts">
+                {facts.map((fact, index) => (
+                  <div key={index}>
+                    <dt style={fit(fact.value)}><bdi>{fact.value}</bdi></dt>
+                    <dd>{fact.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
         )}
       </div>
     </section>

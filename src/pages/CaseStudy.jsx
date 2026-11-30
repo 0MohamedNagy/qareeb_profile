@@ -2,12 +2,14 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import Backdrop from '../components/Backdrop.jsx'
 import BrandIcon from '../components/BrandIcon.jsx'
 import Icon from '../components/Icon.jsx'
+import LiveDemo from '../components/LiveDemo.jsx'
 import Picture from '../components/Picture.jsx'
 import ProjectArt from '../components/ProjectArt.jsx'
-import ProjectCard, { Concept } from '../components/ProjectCard.jsx'
+import ProjectCard from '../components/ProjectCard.jsx'
 import Screens from '../components/Screens.jsx'
 import { useContent } from '../content/context.js'
 import { brandOf } from '../lib/brands.js'
+import { embedUrl } from '../lib/embed.js'
 import { categoryIcon, skillIcon } from '../lib/iconFor.js'
 import { clamp, onScrollFrame } from '../lib/motion.js'
 import { accentStyle, related, textOf } from '../lib/projects.js'
@@ -45,6 +47,8 @@ export default function CaseStudy({ project, list, lang }) {
   const shots = project.screens?.filter((url) => imageUrl(url)) ?? []
   const demo = !shots.length && DEMOS.includes(project.demo)
   const others = related(list, project)
+  const live = embedUrl(project.embed)
+  const gallery = shots.length > 0 && <Screens key={project.slug} shots={shots} title={title} lang={lang} />
 
   return (
     <article className="page case tone-a backdrop-host" style={accentStyle(project)} ref={ref} aria-labelledby="page-title">
@@ -69,13 +73,12 @@ export default function CaseStudy({ project, list, lang }) {
             {role && <div><dt>{t.role}</dt><dd><Icon name="user" />{role}</dd></div>}
             {category && <div><dt>{t.category}</dt><dd><Icon name={categoryIcon(project.en?.category, project.ar?.category)} />{category}</dd></div>}
           </dl>
-          <Concept project={project} lang={lang} />
         </div>
       </header>
 
         <section className="case__demo" aria-label={shots.length ? t.screens : demo ? t.tryIt : title}>
           <div className="case__stage">
-            {shots.length > 0 && <Screens key={project.slug} shots={shots} title={title} lang={lang} />}
+            {live ? <LiveDemo key={project.slug} url={live} title={title} lang={lang}>{gallery}</LiveDemo> : gallery}
             {demo && (
               <Suspense fallback={<div className="case__wait" />}>
                 <Prototype key={project.slug} demo={project.demo} lang={lang} accent={project.accent} name={title} />

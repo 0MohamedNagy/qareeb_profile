@@ -1,11 +1,15 @@
-// A tiny app shell and the controls the built-in prototypes share. Sample data only.
+// The app shell and the controls the built-in prototypes share. Every name and figure in them is
+// invented: never use a real business, person, phone number or medicine.
 import { useEffect, useRef } from 'react'
 import { accentOf, onAccent } from '../lib/projects.js'
 import Glyph from './Glyph.jsx'
 
-export function Phone({ lang, accent, name, nav, tabs, title, subtitle, children }) {
+/**
+ * `header` replaces the default title bar (a home screen with a greeting, say). The back button of an
+ * opened screen belongs to the default bar, so pass `header` only while nothing is opened.
+ */
+export function Phone({ lang, accent, name, nav, tabs, title, subtitle, header, action, children }) {
   const screen = useRef(null)
-  const sample = lang === 'ar' ? 'بيانات تجريبية' : 'Sample data'
   const key = `${nav.tab}:${nav.detail ?? ''}`
 
   // A control that left the screen took the keyboard with it: hand focus to the new screen.
@@ -21,6 +25,7 @@ export function Phone({ lang, accent, name, nav, tabs, title, subtitle, children
           <i className="px__island" />
           <span className="px__battery" />
         </div>
+        {header && nav.detail === null ? <div className="px__header">{header}</div> : (
         <div className="px__bar">
           {nav.detail !== null && (
             <button type="button" className="px__back" onClick={nav.back} aria-label={lang === 'ar' ? 'رجوع' : 'Back'}>
@@ -31,8 +36,9 @@ export function Phone({ lang, accent, name, nav, tabs, title, subtitle, children
             <p className="px__title">{title}</p>
             <p className="px__sub">{subtitle ?? name}</p>
           </div>
-          <span className="px__sample">{sample}</span>
+          {action}
         </div>
+        )}
         <div className="px__body" key={key} data-move={nav.move} ref={screen} tabIndex={-1} data-lenis-prevent="">
           {children}
         </div>
@@ -49,6 +55,21 @@ export function Phone({ lang, accent, name, nav, tabs, title, subtitle, children
         </div>
       </div>
     </div>
+  )
+}
+
+/** A person or a brand as initials on a gradient. */
+export const Avatar = ({ text, size = 40, square }) => (
+  <span className={square ? 'px-avatar px-avatar--square' : 'px-avatar'} style={{ '--s': `${size}px` }} aria-hidden="true">{text}</span>
+)
+
+/** A circular progress with its value in the middle. */
+export function Ring({ value, max, label, size = 76, children }) {
+  return (
+    <span className="px-ring" style={{ '--s': `${size}px`, '--p': max ? (value / max) * 100 : 0 }} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" /><circle cx="18" cy="18" r="15.9" pathLength="100" /></svg>
+      <span>{children}</span>
+    </span>
   )
 }
 

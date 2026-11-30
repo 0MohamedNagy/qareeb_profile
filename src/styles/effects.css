@@ -13,13 +13,6 @@
   height: 1.9rem;
 }
 
-.facts dd .icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--accent);
-  stroke-width: 1.75;
-}
-
 .tile .icon {
   width: 1.9rem;
   height: 1.9rem;
@@ -52,13 +45,6 @@
   .nav__icon {
     display: none;
   }
-}
-
-.point__icon--line {
-  padding: 0.65rem;
-  border-radius: var(--radius-s);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
 }
 
 .chip {

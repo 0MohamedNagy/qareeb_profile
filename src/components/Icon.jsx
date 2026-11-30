@@ -1,5 +1,6 @@
 // Generic line icons drawn for this site (24 x 24, stroked). Brand marks are in lib/brands.js.
 const paths = {
+  plus: 'M12 5v14M5 12h14',
   arrow: 'M5 12h14M13 6l6 6-6 6',
   down: 'M12 5v14M6 13l6 6 6-6',
   up: 'M12 19V5M6 11l6-6 6 6',

@@ -48,3 +48,10 @@
 - Current work, in parallel: AmanX (full-time, Senior Mobile Application Developer and Mobile Team Lead) and Cartly (part-time, Senior Mobile Application Developer). Say "Cartly", never "Wazin". Describe each job on its own.
 - Prefer not to mention years of experience.
 - Add real projects that have information and pictures, with demos.
+
+## Owner feedback, 2026-11-30 15:08 and 15:18 (overrides anything above that conflicts)
+- Sections should be interactive and carry an idea, not only content.
+- App, website and system demos must look like production-ready work by a UI/UX designer: realistic invented names,
+  real design, animation, clear flows. No "example / sample / مثال / تجريبي" wording or badges on them.
+- They are shown as our own designs. Never present them as client or delivered work, and give them no user numbers,
+  ratings, testimonials or store links. Real projects use real pictures and facts from the owner.

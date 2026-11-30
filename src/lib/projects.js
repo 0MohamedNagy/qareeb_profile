@@ -27,7 +27,7 @@ export function onAccent(hex) {
 export function listProjects({ projects, projectsText }) {
   const used = new Set()
   return projects
-    .filter((project) => projectsText.showSamples !== false || !project.builtin)
+    .filter((project) => projectsText.showSamples !== false || !(project.builtin && project.concept))
     .filter((project) => project.ar?.title || project.en?.title)
     .map((project, index) => {
       let slug = slugify(project.slug) || slugify(project.en?.title) || slugify(project.id) || 'project'

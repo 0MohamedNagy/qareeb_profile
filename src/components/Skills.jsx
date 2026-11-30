@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useContent } from '../content/context.js'
 import { sectionNumber } from '../lib/sections.js'
 import { brandOf } from '../lib/brands.js'
@@ -25,19 +26,32 @@ function Tile({ item }) {
   )
 }
 
-function Group({ title, items }) {
+function Group({ title, items, uses, open, onOpen }) {
   const ref = useReveal()
+  const chosen = items.find((item) => item.name === open)
   return (
     <div className="skillset reveal" ref={ref}>
       {title && <h3>{title}<bdi dir="ltr" aria-hidden="true">{String(items.length).padStart(2, '0')}</bdi></h3>}
       <ul>
         {items.map((item, i) => (
           <li key={i} style={{ '--i': i }}>
-            <Tile item={item} />
-            <bdi dir="ltr">{item.name}</bdi>
+            {uses[item.name] ? (
+              <button type="button" aria-expanded={item.name === open} onClick={() => onOpen(item.name === open ? '' : item.name)}>
+                <Tile item={item} />
+                <bdi dir="ltr">{item.name}</bdi>
+              </button>
+            ) : (
+              <span>
+                <Tile item={item} />
+                <bdi dir="ltr">{item.name}</bdi>
+              </span>
+            )}
           </li>
         ))}
       </ul>
+      <p className="skillset__use" aria-live="polite">
+        {chosen && uses[chosen.name] && <span key={chosen.name}><strong><bdi dir="ltr">{chosen.name}</bdi></strong> {uses[chosen.name]}</span>}
+      </p>
     </div>
   )
 }
@@ -46,6 +60,7 @@ export default function Skills({ lang }) {
   const content = useContent()
   const { skills, skillsText } = content
   const t = skillsText[lang]
+  const [open, setOpen] = useState('')
   const sets = skills
     .map((set) => ({ group: set.group, items: set.items.map(skill).filter((item) => item.name) }))
     .filter((set) => set.items.length > 0)
@@ -60,7 +75,7 @@ export default function Skills({ lang }) {
           {t.lead && <p className="head__lead">{t.lead}</p>}
         </div>
         <div className="skillsets">
-          {sets.map((set, index) => <Group key={index} title={set.group[lang]} items={set.items} />)}
+          {sets.map((set, index) => <Group key={index} title={set.group[lang]} items={set.items} uses={t.uses ?? {}} open={open} onOpen={setOpen} />)}
         </div>
       </div>
     </section>

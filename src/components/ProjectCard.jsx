@@ -6,14 +6,11 @@ import Icon from './Icon.jsx'
 import Mockup from './Mockup.jsx'
 import Picture from './Picture.jsx'
 
-export function Concept({ project, lang }) {
-  const { projectsText } = useContent()
-  if (!project.concept) return null
-  return <span className="concept">{projectsText[lang].concept || (lang === 'ar' ? 'نموذج تصوّري' : 'Concept')}</span>
-}
-
 export default function ProjectCard({ project, lang, index = 0, level: Heading = 'h3' }) {
+  const { projectsText } = useContent()
   const ref = useReveal()
+  // A bundled project that is not one of our designs is an app the owner worked on.
+  const mine = project.builtin && !project.concept && projectsText[lang].mine
   const category = textOf(project, lang, 'category')
   const summary = textOf(project, lang, 'summary')
   return (
@@ -24,7 +21,7 @@ export default function ProjectCard({ project, lang, index = 0, level: Heading =
         </div>
         <div className="card__top">
           <span className="card__num" aria-hidden="true" dir="ltr">{project.number}</span>
-          <Concept project={project} lang={lang} />
+          {mine && <span className="card__mine"><Icon name="check" />{mine}</span>}
         </div>
         <div className="card__body">
           {category && <span className="card__chip"><Icon name={categoryIcon(project.en?.category, project.ar?.category)} />{category}</span>}

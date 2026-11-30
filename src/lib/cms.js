@@ -123,7 +123,7 @@ export const SECTION_KEYS = Object.keys(DEFAULTS).filter((key) => key !== 'proje
 const PROJECT_TEXT = { title: '', category: '', role: '', summary: '', features: [''] }
 const PROJECT_SHAPE = {
   ar: PROJECT_TEXT, en: PROJECT_TEXT, stack: [''], icon: '', cover: '', links: [{ label: '', url: '' }],
-  slug: '', concept: false, accent: '', demo: '', screens: [''],
+  slug: '', concept: false, accent: '', demo: '', screens: [''], embed: '',
 }
 
 // A skill is a plain name or { name, icon }.

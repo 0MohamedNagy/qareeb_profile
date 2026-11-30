@@ -98,7 +98,7 @@ test('loadContent merges saved content and asks only for published projects, ano
   assert.deepEqual(content.hero, portfolio.hero)
   assert.equal('unknown' in content, false)
   assert.deepEqual(content.projects, [{ id: ID, image: 'u', stack: [], icon: '', cover: '', links: [],
-    slug: '', concept: false, accent: '', demo: '', screens: [],
+    slug: '', concept: false, accent: '', demo: '', screens: [], embed: '',
     ar: { title: '', category: '', role: '', summary: '', features: [] },
     en: { title: 'P', category: '', role: '', summary: '', features: [] } }])
   const projects = m.calls.find((c) => c.path.startsWith('/rest/v1/projects'))
@@ -163,12 +163,16 @@ test('content saved before the new fields existed still loads', () => {
   assert.equal(content.contact.en.availability, '')
 })
 
-test('sample projects are labelled concepts with unique slugs and both languages', () => {
-  const slugs = portfolio.projects.map((p) => p.slug)
-  assert.equal(new Set(slugs).size, 6)
-  for (const project of portfolio.projects) {
+test('bundled projects: one real app, then our own designs, each complete in both languages', () => {
+  const [real, ...designs] = portfolio.projects
+  assert.equal(new Set(portfolio.projects.map((p) => p.slug)).size, portfolio.projects.length)
+  assert.deepEqual([real.slug, real.concept], ['amanx-executive', false])
+  assert.equal(designs.length, 6)
+  for (const project of designs) {
     assert.equal(project.concept, true)
     assert.deepEqual(project.links, [])
+  }
+  for (const project of portfolio.projects) {
     for (const lang of ['ar', 'en']) assert.ok(project[lang].title && project[lang].summary && project[lang].features.length)
   }
 })

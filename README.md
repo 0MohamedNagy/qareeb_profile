@@ -25,9 +25,11 @@ The home page order is: hero, about, projects, education, experience, skills, co
 **Placeholders to replace:** the three `education` items are examples, not facts. They carry
 `example: true`, which shows a "مثال / Example" badge.
 
-`projects` holds six **sample concept apps**: invented names and sample data, each labelled
-"نموذج تصوّري / Concept". They show until a project is published from the dashboard, or can be
-hidden (`projectsText.showSamples`).
+`projects` holds one real app the owner designed and built (AmanX Executive, with screenshots and a live demo)
+and six interactive designs of our own with invented names (`concept: true`; the section says they are our
+designs, not client work). Bundled projects show until one is published from the dashboard; the designs can be
+hidden (`projectsText.showSamples`). A live demo runs only from an origin listed in `src/lib/embed.js` and in
+the `frame-src` rule of `vercel.json`.
 
 Components read content only through `useContent()` (`src/content/context.js`). Its default is
 `portfolio.js`; to supply other data, wrap `<App />` in `<ContentContext value={...}>` with the same
