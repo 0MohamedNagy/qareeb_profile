@@ -6,17 +6,33 @@ import ContactDock from './components/ContactDock.jsx'
 import PointerEffects from './components/PointerEffects.jsx'
 import { useContent } from './content/context.js'
 import { useLanguage, useTheme } from './lib/prefs.js'
-import { listProjects, textOf } from './lib/projects.js'
+import { listProjects } from './lib/projects.js'
 import { useRouter } from './lib/router.js'
 import { useSmoothScroll } from './lib/smooth.js'
 import CaseStudy from './pages/CaseStudy.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ProjectsPage from './pages/ProjectsPage.jsx'
+import { pageMeta } from '../scripts/meta.js'
+
+/** Sets one attribute of a head tag, adding the tag when this page's HTML lacks it. Empty removes it. */
+function headTag(selector, create, attribute, value) {
+  let tag = document.head.querySelector(selector)
+  if (!value) return tag?.remove()
+  if (!tag) {
+    tag = document.createElement(create[0])
+    tag.setAttribute(create[1], create[2])
+    document.head.appendChild(tag)
+  }
+  tag.setAttribute(attribute, value)
+}
+
+const metaTag = (attribute, key, value) =>
+  headTag(`meta[${attribute}="${key}"]`, ['meta', attribute, key], 'content', value)
 
 export default function App({ ready = true }) {
   const content = useContent()
-  const { hero, profile, projectsText, ui } = content
+  const { profile, ui } = content
   const [lang, toggleLang] = useLanguage()
   const [theme, toggleTheme] = useTheme()
   useSmoothScroll()
@@ -25,19 +41,25 @@ export default function App({ ready = true }) {
   const project = route.name === 'project' ? list.find((item) => item.slug === route.slug) : null
   const home = route.name === 'home'
 
-  const name = profile.name[lang]
-  let title = `${name} | ${profile.title[lang]}`
-  let description = hero[lang].lead
-  if (route.name === 'projects') title = `${projectsText[lang].allTitle} | ${name}`
-  else if (project) {
-    title = `${textOf(project, lang, 'title')} | ${name}`
-    description = textOf(project, lang, 'summary') || description
-  } else if (!home && ready) title = `${ui[lang].notFound} | ${name}`
+  const meta = pageMeta(content, lang, route.name === 'project' && !project ? 'notFound' : route.name, project)
+  // While saved content is still loading, the address may belong to a project that is on its way.
+  const missing = !home && route.name !== 'projects' && !project && ready
+  const title = missing ? `${ui[lang].notFound} | ${profile.name[lang]}` : meta.title
+  const waiting = route.name === 'project' && !project && !ready
+  const { description, url, image, imageAlt } = meta
 
   useEffect(() => {
     document.title = title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
-  }, [title, description])
+    metaTag('name', 'description', description)
+    // Leave the tags that came with the page until the project is known.
+    if (waiting) return
+    headTag('link[rel="canonical"]', ['link', 'rel', 'canonical'], 'href', url)
+    metaTag('property', 'og:title', title)
+    metaTag('property', 'og:description', description)
+    metaTag('property', 'og:url', url)
+    metaTag('property', 'og:image', image)
+    metaTag('property', 'og:image:alt', imageAlt)
+  }, [title, description, url, image, imageAlt, waiting])
 
   // Text lengths changed: let the scroll effects measure again.
   useEffect(() => {

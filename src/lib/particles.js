@@ -1,9 +1,19 @@
-import { frameGap } from './idle.js'
 
 // Slow points of light behind the first screen. Near the mouse they link to it and to each other.
 // Colours come from the --wire and --spark custom properties of the canvas.
 const NEAR = 170
 const LINK = 110
+
+const weak = () => navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4 || Boolean(navigator.connection?.saveData)
+
+/**
+ * What a decorative canvas may cost: its sharpness, and the gap between frames while nothing but its
+ * own slow drift moves it (about 30 a second, 24 on a modest device).
+ */
+export function budget() {
+  const low = weak()
+  return { ratio: Math.min(window.devicePixelRatio || 1, low ? 1.25 : 1.5), gap: low ? 40 : 31 }
+}
 
 /** Returns a cleanup. With `still`, one frame is drawn and redrawn only on resize or theme change. */
 export function mountParticles(canvas, still) {
@@ -16,7 +26,8 @@ export function mountParticles(canvas, still) {
   let visible = true
   let last = 0
   let dots = []
-  const gap = frameGap()
+  const { ratio, gap: calm } = budget()
+  const coarse = window.matchMedia('(pointer: coarse)').matches
   let colors = ['#2442d6', '#ffb224']
   const mouse = { x: -1e4, y: -1e4 }
 
@@ -32,6 +43,8 @@ export function mountParticles(canvas, still) {
     c.lineWidth = 1
     c.strokeStyle = colors[0]
     const close = []
+    // Dots away from the mouse share one path per colour.
+    const resting = [new Path2D(), new Path2D()]
     for (const dot of dots) {
       dot.x = (dot.x + dot.vx * step + width) % width
       dot.y = (dot.y + dot.vy * step + height) % height
@@ -40,12 +53,23 @@ export function mountParticles(canvas, still) {
         line(dot, mouse, (1 - far / NEAR) * 0.55)
         close.push(dot)
       }
-      c.fillStyle = colors[dot.warm ? 1 : 0]
-      c.globalAlpha = far < NEAR ? 0.95 : 0.4
-      c.beginPath()
-      c.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2)
-      c.fill()
+      if (far < NEAR) {
+        c.fillStyle = colors[dot.warm ? 1 : 0]
+        c.globalAlpha = 0.95
+        c.beginPath()
+        c.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2)
+        c.fill()
+      } else {
+        const path = resting[dot.warm ? 1 : 0]
+        path.moveTo(dot.x + dot.r, dot.y)
+        path.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2)
+      }
     }
+    c.globalAlpha = 0.4
+    resting.forEach((path, i) => {
+      c.fillStyle = colors[i]
+      c.fill(path)
+    })
     close.forEach((a, i) => close.slice(i + 1).forEach((b) => {
       const gap = Math.hypot(a.x - b.x, a.y - b.y)
       if (gap < LINK) line(a, b, (1 - gap / LINK) * 0.4)
@@ -55,7 +79,8 @@ export function mountParticles(canvas, still) {
 
   const tick = (time) => {
     frame = requestAnimationFrame(tick)
-    if (time - last < gap) return
+    // Every frame only while the mouse is steering.
+    if (time - last < (mouse.x > -1e4 && !coarse ? 0 : calm)) return
     // Speed is per second, so it is the same on every screen refresh rate.
     if (host.dataset.paused !== 'true') draw(Math.min((time - last) / 1000, 0.05))
     last = time
@@ -74,10 +99,11 @@ export function mountParticles(canvas, still) {
   const size = () => {
     width = canvas.clientWidth || 1
     height = canvas.clientHeight || 1
-    const ratio = Math.min(window.devicePixelRatio || 1, 2)
-    canvas.width = Math.round(width * ratio)
-    canvas.height = Math.round(height * ratio)
-    c.setTransform(ratio, 0, 0, ratio, 0, 0)
+    // The largest canvas on the page: on big screens its faint dots need no extra sharpness.
+    const sharp = Math.min(ratio, Math.max(1, Math.sqrt(1.6e6 / (width * height))))
+    canvas.width = Math.round(width * sharp)
+    canvas.height = Math.round(height * sharp)
+    c.setTransform(sharp, 0, 0, sharp, 0, 0)
     const count = Math.min(90, Math.round((width * height) / 15000))
     dots = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,

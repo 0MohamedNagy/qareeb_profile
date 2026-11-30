@@ -1,6 +1,6 @@
 // A wireframe icosahedron around a counter-turning octahedron, with three orbit rings, drawn on a
 // 2D canvas. Colours come from the --wire and --spark custom properties of the canvas.
-import { frameGap } from './idle.js'
+import { budget } from './particles.js'
 import { FINE } from './pointer.js'
 import { everyFrame } from './ticker.js'
 
@@ -49,15 +49,16 @@ export function mountPolyhedron(canvas, still) {
   let clock = 0
   let last = 0
 
-  const draw = (time) => {
+  const draw = (time, steps = 1) => {
     // The clock stands still while the section is paused.
     const paused = host?.dataset.paused === 'true'
     if (!paused && last) clock += Math.min(time - last, 50)
     last = time
     if (paused) Object.assign(aim, eased)
     const t = clock / 1000
-    eased.x += (aim.x - eased.x) * 0.05
-    eased.y += (aim.y - eased.y) * 0.05
+    const ease = 1 - 0.95 ** steps
+    eased.x += (aim.x - eased.x) * ease
+    eased.y += (aim.y - eased.y) * ease
     const scroll = still ? 0 : window.scrollY / (window.innerHeight || 1)
     const ax = 0.35 + t * 0.07 + eased.y * 0.9 + scroll * 0.9
     const ay = t * 0.13 + eased.x * 1.25 + scroll * 0.6
@@ -101,23 +102,46 @@ export function mountPolyhedron(canvas, still) {
         return project([x * Math.cos(lean) - y * Math.sin(lean), x * Math.sin(lean) + y * Math.cos(lean), z])
       }
       c.lineWidth = 1
+      // Segments of nearly the same strength are stroked together: a dozen strokes a ring, not 96.
+      const shades = new Map()
       for (let i = 0, from = at(0); i < 96; i += 1) {
         const to = at(((i + 1) / 96) * Math.PI * 2)
-        line(from, to, colors[0], 0.1 + (to[2] + 2) * 0.06)
+        const shade = Math.round((0.1 + (to[2] + 2) * 0.06) * 50)
+        if (!shades.has(shade)) shades.set(shade, new Path2D())
+        const path = shades.get(shade)
+        path.moveTo(from[0], from[1])
+        path.lineTo(to[0], to[1])
         from = to
+      }
+      c.strokeStyle = colors[0]
+      for (const [shade, path] of shades) {
+        c.globalAlpha = shade / 50
+        c.stroke(path)
       }
       dot(at(t * ring.speed + ring.radius * 4), 4.5, colors[1])
     }
     c.globalAlpha = 1
   }
 
-  // About 30 frames a second on touch screens.
-  const gap = frameGap()
+  // The slow turn needs few frames; following the mouse or the scroll gets every frame.
+  const { ratio, gap } = budget()
+  const coarse = window.matchMedia('(pointer: coarse)').matches
   let drawn = -Infinity
+  let scrolledTo = -1
+  let idle = false
   const tick = (time) => {
-    if (time - drawn < gap) return
+    const paused = host?.dataset.paused === 'true'
+    const y = window.scrollY
+    const steering = !coarse && (y !== scrolledTo || Math.abs(aim.x - eased.x) + Math.abs(aim.y - eased.y) > 0.01)
+    // Paused with nothing left to move: the picture on screen is already right.
+    if (paused && idle && y === scrolledTo) return
+    if (time - drawn < (steering && !paused ? 0 : gap)) return
+    // The easing is per frame, so a long gap takes the steps it skipped.
+    const steps = drawn > 0 ? Math.min(Math.round((time - drawn) / 16.7), 4) : 1
     drawn = time
-    draw(time)
+    scrolledTo = y
+    idle = paused
+    draw(time, steps)
   }
   let stop = null
   const run = () => {
@@ -131,15 +155,16 @@ export function mountPolyhedron(canvas, still) {
   const paint = () => {
     const style = getComputedStyle(canvas)
     colors = [style.getPropertyValue('--wire').trim() || colors[0], style.getPropertyValue('--spark').trim() || colors[1]]
+    idle = false
     if (still) draw(0)
   }
   const size = () => {
     width = canvas.clientWidth
     height = canvas.clientHeight
-    const ratio = Math.min(window.devicePixelRatio || 1, 2)
     canvas.width = Math.round(width * ratio)
     canvas.height = Math.round(height * ratio)
     c.setTransform(ratio, 0, 0, ratio, 0, 0)
+    idle = false
     if (still) draw(0)
   }
   const move = (event) => {

@@ -2,6 +2,7 @@
 // network that reacts to the mouse, floating wireframe solids, and slow orbits. Colours come
 // from the section's --accent. Fewer pieces and half the frames on small or touch screens.
 import { FINE } from './pointer.js'
+import { budget } from './particles.js'
 import { everyFrame } from './ticker.js'
 
 const TAU = Math.PI * 2
@@ -162,6 +163,7 @@ export function mountBackdrop(canvas, variant, still) {
   let visible = false
   let stop = null
   let last = -Infinity
+  const { gap } = budget()
   let mouse = null
 
   const light = () => width < 640 || !fine.matches
@@ -187,7 +189,7 @@ export function mountBackdrop(canvas, variant, still) {
     scrolled = performance.now()
   }
   const job = (time) => {
-    if (time - last < 32 || performance.now() - scrolled < 120) return true
+    if (time - last < gap || performance.now() - scrolled < 120) return true
     last = time
     draw(time / 1000)
     return true
