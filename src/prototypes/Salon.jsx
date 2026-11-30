@@ -23,7 +23,7 @@ export default function Salon({ lang, accent, name }) {
   const money = (value) => `${value} ${t('ج.م', 'EGP')}`
   const label = (list, id) => list.find(([key]) => key === id)[1]
   const summary = nav.detail === 'summary'
-  const titles = { services: t('الخدمات', 'Services'), book: t('اختار الميعاد', 'Pick a time'), mine: t('حجوزاتي', 'My bookings') }
+  const titles = { services: t('الخدمات', 'Services'), book: t('اختر الموعد', 'Pick a time'), mine: t('حجوزاتي', 'My bookings') }
 
   const confirm = () => {
     setBookings((old) => [...old, { id: `${Date.now()}`, service: picked.name, when: `${label(days, day)} · ${time}`, who: label(people, who) }])
@@ -36,7 +36,7 @@ export default function Salon({ lang, accent, name }) {
       subtitle={t('صالون تجريبي', 'Sample salon')}
       tabs={[
         { id: 'services', icon: 'cut', label: t('الخدمات', 'Services') },
-        { id: 'book', icon: 'calendar', label: t('الميعاد', 'Time') },
+        { id: 'book', icon: 'calendar', label: t('الموعد', 'Time') },
         { id: 'mine', icon: 'user', label: t('حجوزاتي', 'Bookings'), badge: bookings.length },
       ]}>
       {nav.tab === 'services' && (
@@ -46,7 +46,7 @@ export default function Salon({ lang, accent, name }) {
               end={<Tag tone={service === item.id ? undefined : 'quiet'}>{money(item.price)}</Tag>}
               onClick={() => { setService(item.id); nav.go('book') }} />
           ))}
-          <p className="px-note">{t('اضغط على خدمة عشان تختار الميعاد.', 'Tap a service to choose a time.')}</p>
+          <p className="px-note">{t('اضغط على خدمة لاختيار الموعد.', 'Tap a service to choose a time.')}</p>
         </>
       )}
       {nav.tab === 'book' && !summary && (
@@ -86,7 +86,7 @@ export default function Salon({ lang, accent, name }) {
           </Card>
         ))
       ) : (
-        <Done title={t('مفيش حجوزات', 'No bookings yet')}>
+        <Done title={t('لا توجد حجوزات', 'No bookings yet')}>
           <Button ghost onClick={() => nav.go('services')}>{t('احجز خدمة', 'Book a service')}</Button>
         </Done>
       ))}

@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react'
 import { useContent } from '../content/context.js'
+import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
 import { useReveal } from '../lib/motion.js'
 import { shortUrl, webUrl } from '../lib/url.js'
@@ -42,7 +43,8 @@ function Way({ lang, title, href, shown, value, main }) {
 }
 
 export default function Contact({ lang }) {
-  const { contact, profile } = useContent()
+  const content = useContent()
+  const { contact, profile } = content
   const t = contact[lang]
   const title = useReveal()
   const ways = useReveal()
@@ -51,7 +53,7 @@ export default function Contact({ lang }) {
     <section className="section contact tone-a" id="contact" aria-labelledby="contact-title">
       <div className="wrap fit">
         <div className="reveal" ref={title}>
-          <Eyebrow number="07">{t.label}</Eyebrow>
+          <Eyebrow number={sectionNumber(content, 'contact')}>{t.label}</Eyebrow>
           <h2 id="contact-title" style={fit(t.title, t.accent)}>
             {t.title} <span>{t.accent}</span>
           </h2>

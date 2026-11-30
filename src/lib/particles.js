@@ -1,3 +1,5 @@
+import { frameGap } from './idle.js'
+
 // Slow points of light behind the first screen. Near the mouse they link to it and to each other.
 // Colours come from the --wire and --spark custom properties of the canvas.
 const NEAR = 170
@@ -14,6 +16,7 @@ export function mountParticles(canvas, still) {
   let visible = true
   let last = 0
   let dots = []
+  const gap = frameGap()
   let colors = ['#2442d6', '#ffb224']
   const mouse = { x: -1e4, y: -1e4 }
 
@@ -51,11 +54,11 @@ export function mountParticles(canvas, still) {
   }
 
   const tick = (time) => {
-    const paused = host.dataset.paused === 'true'
-    // Speed is per second, so it is the same on every screen refresh rate.
-    if (!paused) draw(Math.min((time - last) / 1000, 0.05))
-    last = time
     frame = requestAnimationFrame(tick)
+    if (time - last < gap) return
+    // Speed is per second, so it is the same on every screen refresh rate.
+    if (host.dataset.paused !== 'true') draw(Math.min((time - last) / 1000, 0.05))
+    last = time
   }
   const run = () => {
     cancelAnimationFrame(frame)

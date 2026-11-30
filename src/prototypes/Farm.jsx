@@ -42,7 +42,7 @@ export default function Farm({ lang, accent, name }) {
               <button key={plot.id} type="button" data-dry={thirsty(plot)} onClick={() => nav.open(plot.id)}>
                 <b>{plot.crop}</b>
                 <small>{t('قطعة', 'Plot')} {plot.id} · {plot.area} {t('فدان', 'ac')}</small>
-                <span>{thirsty(plot) ? t('محتاجة ري', 'Needs water') : t('تمام', 'Fine')}</span>
+                <span>{thirsty(plot) ? t('تحتاج ريًّا', 'Needs water') : t('جيدة', 'Fine')}</span>
               </button>
             ))}
           </div>
@@ -52,13 +52,13 @@ export default function Farm({ lang, accent, name }) {
       {opened && (
         <>
           <Card tone="solid">
-            <Tag>{thirsty(opened) ? t('محتاجة ري', 'Needs water') : t('تمام', 'Fine')}</Tag>
+            <Tag>{thirsty(opened) ? t('تحتاج ريًّا', 'Needs water') : t('جيدة', 'Fine')}</Tag>
             <p className="px-big">{opened.crop}</p>
             <p>{opened.area} {t('فدان', 'acres')}</p>
           </Card>
           <Row title={t('مدة الري (دقيقة)', 'Minutes')} end={<Stepper label={t('المدة', 'Duration')} value={minutes} min={10} max={90} step={5} onChange={setMinutes} />} />
           <Button onClick={irrigate}>{t('سجّل الرية', 'Log irrigation')}</Button>
-          {watered.some((w) => w.plot === opened.id) && <p className="px-note" role="status">{t('اتسجّلت على الجهاز', 'Saved on this phone')}</p>}
+          {watered.some((w) => w.plot === opened.id) && <p className="px-note" role="status">{t('حُفظت على الجهاز', 'Saved on this phone')}</p>}
         </>
       )}
       {nav.tab === 'tasks' && (
@@ -76,9 +76,9 @@ export default function Farm({ lang, accent, name }) {
         <>
           <Card tone={pending ? 'warn' : undefined}>
             <p className="px-split">
-              <b>{pending ? t(`${pending} في انتظار المزامنة`, `${pending} waiting to sync`) : t('كل حاجة متزامنة', 'Everything is synced')}</b>
+              <b>{pending ? t(`${pending} في انتظار المزامنة`, `${pending} waiting to sync`) : t('كل البيانات متزامنة', 'Everything is synced')}</b>
             </p>
-            {pending > 0 && <Button onClick={() => setPending(0)}>{t('زامن دلوقتي', 'Sync now')}</Button>}
+            {pending > 0 && <Button onClick={() => setPending(0)}>{t('زامن الآن', 'Sync now')}</Button>}
           </Card>
           <Head>{t('الأحدث', 'Latest')}</Head>
           {watered.map((entry, i) => (

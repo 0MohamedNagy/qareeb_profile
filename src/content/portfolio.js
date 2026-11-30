@@ -9,38 +9,45 @@ export const profile = {
   email: '',
   linkedin: '',
   photo: '/portrait.webp',
+  // The small round face in the header and footer.
+  avatar: '/avatar.webp',
 }
 
 export const ui = {
-  ar: { nav: { about: 'عنّي', work: 'المشاريع', education: 'التعليم', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'للأعلى', scroll: 'مرّر لأسفل', skip: 'تخطّى للمحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'الصفحة دي مش موجودة.', loading: 'بنحمّل…' },
+  ar: { nav: { about: 'عنّي', work: 'المشاريع', education: 'التعليم', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'العودة للأعلى', scroll: 'مرّر للأسفل', skip: 'انتقل إلى المحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'هذه الصفحة غير موجودة.', loading: 'جارٍ التحميل…' },
   en: { nav: { about: 'About', work: 'Work', education: 'Education', experience: 'Experience', skills: 'Skills', contact: 'Contact' }, langSwitch: 'العربية', theme: 'Toggle theme', menu: 'Menu', top: 'Back to top', scroll: 'Scroll', skip: 'Skip to content', pause: 'Pause motion', play: 'Play motion', home: 'Home', notFound: 'This page does not exist.', loading: 'Loading…' },
 }
 
 export const hero = {
-  ar: { eyebrow: 'مطوّر تطبيقات موبايل', headline: 'أبني تطبيقات تخدم البيزنس قبل ما تبان حلوة.', lead: 'أنا محمد ناجي، مطوّر Flutter أول وقائد فريق الموبايل في AmanX. أحوّل المتطلبات إلى تطبيق واضح، منظّم، وسهل يكبر.', primary: 'شوف المشاريع', secondary: 'كلّمني' },
-  en: { eyebrow: 'Mobile app developer', headline: 'Apps that serve the business first, and look sharp doing it.', lead: "I'm Mohamed Nagy, a Senior Flutter Developer and Mobile Team Lead at AmanX. I turn requirements into apps that are clear, well structured and ready to grow.", primary: 'See my work', secondary: 'Get in touch' },
+  ar: { eyebrow: 'مطوّر Flutter أول · قائد فريق موبايل', headline: 'من المتطلبات إلى تطبيق على iOS وAndroid.', lead: 'أقود فريق الموبايل في AmanX، وأبني تطبيقات Flutter واضحة ومنظّمة وقابلة للنمو، تخدم أهداف العمل قبل أي شيء.', primary: 'جرّب نماذج التطبيقات', secondary: 'تواصل معي' },
+  en: { eyebrow: 'Senior Flutter Developer · Mobile Team Lead', headline: 'From requirements to an app on iOS and Android.', lead: 'I lead the mobile team at AmanX and build Flutter apps that are clear, well structured and ready to grow, with the business goal first.', primary: 'Try the app concepts', secondary: 'Contact me' },
 }
 
 export const stats = [
-  { value: '4+', ar: 'سنوات في تطبيقات الموبايل', en: 'years building mobile apps' },
-  { value: 'AR · EN', ar: 'بالعربية والإنجليزية', en: 'Arabic and English' },
-  { value: 'iOS · Android', ar: 'تطبيقات بـ Flutter', en: 'apps with Flutter' },
+  { value: '4+', ar: 'سنوات خبرة في الموبايل', en: 'years building mobile apps' },
+  { value: 'iOS · Android', ar: 'من قاعدة كود واحدة', en: 'from one codebase' },
+  { value: 'Team Lead', ar: 'لفريق الموبايل في AmanX', en: 'mobile team at AmanX' },
 ]
 
 export const about = {
   ar: {
     label: 'عنّي',
-    title: ['أفهم.', 'أصمّم.', 'أسلّم.'],
+    title: ['أفهم.', 'أصمّم.', 'أُنجز.'],
     body: [
-      'الكود عندي وسيلة. قبل أول شاشة بسأل: مين هيستخدمها؟ وإيه القرار اللي المفروض تسهّله؟',
-      'في AmanX أنا مسؤول عن تطبيق الموبايل بشكل كامل، وبقود فريق الموبايل.',
-      'بحب التطبيق اللي كوده منظّم وسهل يتفهم، عشان أي ميزة جديدة تدخل من غير ما تكسر اللي قبلها.',
+      'الكود عندي وسيلة لا غاية. قبل أول شاشة أسأل: من سيستخدمها؟ وأي قرار يجب أن تسهّله؟',
+      'في AmanX أتولى مسؤولية تطبيق الموبايل بالكامل، وأقود فريق الموبايل.',
+      'أهتم بأن يكون الكود منظّمًا وسهل الفهم، حتى تُضاف كل ميزة جديدة دون أن تُربك ما قبلها.',
     ],
-    points: [{ title: 'قيادة تقنية', text: 'مسؤولية عن تطبيق الموبايل وقيادة فريقه.' }, { title: 'فهم البيزنس', text: 'قرارات تقنية مبنية على احتياج المستخدم وصاحب المشروع.' }],
+    points: [
+      { title: 'قيادة تقنية', text: 'مسؤولية كاملة عن تطبيق الموبايل، وقيادة الفريق الذي يبنيه.' },
+      { title: 'فهم طبيعة العمل', text: 'قرارات تقنية تنطلق من احتياج المستخدم وصاحب المشروع.' },
+      { title: 'منصتان بجهد واحد', text: 'تطبيق Flutter يعمل على iOS وAndroid من قاعدة كود واحدة.' },
+      { title: 'بنية تتحمّل النمو', text: 'Clean Architecture وإدارة حالة منظّمة، لتضاف الميزات بثقة.' },
+    ],
     facts: [
-      { value: '4+', label: 'سنوات في تطبيقات الموبايل' },
-      { value: '2', label: 'محطتين: AmanX وقبلها Wazin' },
-      { value: '2', label: 'منصتين بـ Flutter: iOS و Android' },
+      { value: '4+', label: 'سنوات في تطوير تطبيقات الموبايل' },
+      { value: '2', label: 'محطتان مهنيتان: AmanX وقبلها Wazin' },
+      { value: '6', label: 'نماذج تطبيقات تصوّرية يمكنك تجربتها' },
     ],
   },
   en: {
@@ -51,39 +58,32 @@ export const about = {
       'At AmanX I am responsible for the mobile application as a whole and lead the mobile team.',
       'I like an app whose code is organised and easy to follow, so a new feature can land without breaking the ones before it.',
     ],
-    points: [{ title: 'Technical leadership', text: 'Responsible for the mobile app and leading its team.' }, { title: 'Business sense', text: 'Technical decisions driven by what users and owners need.' }],
+    points: [
+      { title: 'Technical leadership', text: 'Responsible for the mobile app and leading its team.' },
+      { title: 'Business sense', text: 'Technical decisions driven by what users and owners need.' },
+      { title: 'Two platforms, one effort', text: 'A Flutter app for iOS and Android from a single codebase.' },
+      { title: 'Built to grow', text: 'Clean Architecture and orderly state, so features land with confidence.' },
+    ],
     facts: [
       { value: '4+', label: 'years building mobile apps' },
-      { value: '2', label: 'companies: AmanX, and Wazin before it' },
-      { value: '2', label: 'platforms with Flutter: iOS and Android' },
+      { value: '2', label: 'career stops: AmanX, and Wazin before it' },
+      { value: '6', label: 'app concepts you can try right here' },
     ],
   },
 }
 
-// PLACEHOLDERS, not facts: the owner has not given his education yet. Items with `example: true`
-// carry a visible "مثال / Example" badge. Replace them from the dashboard, or empty the list to
-// hide the section.
-const sampleStudy = (ar, en) => ({ example: true, ar, en })
-export const education = [
-  sampleStudy(
-    { degree: 'مثال: الدرجة الجامعية', school: 'مثال: اسم الجامعة والكلية', years: 'سنة البداية – سنة التخرج', note: 'سطر عن التخصص أو مشروع التخرج.' },
-    { degree: 'Example: university degree', school: 'Example: university and faculty', years: 'Start year – graduation year', note: 'A line about the major or the graduation project.' }),
-  sampleStudy(
-    { degree: 'مثال: برنامج تدريبي', school: 'مثال: جهة التدريب', years: 'سنة الإتمام', note: 'أهم اللي اتعلمته في البرنامج.' },
-    { degree: 'Example: training programme', school: 'Example: training provider', years: 'Year completed', note: 'What the programme covered.' }),
-  sampleStudy(
-    { degree: 'مثال: شهادة أو دورة', school: 'مثال: الجهة المانحة', years: 'سنة الحصول عليها', note: 'ليه الشهادة دي مهمة لشغلك.' },
-    { degree: 'Example: certificate or course', school: 'Example: issuing body', years: 'Year awarded', note: 'Why this certificate matters to the work.' }),
-]
+// Empty until the owner gives his education: an empty list hides the section. Add items from the
+// dashboard (/admin) as { example: false, ar: { degree, school, years, note }, en: { ... } }.
+export const education = []
 
 export const educationText = {
-  ar: { label: 'التعليم', title: 'اتعلمت فين', lead: 'الدراسة والتدريب اللي وراهم الشغل.', example: 'مثال' },
+  ar: { label: 'التعليم', title: 'مسيرة التعلّم', lead: 'الدراسة والتدريب وراء الخبرة العملية.', example: 'مثال' },
   en: { label: 'Education', title: 'Where I learned', lead: 'The study and training behind the work.', example: 'Example' },
 }
 
 export const experience = [
   { company: 'AmanX', current: true, url: 'https://amanx.sa', logo: '',
-    ar: { type: 'قيادة وتطوير', role: 'مطوّر Flutter أول · قائد فريق الموبايل', about: 'منصة سعودية لإدارة شركات الحراسة الأمنية.', points: ['مسؤول عن تطبيق الموبايل في المشروع بشكل عام', 'قيادة فريق الموبايل'] },
+    ar: { type: 'قيادة وتطوير', role: 'مطوّر Flutter أول · قائد فريق الموبايل', about: 'منصة سعودية لإدارة شركات الحراسة الأمنية.', points: ['المسؤولية الكاملة عن تطبيق الموبايل في المشروع', 'قيادة فريق الموبايل'] },
     en: { type: 'Lead and build', role: 'Senior Flutter Developer · Mobile Team Lead', about: 'A Saudi platform for managing security guard companies.', points: ['Responsible for the project’s mobile application as a whole', 'Leading the mobile team'] } },
   { company: 'Wazin · وازن', current: false, url: '', logo: '', ar: { type: 'تطوير', role: 'تطوير تطبيقات الموبايل', about: '', points: [] }, en: { type: 'Development', role: 'Mobile development', about: '', points: [] } },
 ]
@@ -99,7 +99,7 @@ const role = { ar: 'تصوّر لتطبيق موبايل', en: 'Mobile app conce
 
 export const projects = [
   sample('guard', '#2442d6', flutter('BLoC', 'Google Maps', 'Push notifications'),
-    { title: 'نوبتي', category: 'العمليات الميدانية', role: role.ar, summary: 'تصوّر لتطبيق أفراد الأمن: نوبة اليوم، تسجيل الحضور، جولة نقاط المرور، وبلاغ سريع للمشرف.', features: ['نوبة اليوم وموقعها في أول شاشة', 'تسجيل حضور وانصراف بضغطة واحدة', 'جولة نقاط مرور بتتعلّم واحدة واحدة', 'بلاغ بنوع ودرجة أهمية'] },
+    { title: 'نوبتي', category: 'العمليات الميدانية', role: role.ar, summary: 'تصوّر لتطبيق أفراد الأمن: نوبة اليوم، تسجيل الحضور، جولة نقاط المرور، وبلاغ سريع للمشرف.', features: ['نوبة اليوم وموقعها في أول شاشة', 'تسجيل حضور وانصراف بضغطة واحدة', 'جولة مرور تُسجَّل نقاطها واحدة تلو الأخرى', 'بلاغ بنوع ودرجة أهمية'] },
     { title: 'Nobty', category: 'Field operations', role: role.en, summary: 'A concept for security guards: today’s shift, check-in, a patrol round of checkpoints and a quick report to the supervisor.', features: ['Today’s shift and site on the first screen', 'Check in and out with one tap', 'A patrol round ticked off point by point', 'Reports with a type and a priority'] }),
   sample('wholesale', '#0f6b57', flutter('Riverpod', 'REST API', 'Hive'),
     { title: 'جملة', category: 'تجارة بالجملة', role: role.ar, summary: 'تصوّر لتطبيق طلبات بين تاجر الجملة والمحلات: كتالوج بالكرتونة، سلة، ومتابعة الطلب.', features: ['كتالوج بأقسام وسعر للكرتونة', 'تعديل الكمية من القائمة مباشرة', 'سلة بإجمالي محدّث لحظيًا', 'متابعة حالة الطلب خطوة بخطوة'] },
@@ -108,13 +108,13 @@ export const projects = [
     { title: 'مِرسال', category: 'الشحن والتوصيل', role: role.ar, summary: 'تصوّر لتطبيق مندوب التوصيل: خط السير، تفاصيل الشحنة، وتأكيد التسليم.', features: ['شحنات اليوم مرتبة على خط السير', 'تفاصيل العنوان والتحصيل في شاشة واحدة', 'تأكيد التسليم برمز من المستلم', 'ملخص اليوم من المسلَّم والمتبقي'] },
     { title: 'Mersal', category: 'Delivery and shipping', role: role.en, summary: 'A concept for a courier: the route, shipment details and delivery confirmation.', features: ['Today’s shipments ordered along the route', 'Address and cash to collect on one screen', 'Delivery confirmed with the recipient’s code', 'A day summary of delivered and remaining'] }),
   sample('clinic', '#0b6a86', flutter('BLoC', 'REST API', 'Local notifications'),
-    { title: 'متابعة', category: 'صحة', role: role.ar, summary: 'تصوّر لتطبيق متابعة المريض مع العيادة: الموعد الجاي، أدوية اليوم، وسجل القياسات.', features: ['الموعد الجاي وتعليماته', 'أدوية اليوم بعلامة لكل جرعة', 'تسجيل قياس جديد ورسم بسيط للتغيّر', 'أسئلة تتكتب للدكتور قبل الزيارة'] },
+    { title: 'متابعة', category: 'صحة', role: role.ar, summary: 'تصوّر لتطبيق متابعة المريض مع العيادة: الموعد الجاي، أدوية اليوم، وسجل القياسات.', features: ['الموعد الجاي وتعليماته', 'أدوية اليوم بعلامة لكل جرعة', 'تسجيل قياس جديد ورسم بسيط للتغيّر', 'تدوين أسئلة للطبيب قبل الزيارة'] },
     { title: 'Motabaa', category: 'Health', role: role.en, summary: 'A concept for following up with a clinic: the next visit, today’s medicines and a log of readings.', features: ['The next visit and its instructions', 'Today’s medicines, one tick per dose', 'Add a reading and see the change', 'Note questions for the doctor before the visit'] }),
   sample('salon', '#8a2f6b', flutter('Provider', 'Firebase', 'Push notifications'),
     { title: 'ميعادك', category: 'حجوزات', role: role.ar, summary: 'تصوّر لتطبيق حجز صالون: اختيار الخدمة والمختص والوقت، وإدارة الحجز.', features: ['خدمات بمدة وسعر واضحين', 'اختيار المختص واليوم والساعة', 'ملخص قبل تأكيد الحجز', 'إلغاء أو تعديل من شاشة حجوزاتي'] },
     { title: 'Miaadak', category: 'Booking', role: role.en, summary: 'A concept for salon booking: pick a service, a specialist and a time, then manage the booking.', features: ['Services with clear duration and price', 'Choose specialist, day and hour', 'A summary before confirming', 'Cancel or change from My bookings'] }),
   sample('farm', '#4a6b16', flutter('Clean Architecture', 'SQLite', 'Offline sync'),
-    { title: 'غيط', category: 'زراعة', role: role.ar, summary: 'تصوّر لتطبيق إدارة مزرعة: القطع، مهام اليوم، وسجل الري والحصاد.', features: ['حالة كل قطعة أرض في نظرة', 'مهام اليوم للعمال بعلامة إنجاز', 'تسجيل رية جديدة بالمدة', 'يشتغل من غير شبكة ويزامن بعدين'] },
+    { title: 'غيط', category: 'زراعة', role: role.ar, summary: 'تصوّر لتطبيق إدارة مزرعة: القطع، مهام اليوم، وسجل الري والحصاد.', features: ['حالة كل قطعة أرض في نظرة', 'مهام اليوم للعمال بعلامة إنجاز', 'تسجيل رية جديدة بالمدة', 'يعمل دون اتصال ثم يزامن لاحقًا'] },
     { title: 'Gheit', category: 'Farm management', role: role.en, summary: 'A concept for running a farm: plots, today’s tasks and a log of irrigation and harvest.', features: ['The state of every plot at a glance', 'Today’s tasks for the crew with a done mark', 'Log an irrigation with its duration', 'Works offline and syncs later'] }),
 ]
 
@@ -122,14 +122,14 @@ export const projectsText = {
   // Built-in samples can be hidden from the dashboard.
   showSamples: true,
   ar: {
-    label: 'المشاريع', title: 'أفكار تطبيقات تقدر تجرّبها', empty: 'المشاريع قيد التجهيز.', features: 'أهم الخصائص', stack: 'التقنيات',
-    concept: 'نموذج تصوّري', conceptNote: 'النماذج المعلّمة «تصوّري» أفكار بأسماء وبيانات تجريبية، مش شغل لعملاء.', suggested: 'تقنيات مقترحة',
-    viewAll: 'كل المشاريع', allTitle: 'كل المشاريع', count: 'عدد المشاريع', filter: 'تصفية حسب التصنيف', all: 'الكل', back: 'رجوع للمشاريع',
-    role: 'الدور', category: 'التصنيف', tryIt: 'جرّب النموذج', tryHint: 'اضغط على الشاشة واتنقّل بين التبويبات. كل البيانات تجريبية.', screens: 'شاشات التطبيق', screen: 'شاشة', previous: 'السابق', next: 'التالي',
-    related: 'مشاريع تانية', links: 'روابط', progress: 'تقدّم القراءة',
+    label: 'المشاريع', title: 'شاهد كيف أفكّر في التطبيقات', empty: 'المشاريع قيد التجهيز.', features: 'أهم الخصائص', stack: 'التقنيات',
+    concept: 'نموذج تصوّري', conceptNote: 'المشاريع الموسومة «تصوّري» أفكار بأسماء وبيانات تجريبية، وليست أعمالًا لعملاء.', suggested: 'تقنيات مقترحة',
+    viewAll: 'كل المشاريع', allTitle: 'كل المشاريع', count: 'عدد المشاريع', filter: 'تصفية حسب التصنيف', all: 'الكل', back: 'العودة للمشاريع',
+    role: 'الدور', category: 'التصنيف', tryIt: 'جرّب النموذج', tryHint: 'اضغط على الشاشة وتنقّل بين التبويبات. جميع البيانات تجريبية.', screens: 'شاشات التطبيق', screen: 'شاشة', previous: 'السابق', next: 'التالي',
+    related: 'مشاريع أخرى', links: 'روابط', progress: 'تقدّم القراءة',
   },
   en: {
-    label: 'Work', title: 'App ideas you can tap through', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
+    label: 'Work', title: 'See how I think through an app', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
     concept: 'Concept', conceptNote: 'Projects marked “Concept” are ideas with invented names and sample data, not client work.', suggested: 'Suggested stack',
     viewAll: 'View all projects', allTitle: 'All projects', count: 'Projects', filter: 'Filter by category', all: 'All', back: 'Back to projects',
     role: 'Role', category: 'Category', tryIt: 'Try the prototype', tryHint: 'Tap the screen and move between the tabs. All data is sample data.', screens: 'App screens', screen: 'Screen', previous: 'Previous', next: 'Next',
@@ -138,20 +138,20 @@ export const projectsText = {
 }
 
 export const skills = [
-  { group: { ar: 'الأساس', en: 'Core' }, items: ['Flutter', 'Dart', 'iOS', 'Android', 'Mobile Apps'] },
+  { group: { ar: 'الأساس', en: 'Core' }, items: ['Flutter', 'Dart', 'iOS', 'Android'] },
   { group: { ar: 'البنية وإدارة الحالة', en: 'Architecture and state' }, items: ['Clean Architecture', 'BLoC', 'Cubit', 'Provider', 'Riverpod', 'get_it'] },
   { group: { ar: 'البيانات والخدمات', en: 'Data and services' }, items: ['REST APIs', 'Dio', 'Hive', 'SQLite', 'Firebase', 'Google Maps', 'Push Notifications'] },
   { group: { ar: 'الأدوات والنشر', en: 'Tooling and release' }, items: ['Git', 'GitHub', 'Testing', 'CI/CD', 'App Store', 'Google Play'] },
-  { group: { ar: 'العمل', en: 'Work' }, items: ['Team Leadership', 'Product Thinking', 'Business Analysis', 'Delivery'] },
+  { group: { ar: 'العمل', en: 'Work' }, items: ['Team Leadership', 'Product Thinking', 'Business Analysis'] },
 ]
 
-export const skillsText = { ar: { label: 'المهارات', title: 'اللي بشتغل بيه' }, en: { label: 'Skills', title: 'What I work with' } }
+export const skillsText = { ar: { label: 'المهارات', title: 'أدواتي وتقنياتي' }, en: { label: 'Skills', title: 'My toolkit' } }
 export const experienceText = {
-  ar: { label: 'الخبرة', title: 'فين اشتغلت', now: 'حاليًا', companies: 'أماكن اشتغلت فيها' },
-  en: { label: 'Experience', title: 'Where I have worked', now: 'Now', companies: 'companies so far' },
+  ar: { label: 'الخبرة', title: 'خبرتي العملية', now: 'حاليًا', companies: 'جهات عمل' },
+  en: { label: 'Experience', title: 'Work experience', now: 'Now', companies: 'companies' },
 }
 // `availability` shows as a badge only when filled in.
 export const contact = {
-  ar: { label: 'تواصل', title: 'خلّينا نبني', accent: 'تطبيقك.', availability: '', note: 'عندك فكرة تطبيق؟ ابعت لي تفاصيل المشروع أو الفرصة.', github: 'حسابي على GitHub', email: 'البريد', copy: 'نسخ', copied: 'اتنسخ', linkedin: 'LinkedIn' },
-  en: { label: 'Contact', title: "Let's build your", accent: 'app.', availability: '', note: 'Have an app in mind? Send me the details of your project or role.', github: 'My GitHub', email: 'Email', copy: 'Copy', copied: 'Copied', linkedin: 'LinkedIn' },
+  ar: { label: 'تواصل', title: 'لنبنِ معًا', accent: 'تطبيقك.', availability: '', note: 'لديك فكرة تطبيق أو فرصة عمل؟ يسعدني التعرّف عليها.', github: 'حسابي على GitHub', email: 'البريد', copy: 'نسخ', copied: 'اتنسخ', linkedin: 'LinkedIn' },
+  en: { label: 'Contact', title: "Let's build your", accent: 'app.', availability: '', note: 'Have an app idea or an open role? I would like to hear about it.', github: 'My GitHub', email: 'Email', copy: 'Copy', copied: 'Copied', linkedin: 'LinkedIn' },
 }

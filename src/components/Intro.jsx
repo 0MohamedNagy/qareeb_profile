@@ -6,7 +6,8 @@ import Mark from './Mark.jsx'
 /** The entrance on arriving at the home page. Skipped for deep links and reduced motion; never blocks clicks. */
 export default function Intro({ lang }) {
   const { profile } = useContent()
-  const [show, setShow] = useState(() => !reduced() && !window.location.hash && window.location.pathname === '/')
+  const [show, setShow] = useState(// Phones go straight to the page: the curtain would only delay the first view there.
+    () => !reduced() && window.matchMedia('(min-width: 52rem)').matches && !window.location.hash && window.location.pathname === '/')
   if (!show) return null
   const [first = '', ...rest] = (profile.name[lang] ?? '').split(' ')
 

@@ -1,10 +1,18 @@
 import { useEffect, useRef } from 'react'
+import { whenIdle } from '../lib/idle.js'
 import { mountParticles } from '../lib/particles.js'
 
 /** Decoration behind the first screen: drifting light, a grid lit by the mouse, and particles. */
 export default function HeroBackdrop({ still }) {
   const canvas = useRef(null)
-  useEffect(() => mountParticles(canvas.current, still), [still])
+  useEffect(() => {
+    let stop
+    const cancel = whenIdle(() => { stop = mountParticles(canvas.current, still) })
+    return () => {
+      cancel()
+      stop?.()
+    }
+  }, [still])
   return (
     <div className="backdrop" aria-hidden="true">
       <i className="backdrop__aurora" />

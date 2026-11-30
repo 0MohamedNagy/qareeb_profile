@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { useContent } from '../content/context.js'
+import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
 import { clamp, onScrollFrame, useReducedMotion, useReveal } from '../lib/motion.js'
 import Picture from './Picture.jsx'
 import { Eyebrow } from './SectionHead.jsx'
 
 export default function About({ lang }) {
-  const { about } = useContent()
+  const content = useContent()
+  const { about } = content
   const t = about[lang]
   const lines = useRef(null)
   const numbers = useReveal()
@@ -36,7 +38,7 @@ export default function About({ lang }) {
   return (
     <section className="section about tone-b" id="about" aria-labelledby="about-title">
       <div className="wrap fit">
-        <Eyebrow number="02">{t.label}</Eyebrow>
+        <Eyebrow number={sectionNumber(content, 'about')}>{t.label}</Eyebrow>
         <h2 id="about-title" className="giant" ref={lines} style={fit(...title)}>
           {title.map((line, index) => <span key={index}>{line} </span>)}
         </h2>

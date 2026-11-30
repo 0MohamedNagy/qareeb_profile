@@ -43,8 +43,8 @@ export default function Guard({ lang, accent, name }) {
           <Button onClick={() => setInside(!inside)} ghost={inside}>
             {inside ? t('تسجيل انصراف', 'Check out') : t('تسجيل حضور', 'Check in')}
           </Button>
-          {inside && <p className="px-note" role="status">{t('اتسجّل حضورك 21:54', 'Checked in at 21:54')}</p>}
-          <Head>{t('النوبات الجاية', 'Coming up')}</Head>
+          {inside && <p className="px-note" role="status">{t('سُجّل حضورك 21:54', 'Checked in at 21:54')}</p>}
+          <Head>{t('النوبات القادمة', 'Coming up')}</Head>
           {week.map(([id, day, site, time]) => (
             <Row key={id} lead={<Glyph name="calendar" />} title={day} text={`${site} · ${time}`} onClick={() => nav.open(id)} />
           ))}
@@ -74,8 +74,8 @@ export default function Guard({ lang, accent, name }) {
         </>
       )}
       {nav.tab === 'report' && (sent ? (
-        <Done title={t('البلاغ اتبعت للمشرف', 'Report sent to the supervisor')} text={t('رقم تجريبي \u2066#0147\u2069', 'Sample number #0147')}>
-          <Button ghost onClick={() => setSent(false)}>{t('بلاغ تاني', 'Another report')}</Button>
+        <Done title={t('أُرسل البلاغ إلى المشرف', 'Report sent to the supervisor')} text={t('رقم تجريبي \u2066#0147\u2069', 'Sample number #0147')}>
+          <Button ghost onClick={() => setSent(false)}>{t('بلاغ آخر', 'Another report')}</Button>
         </Done>
       ) : (
         <>

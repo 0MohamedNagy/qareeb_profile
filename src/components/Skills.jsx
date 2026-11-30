@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useContent } from '../content/context.js'
+import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
 import { useReducedMotion } from '../lib/motion.js'
 import { imageUrl } from '../lib/url.js'
@@ -40,7 +41,8 @@ function Marquee({ items, reverse }) {
 }
 
 export default function Skills({ lang }) {
-  const { skills, skillsText, ui } = useContent()
+  const content = useContent()
+  const { skills, skillsText, ui } = content
   const t = skillsText[lang]
   const sets = skills
     .map((set) => ({ group: set.group, items: set.items.map(skill).filter((item) => item.name) }))
@@ -62,7 +64,7 @@ export default function Skills({ lang }) {
       </svg>
       <div className="wrap skills__head">
         <div className="skills__title fit">
-          <Eyebrow number="06">{t.label}</Eyebrow>
+          <Eyebrow number={sectionNumber(content, 'skills')}>{t.label}</Eyebrow>
           <h2 id="skills-title" style={fit(t.title)}>{t.title}</h2>
         </div>
         {!still && all.length > 1 && (

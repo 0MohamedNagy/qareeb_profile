@@ -4,10 +4,10 @@
 }
 
 .giant {
-  --size: clamp(4rem, 10vw, 12rem); /* 64 at 375, 144 at 1440 */
+  --size: var(--giant);
   --k: 1.35;
   font-size: min(var(--size), calc(100cqi / var(--chars) * var(--k)));
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -18,8 +18,8 @@
 }
 
 :lang(ar) .giant {
-  --k: 1.65;
-  line-height: 1.25;
+  --k: 1.55;
+  line-height: 1.45;
 }
 
 .giant span {
@@ -63,7 +63,8 @@
   min-width: 2.2em;
   max-width: 55%;
   color: var(--accent);
-  font-size: clamp(2.5rem, 4.17vw, 5rem);
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 3.6vw, 4rem);
   font-weight: 800;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -72,7 +73,7 @@
 .numbers dd {
   margin: 0;
   color: var(--muted);
-  font-size: clamp(0.875rem, 0.972vw, 1.125rem);
+  font-size: var(--text);
 }
 
 .about__body {
@@ -104,13 +105,15 @@
 }
 
 .points h3 {
+  margin-bottom: 0.35rem;
   color: var(--fg);
   font-size: var(--text);
   font-weight: 800;
 }
 
 .points p {
-  font-size: 0.875em;
+  font-size: var(--step-small);
+  line-height: 1.75;
 }
 
 .point__icon {
@@ -157,11 +160,11 @@
 
 .panel--intro h2,
 .panel__big {
-  --size: clamp(3rem, 5.56vw, 6.67rem); /* 48 at 375, 80 at 1440 */
+  --size: var(--heading);
   --k: 1.45;
   max-width: 11em;
   font-size: min(var(--size), calc(100cqi / var(--chars) * var(--k)));
-  font-weight: 900;
+  font-weight: 800;
   line-height: 0.95;
   text-transform: uppercase;
   text-wrap: balance;
@@ -200,7 +203,8 @@
   inset-inline-end: var(--gutter);
   bottom: 2rem;
   color: var(--bg);
-  font-size: clamp(8rem, 24vw, 28rem);
+  font-family: var(--display);
+  font-size: clamp(8rem, 22vw, 24rem);
   font-weight: 800;
   line-height: 1;
   -webkit-text-stroke: 2px var(--line);
@@ -239,7 +243,7 @@
 }
 
 .panel--item h3 {
-  --size: clamp(1.75rem, 2.89vw, 3.5rem); /* 41.6 at 1440 */
+  --size: var(--step-title);
   max-width: 16em;
   margin-block: 0.75rem 0.5rem;
   font-size: min(var(--size), calc(100cqi / var(--chars) * 1.5));
@@ -326,7 +330,7 @@
 .experience__side h2 {
   --size: var(--heading);
   font-size: min(var(--size), calc(100cqi / var(--chars) * 1.4));
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
@@ -348,7 +352,8 @@
 
 .minis dt {
   color: var(--accent);
-  font-size: clamp(1.875rem, 2.08vw, 2.5rem); /* 30 */
+  font-family: var(--display);
+  font-size: var(--step-title);
   font-weight: 800;
   line-height: 1.3;
 }
@@ -357,7 +362,7 @@
   max-width: 11em;
   margin: 0;
   color: var(--muted);
-  font-size: var(--step-micro);
+  font-size: var(--step-small);
 }
 
 .timeline {
@@ -465,8 +470,8 @@
 
 .job h3 {
   margin-top: 0.5rem;
-  font-size: clamp(1.5rem, 1.67vw, 2rem); /* 24 */
-  font-weight: 900;
+  font-size: var(--step-card);
+  font-weight: 800;
 }
 
 .job__role {
@@ -558,11 +563,11 @@
 }
 
 .skills h2 {
-  --size: clamp(3.75rem, 6.67vw, 8rem); /* 60 at 375, 96 at 1440 */
+  --size: var(--heading);
   --k: 1.4;
   max-width: 11em;
   font-size: min(var(--size), calc(100cqi / var(--chars) * var(--k)));
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
@@ -674,11 +679,11 @@
 
 /* ---------- Contact ---------- */
 .contact h2 {
-  --size: clamp(3rem, 8.89vw, 10.67rem); /* 48 at 375, 128 at 1440 */
+  --size: var(--giant);
   --k: 1.5;
   max-width: 9.5em;
   font-size: min(var(--size), calc(100cqi / var(--chars) * var(--k)));
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.15;
 }
 
@@ -783,7 +788,7 @@
 }
 
 .way--main a strong {
-  font-size: clamp(1.25rem, 2.2vw, 2.25rem);
+  font-size: var(--step-title);
 }
 
 [dir='rtl'] .way a strong {

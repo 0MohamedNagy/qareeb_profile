@@ -201,7 +201,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  font-size: var(--step-card);
   font-weight: 800;
 }
 

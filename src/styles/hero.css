@@ -40,9 +40,9 @@
 }
 
 :lang(ar) .hero h1 {
-  --k: 1.7;
-  font-size: min(var(--size) * 1.12, calc(100cqi / var(--chars) * var(--k)));
-  line-height: 1.04;
+  --k: 1.55;
+  font-size: min(var(--size), calc(100cqi / var(--chars) * var(--k)));
+  line-height: 1.22;
 }
 
 /* Room under the last line for descenders and Arabic dots. */
@@ -85,7 +85,8 @@
 }
 
 .hero__stats strong {
-  font-size: clamp(1.0625rem, 1.5vw, 1.8rem);
+  font-family: var(--display);
+  font-size: clamp(1.0625rem, 1.5vw, 1.625rem);
   font-weight: 800;
   line-height: 1.5;
   white-space: nowrap;
@@ -94,7 +95,7 @@
 .hero__stats span {
   max-width: 12em;
   color: var(--muted);
-  font-size: clamp(0.6875rem, 0.764vw, 0.9375rem);
+  font-size: clamp(0.75rem, 0.833vw, 0.9375rem);
   line-height: 1.5;
 }
 
@@ -112,7 +113,7 @@
   }
 
   .hero__stats strong {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -130,7 +131,7 @@
   max-width: 34em;
   margin-block: clamp(1rem, 2.4svh, 1.75rem) clamp(1.25rem, 3svh, 2rem);
   color: var(--muted);
-  font-size: clamp(0.84375rem, 0.9375vw, 1.125rem);
+  font-size: var(--text);
   line-height: 1.8;
 }
 
@@ -140,7 +141,7 @@
 }
 
 .hero .button {
-  font-size: clamp(0.875rem, 0.972vw, 1.0625rem);
+  font-size: var(--step-body);
 }
 
 .hero__visual {
@@ -234,8 +235,8 @@
   translate: -50% 0;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.25rem;
+  font-size: var(--step-micro);
+  letter-spacing: 0.2rem;
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
@@ -489,9 +490,28 @@
 }
 
 @keyframes arrive {
-  from { opacity: 0; transform: translateY(3rem) scale(0.94); filter: blur(10px); }
+  from { transform: translateY(2rem) scale(0.96); }
 }
 
 @keyframes float {
   50% { transform: translateY(-0.5rem); }
+}
+
+/* Short, narrow screens: the buttons need the room the scroll cue would take. */
+@media (max-width: 30rem) {
+  .hero__copy .actions {
+    gap: 0.625rem;
+  }
+
+  .hero .actions .button {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+}
+
+/* The long English title above the name: tighter on phones so it takes two lines at most. */
+@media (max-width: 30rem) {
+  :lang(en) .hero .eyebrow {
+    letter-spacing: 0.12rem;
+  }
 }

@@ -25,7 +25,7 @@ export default function Wholesale({ lang, accent, name }) {
     { id: '1042', total: 2140, step: 2 },
     { id: '1037', total: 960, step: 3 },
   ]
-  const steps = [t('استلمنا الطلب', 'Order received'), t('بيتجهّز', 'Being packed'), t('في الطريق', 'On the way'), t('اتسلّم', 'Delivered')]
+  const steps = [t('استلمنا الطلب', 'Order received'), t('قيد التجهيز', 'Being packed'), t('في الطريق', 'On the way'), t('تم التسليم', 'Delivered')]
   const opened = orders.find((order) => order.id === nav.detail)
   const titles = { shop: t('الكتالوج', 'Catalogue'), cart: t('السلة', 'Cart'), orders: t('طلباتي', 'My orders') }
 
@@ -64,13 +64,13 @@ export default function Wholesale({ lang, accent, name }) {
           ))}
           <Card tone="solid">
             <p className="px-split"><span>{t('الإجمالي', 'Total')}</span><b className="px-big">{money(total)}</b></p>
-            <p>{t('التوصيل بكرة (مثال)', 'Delivery tomorrow (example)')}</p>
+            <p>{t('التوصيل غدًا (مثال)', 'Delivery tomorrow (example)')}</p>
           </Card>
           <Button onClick={() => { setPlaced(total); setCart({}) }}>{t('تأكيد الطلب', 'Place order')}</Button>
         </>
       ) : (
-        <Done title={placed ? t('الطلب #1043 اتأكد', 'Order #1043 placed') : t('السلة فاضية', 'Your cart is empty')}>
-          <Button ghost onClick={() => nav.go(placed ? 'orders' : 'shop')}>{placed ? t('تابع الطلب', 'Track it') : t('ارجع للكتالوج', 'Browse the catalogue')}</Button>
+        <Done title={placed ? t('تأكّد الطلب #1043', 'Order #1043 placed') : t('السلة فارغة', 'Your cart is empty')}>
+          <Button ghost onClick={() => nav.go(placed ? 'orders' : 'shop')}>{placed ? t('تتبّع الطلب', 'Track it') : t('العودة للكتالوج', 'Browse the catalogue')}</Button>
         </Done>
       ))}
       {nav.tab === 'orders' && !opened && orders.map((order) => (

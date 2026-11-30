@@ -1,7 +1,7 @@
 import { useContent } from '../content/context.js'
 import { shownSections } from '../lib/sections.js'
 import { shortUrl, webUrl } from '../lib/url.js'
-import Mark from './Mark.jsx'
+import Avatar from './Avatar.jsx'
 
 export default function Footer({ lang, home }) {
   const content = useContent()
@@ -18,7 +18,7 @@ export default function Footer({ lang, home }) {
     <footer className="footer tone-b">
       <div className="wrap footer__grid">
         <div className="footer__about">
-          <a className="brand" href={home ? '#top' : '/'}><Mark /><span>{profile.name[lang]}</span></a>
+          <a className="brand" href={home ? '#top' : '/'}><Avatar /><span>{profile.name[lang]}</span></a>
           <p>{profile.title[lang]}</p>
         </div>
         <nav aria-label={profile.name[lang]}>

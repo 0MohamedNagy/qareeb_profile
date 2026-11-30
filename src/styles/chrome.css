@@ -147,6 +147,20 @@
   fill: var(--amber);
 }
 
+.avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  object-fit: cover;
+  transition: scale 0.3s var(--ease);
+}
+
+.brand:hover .avatar {
+  scale: 1.08;
+}
+
 .header {
   position: fixed;
   z-index: 20;

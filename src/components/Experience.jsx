@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
+import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
 import { clamp, onScrollFrame } from '../lib/motion.js'
 import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
@@ -9,7 +10,8 @@ import { Eyebrow } from './SectionHead.jsx'
 
 /** A pinned title column beside role cards that stack; a dot follows the scroll down the line. */
 export default function Experience({ lang }) {
-  const { experience, experienceText, stats } = useContent()
+  const content = useContent()
+  const { experience, experienceText, stats } = content
   const t = experienceText[lang]
   const list = useRef(null)
   const [active, setActive] = useState(0)
@@ -33,7 +35,7 @@ export default function Experience({ lang }) {
     <section className="section experience tone-b" id="experience" aria-labelledby="experience-title">
       <div className="wrap experience__grid">
         <div className="experience__side fit">
-          <Eyebrow number="05">{t.label}</Eyebrow>
+          <Eyebrow number={sectionNumber(content, 'experience')}>{t.label}</Eyebrow>
           <h2 id="experience-title" style={fit(t.title)}>{t.title}</h2>
           {numbers.length > 0 && (
             <dl className="minis">

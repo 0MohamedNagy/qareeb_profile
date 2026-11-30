@@ -5,7 +5,7 @@ import { lockScroll } from '../lib/smooth.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
 import { SECTIONS, shownSections } from '../lib/sections.js'
 import Icon from './Icon.jsx'
-import Mark from './Mark.jsx'
+import Avatar from './Avatar.jsx'
 
 export default function Header({ lang, theme, onLang, onTheme, home }) {
   const content = useContent()
@@ -63,7 +63,7 @@ export default function Header({ lang, theme, onLang, onTheme, home }) {
     <header className="header tone-a" data-floating={floating || menuOpen} data-open={menuOpen}>
       <div className="header__bar">
         <a className="brand" href={home ? '#top' : '/'} onClick={close}>
-          <Mark />
+          <Avatar />
           <span>{profile.name[lang]}</span>
         </a>
 

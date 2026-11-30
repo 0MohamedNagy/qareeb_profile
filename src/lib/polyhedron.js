@@ -1,5 +1,7 @@
 // A wireframe icosahedron around a counter-turning octahedron, with three orbit rings, drawn on a
 // 2D canvas. Colours come from the --wire and --spark custom properties of the canvas.
+import { frameGap } from './idle.js'
+
 const PHI = (1 + Math.sqrt(5)) / 2
 
 const unit = ([x, y, z], size) => {
@@ -108,9 +110,13 @@ export function mountPolyhedron(canvas, still) {
     c.globalAlpha = 1
   }
 
+  const gap = frameGap()
+  let drawn = 0
   const tick = (time) => {
-    draw(time)
     frame = requestAnimationFrame(tick)
+    if (time - drawn < gap) return
+    drawn = time
+    draw(time)
   }
   const run = () => {
     cancelAnimationFrame(frame)

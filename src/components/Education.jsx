@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useContent } from '../content/context.js'
 import { fit } from '../lib/fit.js'
+import { sectionNumber } from '../lib/sections.js'
 import { clamp, onScrollFrame, useReducedMotion } from '../lib/motion.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
 import Icon from './Icon.jsx'
@@ -14,7 +15,8 @@ const number = (n) => String(n).padStart(2, '0')
  * reduced motion and on very short screens.
  */
 export default function Education({ lang }) {
-  const { education, educationText, experienceText } = useContent()
+  const content = useContent()
+  const { education, educationText, experienceText } = content
   const t = educationText[lang]
   const next = experienceText[lang]
   const section = useRef(null)
@@ -59,7 +61,7 @@ export default function Education({ lang }) {
         <div className="education__track" ref={track}>
           <div className="panel panel--intro">
             <div className="wrap fit">
-              <Eyebrow number="04">{t.label}</Eyebrow>
+              <Eyebrow number={sectionNumber(content, 'education')}>{t.label}</Eyebrow>
               <h2 id="education-title" style={fit(t.title)}>{t.title}</h2>
               {t.lead && <p className="panel__lead">{t.lead}</p>}
               {pinned && <span className="panel__go" aria-hidden="true"><Icon name="arrow" /></span>}
@@ -86,7 +88,7 @@ export default function Education({ lang }) {
           {pinned && (
             <div className="panel panel--next tone-b" aria-hidden="true">
               <div className="wrap fit">
-                <Eyebrow number="05">{next.label}</Eyebrow>
+                <Eyebrow number={sectionNumber(content, 'experience')}>{next.label}</Eyebrow>
                 <p className="panel__big" style={fit(next.title)}>{next.title}</p>
                 <span className="panel__go panel__go--down"><Icon name="down" /></span>
               </div>

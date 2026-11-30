@@ -82,8 +82,9 @@ The wireframe solid behind the portrait is drawn on a 2D canvas (`src/lib/polyhe
 education panels use CSS `position: sticky` plus one scroll listener, and skill tiles are lettered
 monograms drawn by the page, so there is no 3D, animation or icon library.
 
-Fonts come from Google Fonts: Manrope (SIL Open Font License; its heaviest weight is 800) and IBM Plex
-Sans Arabic (SIL Open Font License).
+Fonts are self-hosted through the `@fontsource` packages (all SIL Open Font License), so the page does not
+depend on a third-party font server: Manrope for Latin, Alexandria for Arabic headings and IBM Plex Sans
+Arabic for Arabic text.
 
 ## Motion
 
@@ -100,10 +101,18 @@ panels become a vertical stack (also on screens shorter than 34rem) and the wire
 - `src/lib/` routing, motion, smooth scrolling, wireframe canvas, heading fit, language and theme, URL checks
 - `src/styles/` `tokens.css` (colours, type scale, spacing), `base.css`, `chrome.css`, `hero.css`,
   `sections.css`, `work.css`
-- `public/` favicon and touch icon
+- `public/` icons, portrait, share image, `robots.txt`, `sitemap.xml`, `404.html` and the pre-paint script
 
 `src/lib/registrations.js`, `src/lib/requests.js` (imported by a test in `supabase/`) and the older
 docs remain from the previous site and are not used by the page.
+
+## Production notes
+- Security headers (including a Content-Security-Policy) are in `vercel.json`. A new Supabase project or any
+  third-party script needs its address added there; inline scripts are blocked.
+- The site address is written in `index.html`, `public/robots.txt` and `public/sitemap.xml`; change all three
+  with the domain.
+- `public/og.jpg`, `public/avatar.webp` and `public/portrait.webp` are made from the same photo. The dashboard
+  changes only the large portrait, which should be a transparent cut-out.
 
 ## Deploy
 

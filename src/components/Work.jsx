@@ -1,6 +1,7 @@
 import { useContent } from '../content/context.js'
 import { useReveal } from '../lib/motion.js'
 import { listProjects } from '../lib/projects.js'
+import { sectionNumber } from '../lib/sections.js'
 import { webUrl } from '../lib/url.js'
 import Icon from './Icon.jsx'
 import ProjectCard from './ProjectCard.jsx'
@@ -30,7 +31,7 @@ export default function Work({ lang }) {
   return (
     <section className="section work tone-b" id="work" aria-labelledby="work-title">
       <div className="wrap">
-        <SectionHead id="work-title" number="03" label={t.label} title={t.title}
+        <SectionHead id="work-title" number={sectionNumber(content, 'work')} label={t.label} title={t.title}
           lead={list.some((project) => project.concept) ? t.conceptNote : ''} />
         {list.length === 0 ? (
           <Empty lang={lang} />
