@@ -20,6 +20,10 @@ export default function Hero({ lang }) {
   useHeroMotion(section, still)
   const heading = t.headline || name
   useLines(section, heading)
+  // The heading rises when the page arrives; switching language afterwards swaps it in place.
+  const [firstLang] = useState(lang)
+  const [switched, setSwitched] = useState(false)
+  if (!switched && lang !== firstLang) setSwitched(true)
 
   return (
     <section className="hero tone-a" id="top" aria-labelledby="hero-title" ref={section} data-paused={paused}>
@@ -30,7 +34,7 @@ export default function Hero({ lang }) {
             <strong>{name}</strong>
             {t.eyebrow && <span>{t.eyebrow}</span>}
           </p>
-          <h1 id="hero-title"><Words text={heading} accent={t.headline ? 2 : 0} /></h1>
+          <h1 id="hero-title" data-settled={switched || undefined}><Words text={heading} accent={t.headline ? 2 : 0} /></h1>
           {t.lead && <p className="hero__lead enter" style={{ '--d': 2 }}>{t.lead}</p>}
           {shown.length > 0 && (
             <ul className="hero__stats enter" style={{ '--d': 3 }}>
@@ -42,7 +46,7 @@ export default function Hero({ lang }) {
               ))}
             </ul>
           )}
-          <div className="actions enter" style={{ '--d': 4 }}>
+          <div className="actions enter" style={{ '--d': 3 }}>
             {t.primary && (
               <a className="button button--solid button--lead" href="#work">
                 {t.primary}<i aria-hidden="true"><Icon name="arrow" /></i>

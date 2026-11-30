@@ -17,6 +17,13 @@ export function useLines(ref, ...changed) {
     }
     number()
     window.addEventListener('resize', number)
-    return () => window.removeEventListener('resize', number)
+    // A web font that arrives late can move words to another line.
+    const { fonts } = document
+    fonts?.ready.then(number)
+    fonts?.addEventListener('loadingdone', number)
+    return () => {
+      window.removeEventListener('resize', number)
+      fonts?.removeEventListener('loadingdone', number)
+    }
   }, [ref, ...changed]) // eslint-disable-line react-hooks/exhaustive-deps
 }

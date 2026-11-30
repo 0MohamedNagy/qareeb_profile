@@ -133,6 +133,7 @@ const skillItem = (value) => {
 }
 const STUDY_TEXT = { degree: '', school: '', years: '', note: '' }
 const SECTION_SHAPES = {
+  stats: [{ value: '', ar: '', en: '' }],
   skills: [{ group: { ar: '', en: '' }, items: [skillItem] }],
   education: [{ example: false, ar: STUDY_TEXT, en: STUDY_TEXT }],
 }

@@ -19,15 +19,12 @@ export const ui = {
 }
 
 export const hero = {
-  ar: { eyebrow: 'مهندس برمجيات أول · قائد فريق تطبيقات الموبايل', headline: 'من الفكرة إلى منظومة تعمل.', lead: 'نصمّم ونبني تطبيقات الموبايل ومواقع الويب والأنظمة المتكاملة، انطلاقًا من احتياج عملك ومستخدميك.', primary: 'شاهد أعمالنا', secondary: 'تواصل معنا' },
-  en: { eyebrow: 'Senior Software Engineer · Mobile Team Lead', headline: 'From an idea to a working system.', lead: 'We design and build mobile apps, websites and complete systems, starting from what your business and its users need.', primary: 'See our work', secondary: 'Contact us' },
+  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'من الفكرة إلى منظومة تعمل.', lead: 'نصمّم ونبني تطبيقات الموبايل ومواقع الويب ولوحات التحكم والباك إند، وفق ما يحتاجه عملك ومستخدموه.', primary: 'شاهد أعمالنا', secondary: 'تواصل معنا' },
+  en: { eyebrow: 'Senior Software Engineer', headline: 'From idea to working system.', lead: 'We design and build mobile apps, websites, dashboards and backends around what your business and its users need.', primary: 'See our work', secondary: 'Contact us' },
 }
 
-export const stats = [
-  { value: 'iOS · Android', ar: 'تطبيقات من قاعدة كود واحدة', en: 'apps from one codebase' },
-  { value: 'Web · Backend', ar: 'مواقع ولوحات تحكم وأنظمة', en: 'sites, dashboards, systems' },
-  { value: 'AmanX', ar: 'قائد فريق الموبايل', en: 'mobile team lead' },
-]
+// Optional figures under the intro ({ value, ar, en }); none are shown while the list is empty.
+export const stats = []
 
 export const about = {
   ar: {

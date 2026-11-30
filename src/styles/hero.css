@@ -1,4 +1,4 @@
-/* The first screen: name and numbers beside a portrait (portrait first on narrow screens). */
+/* The first screen: name and promise beside a portrait (portrait first on narrow screens). */
 .hero {
   position: relative;
   display: flex;
@@ -51,6 +51,13 @@
   font-weight: 800;
 }
 
+/* The narrowest phones: a smaller heading, so the buttons stay on the first screen. */
+@media (max-width: 22rem) {
+  .hero h1 {
+    --size: 2rem;
+  }
+}
+
 :lang(en) .hero h1 {
   letter-spacing: -0.04em;
   line-height: 1.04;
@@ -68,6 +75,10 @@
 .hero h1 .word {
   display: inline-block;
   animation: word-in 0.5s var(--ease) calc(0.08s + var(--line, 0) * 0.1s) both;
+}
+
+.hero h1[data-settled] .word {
+  animation: none;
 }
 
 .hero__stats {
@@ -138,6 +149,7 @@
   color: var(--muted);
   font-size: var(--text);
   line-height: 1.8;
+  text-wrap: pretty;
 }
 
 .hero__lead strong {
@@ -150,7 +162,7 @@
 }
 
 .hero__visual {
-  --w: min(84.27vw, 23rem);
+  --w: min(84.27vw, 23rem, 36svh);
   position: relative;
   order: -1;
   justify-self: center;
@@ -258,7 +270,7 @@
   height: 1.75rem;
   background: linear-gradient(var(--accent), transparent);
   transform-origin: top;
-  animation: drip 1.8s ease-in-out infinite;
+  animation: drip 1.8s ease-in-out 3;
 }
 
 @keyframes drip {
@@ -276,6 +288,13 @@
   from { opacity: 0; translate: 0 0.5em; }
 }
 
+/* The portrait sits above the text on narrow screens, so it arrives first there. */
+@media (max-width: 51.999rem) {
+  .hero__visual.enter {
+    animation-delay: 0.05s;
+  }
+}
+
 /* Two columns: the text starts the line, the portrait ends it (so the portrait is left in Arabic). */
 @media (min-width: 52rem) {
   .hero {
@@ -289,7 +308,7 @@
   }
 
   .hero h1 {
-    --size: min(clamp(2.25rem, 1.2rem + 4.4vw, 5.5rem), 11.5svh);
+    --size: min(clamp(2.25rem, 1.2rem + 4.4vw, 5.5rem), 11.5svh, 12cqi);
   }
 
   .hero__visual {
@@ -479,7 +498,7 @@
   from { transform: translateY(2rem) scale(0.96); }
 }
 
-/* Short, narrow screens: the buttons need the room the scroll cue would take. */
+/* Phones: the two buttons share the width. */
 @media (max-width: 30rem) {
   .hero__copy .actions {
     gap: 0.625rem;
@@ -487,7 +506,13 @@
 
   .hero .actions .button {
     flex: 1 1 auto;
+    gap: 0.5rem;
+    padding-inline: 0.875rem;
     white-space: nowrap;
+  }
+
+  .hero .actions .button--lead {
+    padding-inline-end: 0.4rem;
   }
 }
 
@@ -502,10 +527,32 @@
   }
 
   .hero__visual {
-    --w: min(50vw, 26svh);
+    --w: min(50vw, 22svh);
   }
 
   .hero__lead {
     line-height: 1.65;
+  }
+}
+
+/* Short phones: less air and a smaller portrait. */
+@media (max-width: 30rem) and (max-height: 42rem) {
+  .hero {
+    padding-top: 4.5rem;
+  }
+
+  .hero__visual {
+    --w: min(50vw, 19svh);
+  }
+}
+
+/* Short tablets in one column. */
+@media (min-width: 30.001rem) and (max-width: 51.999rem) and (max-height: 50rem) {
+  .hero {
+    padding-top: 5rem;
+  }
+
+  .hero__visual {
+    --w: min(23rem, 24svh);
   }
 }
