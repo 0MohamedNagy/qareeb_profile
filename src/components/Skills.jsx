@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useContent } from '../content/context.js'
+import { fit } from '../lib/fit.js'
 import { useReducedMotion } from '../lib/motion.js'
 import { imageUrl } from '../lib/url.js'
 import Icon from './Icon.jsx'
 import Picture from './Picture.jsx'
-import SectionHead from './SectionHead.jsx'
+import { Eyebrow } from './SectionHead.jsx'
 
 // An item is a plain name or { name, icon }.
 const skill = (item) => (typeof item === 'string' ? { name: item } : item)
@@ -51,9 +52,20 @@ export default function Skills({ lang }) {
 
   return (
     <section className="section skills tone-a" id="skills" aria-labelledby="skills-title">
+      <svg className="skills__shape" viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+        {[96, 72, 48].map((r, ring) => (
+          <polygon key={r} points={Array.from({ length: 7 }, (_, i) => {
+            const angle = ((i + ring * 0.33) / 7) * Math.PI * 2
+            return `${(Math.cos(angle) * r).toFixed(1)},${(Math.sin(angle) * r).toFixed(1)}`
+          }).join(' ')} />
+        ))}
+      </svg>
       <div className="wrap skills__head">
-        <SectionHead id="skills-title" label={t.label} title={t.title} />
-        {!still && all.length > 0 && (
+        <div className="skills__title fit">
+          <Eyebrow number="06">{t.label}</Eyebrow>
+          <h2 id="skills-title" style={fit(t.title)}>{t.title}</h2>
+        </div>
+        {!still && all.length > 1 && (
           <button type="button" className="button button--small" onClick={() => setPaused(!paused)}>
             <Icon name={paused ? 'play' : 'pause'} />
             {paused ? ui[lang].play : ui[lang].pause}
@@ -61,7 +73,7 @@ export default function Skills({ lang }) {
         )}
       </div>
 
-      {/* The marquees are decoration: the grouped list below is what screen readers get. */}
+      {/* The marquees are decoration. */}
       {!still && all.length > 1 && (
         <div className="marquees" data-paused={paused} aria-hidden="true">
           <Marquee items={all.slice(0, half)} />
@@ -69,7 +81,8 @@ export default function Skills({ lang }) {
         </div>
       )}
 
-      <div className="wrap groups">
+      {/* With the marquees running, the grouped list is for screen readers. */}
+      <div className={!still && all.length > 1 ? 'sr-only' : 'wrap groups'}>
         {sets.map((set, index) => (
           <div className="group" key={index}>
             <h3>{set.group[lang]}</h3>

@@ -5,6 +5,4 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/',
-  // The 3D library (about 145 kB gzipped) is its own chunk, fetched after the page is up.
-  build: { chunkSizeWarningLimit: 600 },
 })

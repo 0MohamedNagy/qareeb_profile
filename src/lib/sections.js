@@ -1,2 +1,5 @@
 // Anchor ids on the home page, in page order; each has a label in ui[lang].nav.
-export const SECTIONS = ['about', 'services', 'work', 'experience', 'skills', 'contact']
+export const SECTIONS = ['about', 'work', 'education', 'experience', 'skills', 'contact']
+
+/** The sections that are on the page: education is hidden while its list is empty. */
+export const shownSections = ({ education }) => SECTIONS.filter((id) => id !== 'education' || education.length > 0)

@@ -1,4 +1,5 @@
 // One form per dashboard tab (listed in tabs.js). `section(key)` returns the lens of a portfolio.js export.
+import { SECTIONS } from '../lib/sections.js'
 import { lens } from './model.js'
 import { Both, Checkbox, Field, ImageField, List, Texts } from './fields.jsx'
 import { S } from './strings.js'
@@ -96,17 +97,44 @@ export function About({ section }) {
   )
 }
 
+const newStudy = {
+  example: false,
+  ar: { degree: '', school: '', years: '', note: '' },
+  en: { degree: '', school: '', years: '', note: '' },
+}
+
+export function Education({ section }) {
+  return (
+    <>
+      <Group title={f.sectionTexts}>
+        <Texts root={section('educationText')} items={[['label', f.label], ['title', f.title], ['lead', f.sectionLead, true], ['example', f.exampleBadge]]} />
+      </Group>
+      <Group>
+        <p className="field__hint">{f.studiesHint}</p>
+        <List title={f.studies} noun={f.study} lists={[section('education')]} blank={newStudy} level={2}>
+          {([study]) => (
+            <>
+              <Checkbox label={f.isExample} field={study.at('example')} hint={f.isExampleHint} />
+              <Texts root={study} items={[['degree', f.degree], ['school', f.school], ['years', f.years], ['note', f.studyNote, true]]} />
+            </>
+          )}
+        </List>
+      </Group>
+    </>
+  )
+}
+
 const newJob = {
-  company: '', current: false, url: '',
-  ar: { role: '', about: '', points: [] },
-  en: { role: '', about: '', points: [] },
+  company: '', current: false, url: '', logo: '',
+  ar: { type: '', role: '', about: '', points: [] },
+  en: { type: '', role: '', about: '', points: [] },
 }
 
 export function Experience({ section }) {
   return (
     <>
       <Group title={f.sectionTexts}>
-        <Texts root={section('experienceText')} items={[['label', f.label], ['title', f.title], ['now', f.now]]} />
+        <Texts root={section('experienceText')} items={[['label', f.label], ['title', f.title], ['now', f.now], ['companies', f.companies]]} />
       </Group>
       <Group>
         <List title={f.jobs} noun={f.job} lists={[section('experience')]} blank={newJob} level={2}>
@@ -118,7 +146,8 @@ export function Experience({ section }) {
                 <Field label={f.company} field={job.at('company')} />
                 <Checkbox label={f.current} field={job.at('current')} />
                 <Field label={f.url} field={job.at('url')} type="url" />
-                <Texts root={job} items={[['role', f.role], ['about', f.aboutCompany, true]]} />
+                <ImageField label={f.logo} fields={job.at('logo')} hint={`${f.logoHint} ${S.upload.hint}`} />
+                <Texts root={job} items={[['type', f.jobType], ['role', f.role], ['about', f.aboutCompany, true]]} />
                 <List title={f.duties} noun={f.point} lists={[ar.at('points'), en.at('points')]} blank="">
                   {([a, b]) => <Both label={f.point} ar={a} en={b} />}
                 </List>
@@ -169,46 +198,6 @@ export function Skills({ section }) {
   )
 }
 
-const newService = { icon: '', ar: { title: '', text: '', tags: [] }, en: { title: '', text: '', tags: [] } }
-
-export function Services({ section }) {
-  return (
-    <>
-      <Group title={f.sectionTexts}>
-        <Texts root={section('servicesText')} items={[['label', f.label], ['title', f.title], ['lead', f.sectionLead, true]]} />
-      </Group>
-      <Group>
-        <List title={f.services} noun={f.service} lists={[section('services')]} blank={newService} level={2}>
-          {([service]) => (
-            <>
-              <Texts root={service} items={[['title', f.title], ['text', f.serviceText, true]]} />
-              <List title={f.tags} noun={f.tag} lists={[service.at('ar').at('tags'), service.at('en').at('tags')]} blank="">
-                {([a, b]) => <Both label={f.tag} ar={a} en={b} />}
-              </List>
-              <ImageField label={f.icon} fields={service.at('icon')} hint={`${f.serviceIconHint} ${S.upload.hint}`} />
-            </>
-          )}
-        </List>
-      </Group>
-    </>
-  )
-}
-
-export function Process({ section }) {
-  return (
-    <>
-      <Group title={f.sectionTexts}>
-        <Texts root={section('processText')} items={[['label', f.label], ['title', f.title], ['lead', f.sectionLead, true]]} />
-      </Group>
-      <Group>
-        <List title={f.steps} noun={f.step} lists={[section('process')]} blank={{ ar: { title: '', text: '' }, en: { title: '', text: '' } }} level={2}>
-          {([step]) => <Texts root={step} items={[['title', f.title], ['text', f.stepText, true]]} />}
-        </List>
-      </Group>
-    </>
-  )
-}
-
 const PROJECT_TEXTS = ['label', 'title', 'conceptNote', 'concept', 'empty', 'viewAll', 'allTitle', 'count', 'filter', 'all', 'back', 'role', 'category', 'features', 'stack', 'suggested', 'links', 'tryIt', 'tryHint', 'screens', 'screen', 'previous', 'next', 'related', 'progress']
 
 export function ProjectTexts({ section }) {
@@ -229,7 +218,7 @@ export function ProjectTexts({ section }) {
 export function Contact({ section }) {
   return (
     <Group>
-      <Texts root={section('contact')} items={[['label', f.label], ['title', f.title], ['accent', f.accent], ['note', f.note, true], ['github', f.githubLabel], ['email', f.emailLabel], ['copy', f.copy], ['copied', f.copied], ['linkedin', f.linkedinLabel]]} />
+      <Texts root={section('contact')} items={[['label', f.label], ['title', f.title], ['accent', f.accent], ['availability', f.availability], ['note', f.note, true], ['github', f.githubLabel], ['email', f.emailLabel], ['copy', f.copy], ['copied', f.copied], ['linkedin', f.linkedinLabel]]} />
     </Group>
   )
 }
@@ -239,7 +228,7 @@ export function Interface({ section }) {
   return (
     <>
       <Group title={f.nav}>
-        {['about', 'services', 'work', 'experience', 'skills', 'contact'].map((name) => (
+        {SECTIONS.map((name) => (
           <Both key={name} label={S.tabs[name === 'work' ? 'projects' : name]} ar={ui.at('ar').at('nav').at(name)} en={ui.at('en').at('nav').at(name)} />
         ))}
       </Group>

@@ -19,20 +19,20 @@ export default function ProjectCard({ project, lang, index = 0, level: Heading =
     <li className="reveal" ref={ref} style={{ '--i': index % 3 }}>
       <article className="card" style={accentStyle(project)}>
         <div className="card__media">
-          <span className="card__num" aria-hidden="true">{project.number}</span>
-          {category && <span className="card__chip">{category}</span>}
           <Mockup project={project} lang={lang} />
         </div>
+        <div className="card__top">
+          <span className="card__num" aria-hidden="true" dir="ltr">{project.number}</span>
+          <Concept project={project} lang={lang} />
+        </div>
         <div className="card__body">
+          {category && <span className="card__chip">{category}</span>}
           <Heading className="card__title">
             <Picture className="glyph" src={project.icon} />
             <a href={`/projects/${encodeURIComponent(project.slug)}`}>{textOf(project, lang, 'title')}</a>
           </Heading>
           {summary && <p>{summary}</p>}
-          <div className="card__foot">
-            <Concept project={project} lang={lang} />
-            <span className="card__go" aria-hidden="true"><Icon name="arrow" /></span>
-          </div>
+          <span className="card__go" aria-hidden="true"><Icon name="arrow" /></span>
         </div>
       </article>
     </li>

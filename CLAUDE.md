@@ -26,3 +26,9 @@
 - Include sample projects, each with a nice tappable prototype. Every sample project carries a visible
   "نموذج تصوّري / Concept" label; no invented client names, metrics, ratings or store links.
 - Motion and 3D libraries are welcome (GSAP/ScrollTrigger, Three.js, Lenis); write the reason in README.
+
+## Owner feedback, 2026-11-30 12:11 (overrides the design direction above)
+- The owner says the reference portfolio belongs to his friend and colleague, who agrees to the design being matched.
+  Match its layout, type scale, section order and motion behaviour on all screen sizes (spec comes from the lead).
+- Colors remain ours. Never take the friend's text, personal history, projects, photos, logos or code.
+- Missing owner data is filled with clearly marked placeholders ("مثال / Example"), editable from the dashboard.

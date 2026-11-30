@@ -129,12 +129,10 @@ const skillItem = (value) => {
   if (typeof value === 'string') return value
   return isObject(value) ? fit({ name: '', icon: '' }, value) : undefined
 }
-const SERVICE_TEXT = { title: '', text: '', tags: [''] }
-const STEP_TEXT = { title: '', text: '' }
+const STUDY_TEXT = { degree: '', school: '', years: '', note: '' }
 const SECTION_SHAPES = {
   skills: [{ group: { ar: '', en: '' }, items: [skillItem] }],
-  services: [{ icon: '', ar: SERVICE_TEXT, en: SERVICE_TEXT }],
-  process: [{ ar: STEP_TEXT, en: STEP_TEXT }],
+  education: [{ example: false, ar: STUDY_TEXT, en: STUDY_TEXT }],
 }
 
 /**

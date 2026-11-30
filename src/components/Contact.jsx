@@ -1,11 +1,13 @@
 import { Fragment, useEffect, useState } from 'react'
 import { useContent } from '../content/context.js'
+import { fit } from '../lib/fit.js'
 import { useReveal } from '../lib/motion.js'
 import { shortUrl, webUrl } from '../lib/url.js'
 import Icon from './Icon.jsx'
+import { Eyebrow } from './SectionHead.jsx'
 
 /** One way to reach him: open it, or copy it. */
-function Way({ lang, title, href, shown, value }) {
+function Way({ lang, title, href, shown, value, main }) {
   const { contact } = useContent()
   const t = contact[lang]
   const [copied, setCopied] = useState(false)
@@ -21,7 +23,7 @@ function Way({ lang, title, href, shown, value }) {
   const copy = () => navigator.clipboard?.writeText(value).then(() => setCopied(true), () => {})
 
   return (
-    <li className="way">
+    <li className={main ? 'way way--main' : 'way'}>
       <a href={href} target={outside ? '_blank' : undefined} rel={outside ? 'noreferrer' : undefined}>
         <span>{title}{outside && <Icon name="out" />}</span>
         <strong>
@@ -46,17 +48,18 @@ export default function Contact({ lang }) {
   const ways = useReveal()
 
   return (
-    <section className="section contact tone-b" id="contact" aria-labelledby="contact-title">
-      <div className="wrap">
+    <section className="section contact tone-a" id="contact" aria-labelledby="contact-title">
+      <div className="wrap fit">
         <div className="reveal" ref={title}>
-          {t.label && <p className="label">{t.label}</p>}
-          <h2 id="contact-title">
+          <Eyebrow number="07">{t.label}</Eyebrow>
+          <h2 id="contact-title" style={fit(t.title, t.accent)}>
             {t.title} <span>{t.accent}</span>
           </h2>
-          <p className="contact__note">{t.note}</p>
+          {t.availability && <p className="available">{t.availability}</p>}
+          {t.note && <p className="contact__note">{t.note}</p>}
         </div>
         <ul className="ways reveal" ref={ways}>
-          {profile.email && <Way lang={lang} title={t.email} href={`mailto:${profile.email}`} shown={profile.email} value={profile.email} />}
+          {profile.email && <Way main lang={lang} title={t.email} href={`mailto:${profile.email}`} shown={profile.email} value={profile.email} />}
           {webUrl(profile.linkedin) && <Way lang={lang} title={t.linkedin} href={profile.linkedin} shown={shortUrl(profile.linkedin)} value={profile.linkedin} />}
           {webUrl(profile.github) && <Way lang={lang} title={t.github} href={profile.github} shown={shortUrl(profile.github)} value={profile.github} />}
         </ul>

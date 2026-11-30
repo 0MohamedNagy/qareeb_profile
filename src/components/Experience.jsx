@@ -1,23 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
+import { fit } from '../lib/fit.js'
 import { clamp, onScrollFrame } from '../lib/motion.js'
-import { shortUrl, webUrl } from '../lib/url.js'
+import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
 import Icon from './Icon.jsx'
+import Picture from './Picture.jsx'
+import { Eyebrow } from './SectionHead.jsx'
 
-const number = (n) => String(n).padStart(2, '0')
-
-/** A pinned panel names the job under the marker; the marker follows the scroll down the rail. */
+/** A pinned title column beside role cards that stack; a dot follows the scroll down the line. */
 export default function Experience({ lang }) {
-  const { experience, experienceText } = useContent()
+  const { experience, experienceText, stats } = useContent()
   const t = experienceText[lang]
   const list = useRef(null)
   const [active, setActive] = useState(0)
-  const current = Math.min(active, Math.max(0, experience.length - 1))
+  const numbers = [
+    stats[0]?.value && { value: stats[0].value, label: stats[0][lang] },
+    experience.length > 0 && t.companies && { value: String(experience.length), label: t.companies },
+  ].filter(Boolean)
 
   useEffect(() => {
     const el = list.current
     return onScrollFrame(() => {
-      const line = window.innerHeight * 0.55
+      const line = window.innerHeight * 0.6
       const box = el.getBoundingClientRect()
       el.style.setProperty('--p', clamp((line - box.top) / box.height).toFixed(4))
       const tops = [...el.querySelectorAll('.job')].map((job) => job.getBoundingClientRect().top)
@@ -28,16 +32,19 @@ export default function Experience({ lang }) {
   return (
     <section className="section experience tone-b" id="experience" aria-labelledby="experience-title">
       <div className="wrap experience__grid">
-        <div className="experience__side">
-          <p className="label">{t.label}</p>
-          <h2 id="experience-title">{t.title}</h2>
-          <div className="now" aria-hidden="true">
-            <span className="now__count" dir="ltr">{number(current + 1)} / {number(experience.length)}</span>
-            <strong key={current}><bdi>{experience[current]?.company}</bdi></strong>
-            <span className="now__bar">
-              {experience.map((job, i) => <i key={i} data-on={i <= current} />)}
-            </span>
-          </div>
+        <div className="experience__side fit">
+          <Eyebrow number="05">{t.label}</Eyebrow>
+          <h2 id="experience-title" style={fit(t.title)}>{t.title}</h2>
+          {numbers.length > 0 && (
+            <dl className="minis">
+              {numbers.map((item, index) => (
+                <div key={index}>
+                  <dt><bdi dir="ltr">{item.value}</bdi></dt>
+                  <dd>{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
 
         <div className="timeline" ref={list}>
@@ -49,21 +56,27 @@ export default function Experience({ lang }) {
             {experience.map((job, i) => {
               const item = job[lang]
               return (
-                <li className="job" key={i} data-active={i === current}>
-                  <div className="job__card">
-                    {job.current && <p className="job__now">{t.now}</p>}
-                    <h3><bdi>{job.company}</bdi></h3>
-                    <p className="job__role">{item.role}</p>
-                    {item.about && <p className="job__about">{item.about}</p>}
-                    {item.points?.some(Boolean) && (
-                      <ul className="ticks">{item.points.filter(Boolean).map((point, n) => <li key={n}>{point}</li>)}</ul>
-                    )}
-                    {webUrl(job.url) && (
-                      <a className="job__link" href={job.url} target="_blank" rel="noreferrer">
-                        <bdi dir="ltr">{shortUrl(job.url).split('/')[0]}</bdi><Icon name="out" />
-                      </a>
-                    )}
+                <li className="job" key={i} data-active={i === active} style={{ '--i': i }}>
+                  <div className="job__top">
+                    <span className="job__tile" aria-hidden="true">
+                      {imageUrl(job.logo) ? <Picture src={job.logo} /> : [...(job.company ?? '')][0]}
+                    </span>
+                    <p className="job__chips">
+                      {job.current && t.now && <span className="chip chip--now">{t.now}</span>}
+                      {item.type && <span className="chip">{item.type}</span>}
+                    </p>
                   </div>
+                  <h3><bdi>{job.company}</bdi></h3>
+                  {item.role && <p className="job__role">{item.role}</p>}
+                  {item.about && <p className="job__about">{item.about}</p>}
+                  {item.points?.some(Boolean) && (
+                    <ul className="ticks">{item.points.filter(Boolean).map((point, n) => <li key={n}>{point}</li>)}</ul>
+                  )}
+                  {webUrl(job.url) && (
+                    <a className="job__link" href={job.url} target="_blank" rel="noreferrer">
+                      <bdi dir="ltr">{shortUrl(job.url).split('/')[0]}</bdi><Icon name="out" />
+                    </a>
+                  )}
                 </li>
               )
             })}

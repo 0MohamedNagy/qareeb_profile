@@ -4,9 +4,11 @@
   --cobalt-deep: #1a2f9e;
   --amber: #ffb224;
   --paper: #f6f1e6;
-  --navy: #0a1230;
+  --navy: #0a1230; /* ink on amber */
+  --night: #060a1a; /* near-black navy of the dark sections */
 
-  --font: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font: 'Manrope', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
   /* Type: 15-17 body, 20-22 card titles, 26-38 section titles, 31-52 headline. */
   --step-micro: 0.75rem;
   --step-small: 0.8125rem;
@@ -15,11 +17,13 @@
   --step-card: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
   --step-title: clamp(1.625rem, 1.25rem + 1.55vw, 2.375rem);
   --step-hero: clamp(1.9375rem, 1.42rem + 2.2vw, 3.25rem);
-  --step-staged: clamp(1.625rem, 1.1rem + 2.1vw, 2.875rem);
-  --step-signature: clamp(2.75rem, 1.4rem + 4.6vw, 5.5rem);
+  /* Home page, measured at 375px and 1440px wide and scaled up to 1920px. */
+  --text: clamp(1rem, 0.956rem + 0.188vw, 1.5rem); /* 16 to 18 */
+  --heading: clamp(2.25rem, 4.17vw, 5rem); /* 60 at 1440 */
 
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section: clamp(3.5rem, 7vw, 6rem);
+  --gutter: clamp(1.5rem, 4vw, 4rem);
+  --section: clamp(6rem, 8.9vw, 10.67rem); /* 96 to 128 */
+  --section-s: clamp(5rem, 7.8vw, 9.33rem); /* 80 to 112 */
   --radius-s: 0.625rem;
   --radius: 1rem;
   --radius-l: 1.5rem;
@@ -43,8 +47,8 @@
 }
 
 .tone-b {
-  --bg: var(--navy);
-  --surface: #131d48;
+  --bg: var(--night);
+  --surface: #10183a;
   --fg: #f6f1e6;
   --muted: #bac1dc;
   --dim: #69739d;
@@ -54,8 +58,8 @@
 }
 
 :root[data-theme='dark'] .tone-a {
-  --bg: #070c1f;
-  --surface: #101938;
+  --bg: #0b1128;
+  --surface: #131c3f;
   --fg: #f3eee3;
   --muted: #adb5d1;
   --dim: #616b93;
@@ -65,8 +69,8 @@
 }
 
 :root[data-theme='dark'] .tone-b {
-  --bg: #121b45;
-  --surface: #1b2759;
+  --bg: #03050f;
+  --surface: #0e1533;
   --dim: #7882ad;
   --muted: #c0c7e2;
 }

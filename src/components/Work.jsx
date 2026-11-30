@@ -30,7 +30,7 @@ export default function Work({ lang }) {
   return (
     <section className="section work tone-b" id="work" aria-labelledby="work-title">
       <div className="wrap">
-        <SectionHead id="work-title" label={t.label} title={t.title}
+        <SectionHead id="work-title" number="03" label={t.label} title={t.title}
           lead={list.some((project) => project.concept) ? t.conceptNote : ''} />
         {list.length === 0 ? (
           <Empty lang={lang} />

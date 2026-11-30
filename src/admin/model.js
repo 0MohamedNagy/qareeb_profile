@@ -59,14 +59,7 @@ function pair(data, name, blank) {
 
 const cleaners = {
   about: (data) => pair(pair(pair(pair(data, 'title', ''), 'body', ''), 'points', { title: '', text: '' }), 'facts', { value: '', label: '' }),
-  services: (data) => data
-    .map((service) => ({
-      ...service,
-      ar: { ...service.ar, tags: (service.ar?.tags ?? []).filter(Boolean) },
-      en: { ...service.en, tags: (service.en?.tags ?? []).filter(Boolean) },
-    }))
-    .filter((service) => !blankValue(service)),
-  process: (data) => data.filter((step) => !blankValue(step)),
+  education: (data) => data.filter((study) => !blankValue({ ...study, example: false })),
   stats: (data) => data.filter((stat) => !blankValue(stat)),
   experience: (data) =>
     data.map((job) => pair(job, 'points', '')).filter((job) => !blankValue({ ...job, current: false })),

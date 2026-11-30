@@ -3,12 +3,13 @@ import { useContent } from '../content/context.js'
 import { onScrollFrame } from '../lib/motion.js'
 import { lockScroll } from '../lib/smooth.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
-import { SECTIONS } from '../lib/sections.js'
+import { SECTIONS, shownSections } from '../lib/sections.js'
 import Icon from './Icon.jsx'
 import Mark from './Mark.jsx'
 
 export default function Header({ lang, theme, onLang, onTheme, home }) {
-  const { profile, ui } = useContent()
+  const content = useContent()
+  const { profile, ui } = content
   const t = ui[lang]
   const other = lang === 'ar' ? 'en' : 'ar'
   const wide = useMediaQuery('(min-width: 64rem)')
@@ -68,7 +69,7 @@ export default function Header({ lang, theme, onLang, onTheme, home }) {
 
         <nav className="nav" id="site-nav" aria-label={t.menu}>
           <ul>
-            {SECTIONS.map((id, index) => (
+            {shownSections(content).map((id, index) => (
               <li key={id} style={{ '--i': index }}>
                 <a href={home ? `#${id}` : `/#${id}`} aria-current={current === id ? 'location' : undefined} onClick={close}>
                   {t.nav[id]}
@@ -79,7 +80,7 @@ export default function Header({ lang, theme, onLang, onTheme, home }) {
         </nav>
 
         <div className="header__tools">
-          <button type="button" className="tool tool--lang" lang={other} onClick={onLang}>
+          <button type="button" className="tool tool--lang" lang={other} aria-label={t.langSwitch} onClick={onLang}>
             <span className="tool__long">{t.langSwitch}</span>
             <span className="tool__short" aria-hidden="true">{other === 'en' ? 'EN' : 'ع'}</span>
           </button>

@@ -12,8 +12,8 @@ export const profile = {
 }
 
 export const ui = {
-  ar: { nav: { about: 'عنّي', services: 'بقدّم إيه', work: 'المشاريع', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'للأعلى', scroll: 'مرّر لأسفل', skip: 'تخطّى للمحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'الصفحة دي مش موجودة.', loading: 'بنحمّل…' },
-  en: { nav: { about: 'About', services: 'Services', work: 'Work', experience: 'Experience', skills: 'Skills', contact: 'Contact' }, langSwitch: 'العربية', theme: 'Toggle theme', menu: 'Menu', top: 'Back to top', scroll: 'Scroll', skip: 'Skip to content', pause: 'Pause motion', play: 'Play motion', home: 'Home', notFound: 'This page does not exist.', loading: 'Loading…' },
+  ar: { nav: { about: 'عنّي', work: 'المشاريع', education: 'التعليم', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' }, langSwitch: 'English', theme: 'تبديل المظهر', menu: 'القائمة', top: 'للأعلى', scroll: 'مرّر لأسفل', skip: 'تخطّى للمحتوى', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', home: 'الرئيسية', notFound: 'الصفحة دي مش موجودة.', loading: 'بنحمّل…' },
+  en: { nav: { about: 'About', work: 'Work', education: 'Education', experience: 'Experience', skills: 'Skills', contact: 'Contact' }, langSwitch: 'العربية', theme: 'Toggle theme', menu: 'Menu', top: 'Back to top', scroll: 'Scroll', skip: 'Skip to content', pause: 'Pause motion', play: 'Play motion', home: 'Home', notFound: 'This page does not exist.', loading: 'Loading…' },
 }
 
 export const hero = {
@@ -30,7 +30,7 @@ export const stats = [
 export const about = {
   ar: {
     label: 'عنّي',
-    title: ['أفهم البيزنس،', 'أصمّم الحل،', 'وأسلّم التطبيق.'],
+    title: ['أفهم.', 'أصمّم.', 'أسلّم.'],
     body: [
       'الكود عندي وسيلة. قبل أول شاشة بسأل: مين هيستخدمها؟ وإيه القرار اللي المفروض تسهّله؟',
       'في AmanX أنا مسؤول عن تطبيق الموبايل بشكل كامل، وبقود فريق الموبايل.',
@@ -38,14 +38,14 @@ export const about = {
     ],
     points: [{ title: 'قيادة تقنية', text: 'مسؤولية عن تطبيق الموبايل وقيادة فريقه.' }, { title: 'فهم البيزنس', text: 'قرارات تقنية مبنية على احتياج المستخدم وصاحب المشروع.' }],
     facts: [
-      { value: 'AmanX', label: 'مطوّر Flutter أول وقائد فريق الموبايل' },
-      { value: 'Wazin', label: 'تطوير تطبيقات الموبايل قبلها' },
-      { value: 'Flutter', label: 'تطبيق واحد لـ iOS و Android' },
+      { value: '4+', label: 'سنوات في تطبيقات الموبايل' },
+      { value: '2', label: 'محطتين: AmanX وقبلها Wazin' },
+      { value: '2', label: 'منصتين بـ Flutter: iOS و Android' },
     ],
   },
   en: {
     label: 'About',
-    title: ['Understand the business,', 'design the solution,', 'ship the app.'],
+    title: ['Think.', 'Design.', 'Ship.'],
     body: [
       'Code is the tool. Before the first screen I ask who will use it and which decision it should make easier.',
       'At AmanX I am responsible for the mobile application as a whole and lead the mobile team.',
@@ -53,58 +53,39 @@ export const about = {
     ],
     points: [{ title: 'Technical leadership', text: 'Responsible for the mobile app and leading its team.' }, { title: 'Business sense', text: 'Technical decisions driven by what users and owners need.' }],
     facts: [
-      { value: 'AmanX', label: 'Senior Flutter Developer and Mobile Team Lead' },
-      { value: 'Wazin', label: 'Mobile development before that' },
-      { value: 'Flutter', label: 'One app for iOS and Android' },
+      { value: '4+', label: 'years building mobile apps' },
+      { value: '2', label: 'companies: AmanX, and Wazin before it' },
+      { value: '2', label: 'platforms with Flutter: iOS and Android' },
     ],
   },
 }
 
-export const servicesText = {
-  ar: { label: 'بقدّم إيه', title: 'من الفكرة لتطبيق في إيد المستخدم', lead: 'الحاجات اللي أقدر أمسكها في مشروع موبايل.' },
-  en: { label: 'What I do', title: 'From an idea to an app in someone’s hand', lead: 'The parts of a mobile project I can take on.' },
-}
-
-export const services = [
-  { icon: '',
-    ar: { title: 'تطبيقات Flutter', text: 'تطبيق واحد لـ iOS و Android بواجهات واضحة، بالعربي من اليمين للشمال وبالإنجليزي.', tags: ['iOS', 'Android', 'RTL و LTR'] },
-    en: { title: 'Flutter apps', text: 'One app for iOS and Android with clear screens, right-to-left Arabic and left-to-right English.', tags: ['iOS', 'Android', 'RTL and LTR'] } },
-  { icon: '',
-    ar: { title: 'هيكلة وبنية الكود', text: 'تقسيم الطبقات وإدارة الحالة بحيث الكود يتفهم ويتختبر ويكبر بهدوء.', tags: ['Clean Architecture', 'إدارة الحالة', 'اختبارات'] },
-    en: { title: 'App architecture', text: 'Layers and state management set up so the code can be read, tested and grown calmly.', tags: ['Clean Architecture', 'State management', 'Testing'] } },
-  { icon: '',
-    ar: { title: 'قيادة فريق الموبايل', text: 'تقسيم الشغل، مراجعة الكود، والاتفاق على طريقة عمل الفريق كله يمشي عليها.', tags: ['توزيع المهام', 'مراجعة الكود', 'متابعة التسليم'] },
-    en: { title: 'Mobile team leadership', text: 'Splitting the work, reviewing code and agreeing on one way of working the whole team follows.', tags: ['Planning', 'Code review', 'Delivery'] } },
-  { icon: '',
-    ar: { title: 'تحليل الاحتياج', text: 'تحويل كلام صاحب المشروع لمستخدمين وخطوات وشاشات قبل ما أي كود يتكتب.', tags: ['مسارات المستخدم', 'تحديد النطاق', 'أولويات'] },
-    en: { title: 'Requirements analysis', text: 'Turning what the owner says into users, steps and screens before any code is written.', tags: ['User flows', 'Scope', 'Priorities'] } },
+// PLACEHOLDERS, not facts: the owner has not given his education yet. Items with `example: true`
+// carry a visible "مثال / Example" badge. Replace them from the dashboard, or empty the list to
+// hide the section.
+const sampleStudy = (ar, en) => ({ example: true, ar, en })
+export const education = [
+  sampleStudy(
+    { degree: 'مثال: الدرجة الجامعية', school: 'مثال: اسم الجامعة والكلية', years: 'سنة البداية – سنة التخرج', note: 'سطر عن التخصص أو مشروع التخرج.' },
+    { degree: 'Example: university degree', school: 'Example: university and faculty', years: 'Start year – graduation year', note: 'A line about the major or the graduation project.' }),
+  sampleStudy(
+    { degree: 'مثال: برنامج تدريبي', school: 'مثال: جهة التدريب', years: 'سنة الإتمام', note: 'أهم اللي اتعلمته في البرنامج.' },
+    { degree: 'Example: training programme', school: 'Example: training provider', years: 'Year completed', note: 'What the programme covered.' }),
+  sampleStudy(
+    { degree: 'مثال: شهادة أو دورة', school: 'مثال: الجهة المانحة', years: 'سنة الحصول عليها', note: 'ليه الشهادة دي مهمة لشغلك.' },
+    { degree: 'Example: certificate or course', school: 'Example: issuing body', years: 'Year awarded', note: 'Why this certificate matters to the work.' }),
 ]
 
-export const processText = {
-  ar: { label: 'طريقة الشغل', title: 'خطوة ورا خطوة', lead: 'كل مرحلة بتطلّع حاجة تقدر تشوفها وتقول رأيك فيها.' },
-  en: { label: 'How I work', title: 'One step after another', lead: 'Each stage produces something you can look at and comment on.' },
+export const educationText = {
+  ar: { label: 'التعليم', title: 'اتعلمت فين', lead: 'الدراسة والتدريب اللي وراهم الشغل.', example: 'مثال' },
+  en: { label: 'Education', title: 'Where I learned', lead: 'The study and training behind the work.', example: 'Example' },
 }
-
-export const process = [
-  { ar: { title: 'فهم الاحتياج', text: 'مين المستخدم، وإيه المشكلة، وإيه اللي لو اتحل يبقى التطبيق نجح.' },
-    en: { title: 'Understand the need', text: 'Who the user is, what hurts today and what has to be solved for the app to be worth it.' } },
-  { ar: { title: 'تحديد النطاق', text: 'نفصل الأساسي عن اللي ممكن يستنى، ونتفق على أول نسخة.' },
-    en: { title: 'Set the scope', text: 'Separate what is essential from what can wait, and agree on the first version.' } },
-  { ar: { title: 'رسم المسارات', text: 'الشاشات وترتيبها وحالات الفراغ والخطأ قبل التنفيذ.' },
-    en: { title: 'Map the flows', text: 'Screens, their order, and the empty and error states, before building.' } },
-  { ar: { title: 'البناء', text: 'هيكلة واضحة، وأجزاء صغيرة بتتسلّم وتتجرّب أول بأول.' },
-    en: { title: 'Build', text: 'A clear structure, delivered in small parts that can be tried as they arrive.' } },
-  { ar: { title: 'المراجعة والاختبار', text: 'مراجعة كود وتجربة على أجهزة ومقاسات ولغتين.' },
-    en: { title: 'Review and test', text: 'Code review, then trying it on devices, sizes and both languages.' } },
-  { ar: { title: 'الإطلاق والمتابعة', text: 'تجهيز النسخة للمتاجر، ومتابعة الملاحظات بعد ما الناس تستخدمه.' },
-    en: { title: 'Release and follow up', text: 'Prepare the store build, then follow what people report once they use it.' } },
-]
 
 export const experience = [
-  { company: 'AmanX', current: true, url: 'https://amanx.sa',
-    ar: { role: 'مطوّر Flutter أول · قائد فريق الموبايل', about: 'منصة سعودية لإدارة شركات الحراسة الأمنية.', points: ['مسؤول عن تطبيق الموبايل في المشروع بشكل عام', 'قيادة فريق الموبايل'] },
-    en: { role: 'Senior Flutter Developer · Mobile Team Lead', about: 'A Saudi platform for managing security guard companies.', points: ['Responsible for the project’s mobile application as a whole', 'Leading the mobile team'] } },
-  { company: 'Wazin · وازن', current: false, url: '', ar: { role: 'تطوير تطبيقات الموبايل', about: '', points: [] }, en: { role: 'Mobile development', about: '', points: [] } },
+  { company: 'AmanX', current: true, url: 'https://amanx.sa', logo: '',
+    ar: { type: 'قيادة وتطوير', role: 'مطوّر Flutter أول · قائد فريق الموبايل', about: 'منصة سعودية لإدارة شركات الحراسة الأمنية.', points: ['مسؤول عن تطبيق الموبايل في المشروع بشكل عام', 'قيادة فريق الموبايل'] },
+    en: { type: 'Lead and build', role: 'Senior Flutter Developer · Mobile Team Lead', about: 'A Saudi platform for managing security guard companies.', points: ['Responsible for the project’s mobile application as a whole', 'Leading the mobile team'] } },
+  { company: 'Wazin · وازن', current: false, url: '', logo: '', ar: { type: 'تطوير', role: 'تطوير تطبيقات الموبايل', about: '', points: [] }, en: { type: 'Development', role: 'Mobile development', about: '', points: [] } },
 ]
 
 // Sample concept apps: invented products with sample data, not client work. They are marked
@@ -165,8 +146,12 @@ export const skills = [
 ]
 
 export const skillsText = { ar: { label: 'المهارات', title: 'اللي بشتغل بيه' }, en: { label: 'Skills', title: 'What I work with' } }
-export const experienceText = { ar: { label: 'الخبرة', title: 'فين اشتغلت', now: 'حاليًا' }, en: { label: 'Experience', title: 'Where I have worked', now: 'Now' } }
+export const experienceText = {
+  ar: { label: 'الخبرة', title: 'فين اشتغلت', now: 'حاليًا', companies: 'أماكن اشتغلت فيها' },
+  en: { label: 'Experience', title: 'Where I have worked', now: 'Now', companies: 'companies so far' },
+}
+// `availability` shows as a badge only when filled in.
 export const contact = {
-  ar: { label: 'تواصل', title: 'عندك فكرة تطبيق؟', accent: 'خلّينا نبنيها.', note: 'ابعت لي تفاصيل المشروع أو الفرصة.', github: 'حسابي على GitHub', email: 'البريد', copy: 'نسخ', copied: 'اتنسخ', linkedin: 'LinkedIn' },
-  en: { label: 'Contact', title: 'Have an app in mind?', accent: "Let's build it.", note: 'Send me the details of your project or role.', github: 'My GitHub', email: 'Email', copy: 'Copy', copied: 'Copied', linkedin: 'LinkedIn' },
+  ar: { label: 'تواصل', title: 'خلّينا نبني', accent: 'تطبيقك.', availability: '', note: 'عندك فكرة تطبيق؟ ابعت لي تفاصيل المشروع أو الفرصة.', github: 'حسابي على GitHub', email: 'البريد', copy: 'نسخ', copied: 'اتنسخ', linkedin: 'LinkedIn' },
+  en: { label: 'Contact', title: "Let's build your", accent: 'app.', availability: '', note: 'Have an app in mind? Send me the details of your project or role.', github: 'My GitHub', email: 'Email', copy: 'Copy', copied: 'Copied', linkedin: 'LinkedIn' },
 }

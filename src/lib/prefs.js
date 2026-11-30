@@ -47,7 +47,7 @@ export function useTheme() {
     document.documentElement.dataset.theme = theme
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#070c1f' : '#f6f1e6')
+      ?.setAttribute('content', theme === 'dark' ? '#0b1128' : '#f6f1e6')
   }, [theme])
 
   const toggle = () => {

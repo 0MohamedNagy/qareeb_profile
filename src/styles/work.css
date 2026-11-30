@@ -1,104 +1,130 @@
-/* ---------- Project cards ---------- */
+/* ---------- Project cards: 3:4, the picture fills the card and the text lies over its foot ---------- */
+.work {
+  overflow: clip;
+  padding-block: var(--section-s);
+}
+
 .cards {
   display: grid;
   gap: 1.25rem;
+  width: min(100% - 1.375rem, 28rem);
+  margin-inline: auto;
 }
 
 .cards > li {
   display: grid;
+  min-width: 0;
 }
 
-@media (min-width: 42rem) {
+@media (min-width: 40rem) {
   .cards {
     grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  /* An odd last card sits in the middle. */
+  .cards > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.625rem);
   }
 }
 
-@media (min-width: 62rem) {
+@media (min-width: 60rem) {
   .cards {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, max(56rem, 80.3vw));
+  }
+
+  .cards > li:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
   }
 
   /* The featured row: the middle card sits lower. */
   .cards--featured {
-    padding-bottom: 2.5rem;
+    padding-bottom: 2.8125rem;
   }
 
   .cards--featured > li:nth-child(2) {
     position: relative;
-    top: 2.5rem;
+    top: 2.8125rem;
   }
 }
 
 .card {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  container-type: inline-size;
+  aspect-ratio: 305 / 377;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  background: var(--surface);
-  color: var(--fg);
-  transition: translate 0.4s var(--ease), box-shadow 0.4s, border-color 0.3s;
+  background: var(--hue);
+  color: #fff;
+  isolation: isolate;
 }
 
-.card:hover,
-.card:focus-within {
-  translate: 0 -6px;
-  border-color: var(--accent);
-  box-shadow: 0 1.5rem 3rem -1rem rgb(3 8 28 / 0.4);
+@media (min-width: 40rem) {
+  .card {
+    aspect-ratio: 3 / 4;
+  }
 }
 
 .card__media {
-  position: relative;
-  height: 22rem;
-  overflow: hidden;
-  background: var(--hue);
-  isolation: isolate;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  transition: scale 0.7s var(--ease);
 }
 
 /* Layered shapes behind the phone, in the project's own colour. */
 .card__media::before {
   content: '';
   position: absolute;
-  z-index: -1;
-  inset: 38% -30% -45%;
+  inset: 30% -30% -40%;
   border-radius: 2.5rem;
   background: rgb(255 255 255 / 0.14);
   box-shadow: 0 -3.5rem 0 -1.25rem rgb(255 255 255 / 0.08);
   rotate: -14deg;
-  transition: rotate 0.7s var(--ease), translate 0.7s var(--ease);
 }
 
-.card:hover .card__media::before {
-  translate: 0 -1.25rem;
-  rotate: -6deg;
+.card:hover .card__media,
+.card:focus-within .card__media {
+  scale: 1.07;
 }
 
-.card__num,
-.card__chip {
+/* The shade that keeps the white text readable on any picture. */
+.card::after {
+  content: '';
   position: absolute;
-  z-index: 1;
-  top: 0.9rem;
+  z-index: -1;
+  inset: 28% 0 0;
+  background: linear-gradient(transparent, rgb(4 7 20 / 0.82) 42%, rgb(4 7 20 / 0.96));
+}
+
+.card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
 }
 
 .card__num {
-  inset-inline-start: 1rem;
   color: var(--on-hue);
-  font-size: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   font-weight: 700;
-  line-height: 1.3;
+  letter-spacing: 0.2rem;
 }
 
-.card__chip {
-  inset-inline-end: 0.9rem;
-  max-width: 70%;
-  padding: 0.15rem 0.75rem;
-  border-radius: 99rem;
-  background: #fff;
-  color: #0a1230;
-  font-size: var(--step-micro);
-  font-weight: 700;
+.card__top .concept {
+  margin-inline-start: auto;
+  border-color: rgb(255 255 255 / 0.7);
+  background: rgb(4 7 20 / 0.82);
+  color: #fff;
 }
 
 .mockup {
@@ -110,20 +136,35 @@
 
 .mockup__phone {
   position: absolute;
-  top: 3.75rem;
+  top: 3.5rem;
   left: 50%;
   translate: -50% 0;
-  transition: translate 0.6s var(--ease), rotate 0.6s var(--ease);
 }
 
 .mockup__phone > .px,
 .mockup__phone.shot {
-  zoom: 0.74;
+  zoom: 0.66;
 }
 
-.card:hover .mockup__phone {
-  rotate: -4deg;
-  translate: -50% -1rem;
+@container (min-width: 19rem) {
+  .mockup__phone > .px,
+  .mockup__phone.shot {
+    zoom: 0.76;
+  }
+}
+
+@container (min-width: 22rem) {
+  .mockup__phone > .px,
+  .mockup__phone.shot {
+    zoom: 0.9;
+  }
+}
+
+@container (min-width: 28rem) {
+  .mockup__phone > .px,
+  .mockup__phone.shot {
+    zoom: 1.12;
+  }
 }
 
 .mockup__cover,
@@ -134,18 +175,34 @@
 }
 
 .card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.1rem 1.25rem 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-self: end;
+  align-items: end;
+  gap: 0.5rem 0.75rem;
+  padding: 1.25rem;
+}
+
+.card__body > :not(.card__go) {
+  grid-column: 1;
+}
+
+.card__chip {
+  justify-self: start;
+  padding: 0.15rem 0.75rem;
+  border-radius: 99rem;
+  background: #fff;
+  color: #0a1230;
+  font-size: var(--step-micro);
+  font-weight: 700;
 }
 
 .card__title {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: var(--step-card);
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  font-weight: 800;
 }
 
 .card__title a {
@@ -170,35 +227,35 @@
 }
 
 .card__body p {
-  color: var(--muted);
-  font-size: 0.9375rem;
+  display: -webkit-box;
+  overflow: hidden;
+  color: #dfe3f5;
+  font-size: var(--step-small);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
+.work .card__body p {
+  display: none;
 }
 
 .card__go {
   display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 3;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-inline-start: auto;
-  border: 1px solid var(--line);
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 50%;
   transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 }
 
 .card:hover .card__go,
 .card:focus-within .card__go {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--amber);
+  background: var(--amber);
+  color: #0a1230;
 }
 
 .concept {
@@ -214,7 +271,7 @@
 .work__more {
   display: flex;
   justify-content: center;
-  margin-top: 2.25rem;
+  margin-top: clamp(2.5rem, 4vw, 4rem);
 }
 
 .count {

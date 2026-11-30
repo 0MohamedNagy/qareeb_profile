@@ -16,9 +16,14 @@ npm run preview   # serve dist/
 
 ## Content
 
-The site text is in `src/content/portfolio.js`. Empty values render nothing: `email`, `linkedin`
-and `photo` appear once filled in (without a photo the about section draws a monogram). An empty
-`services` or `process` list hides that section.
+The site text is in `src/content/portfolio.js`. Empty values render nothing: `email`, `linkedin`,
+`photo` and `contact.<lang>.availability` (a badge) appear once filled in; without a photo the hero
+frame shows a monogram. An empty `education` list hides that section and its links.
+
+The home page order is: hero, about, projects, education, experience, skills, contact, footer.
+
+**Placeholders to replace:** the three `education` items are examples, not facts. They carry
+`example: true`, which shows a "مثال / Example" badge.
 
 `projects` holds six **sample concept apps**: invented names and sample data, each labelled
 "نموذج تصوّري / Concept". They show until a project is published from the dashboard, or can be
@@ -32,8 +37,11 @@ Optional fields:
 
 | Where | Field |
 | --- | --- |
-| `profile` | `photo` (image URL), shown in the framed portrait |
-| `about.<lang>.points[]`, `services[]` | `icon` (image URL) |
+| `profile` | `photo` (image URL), the portrait on the first screen (cropped to 3:4) |
+| `about.<lang>.points[]` | `icon` (image URL) |
+| `education[]` | `{ example, ar: { degree, school, years, note }, en }` |
+| `experience[]` | `logo` (image URL; else the company initial), `<lang>.type` (small chip) |
+| `contact.<lang>` | `availability` |
 | `skills[].items[]` | a name, or `{ name, icon }` |
 | `projects[]` | `id`, `slug`, `concept`, `accent`, `demo`, `screens`, `ar`, `en`, `stack`, `icon`, `cover`, `links` (see `docs/team/13-cms.md`) |
 
@@ -69,12 +77,18 @@ Each large one is a separate chunk, requested only where it is used (sizes are g
 - `lenis` (about 6 kB): smooth mouse-wheel scrolling, which CSS `scroll-behavior` cannot do. It moves
   the native scroll position, so sticky sections and scroll effects keep working. Not loaded under
   reduced motion.
-- `gsap` with ScrollTrigger (about 45 kB): ties the sideways "how I work" row to the scroll, including
-  recalculation on resize. Loaded only on wide, tall screens with motion allowed; otherwise the steps
-  stack. GSAP has its own no-charge licence (not MIT): https://gsap.com/standard-license
-- `three` (about 143 kB): the 3D hero object, built from primitives (`src/lib/hero3d.js`). Loaded after
-  the first paint; skipped under reduced motion, data saving or without WebGL 2, where a CSS version
-  shows. This chunk is why `chunkSizeWarningLimit` is raised in `vite.config.js`.
+
+The wireframe solid behind the portrait is drawn on a 2D canvas (`src/lib/polyhedron.js`), the pinned
+education panels use CSS `position: sticky` plus one scroll listener, and skill tiles are lettered
+monograms drawn by the page, so there is no 3D, animation or icon library.
+
+Fonts come from Google Fonts: Manrope (SIL Open Font License; its heaviest weight is 800) and IBM Plex
+Sans Arabic (SIL Open Font License).
+
+## Motion
+
+Reduced motion turns off the entrance, smooth scrolling, marquees and every transition; the education
+panels become a vertical stack (also on screens shorter than 34rem) and the wireframe is a still frame.
 
 ## Layout
 
@@ -83,7 +97,7 @@ Each large one is a separate chunk, requested only where it is used (sizes are g
 - `src/prototypes/` the six built-in interactive phone apps (one chunk)
 - `src/admin/` the dashboard; its wording is in `strings.js`
 - `src/content/` text and the content context
-- `src/lib/` routing, motion, smooth scrolling, 3D object, language and theme, URL checks
+- `src/lib/` routing, motion, smooth scrolling, wireframe canvas, heading fit, language and theme, URL checks
 - `src/styles/` `tokens.css` (colours, type scale, spacing), `base.css`, `chrome.css`, `hero.css`,
   `sections.css`, `work.css`
 - `public/` favicon and touch icon

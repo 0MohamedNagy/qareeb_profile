@@ -93,8 +93,8 @@ test('loadContent merges saved content and asks only for published projects, ano
   assert.equal(content.profile.extra, 'kept')
   assert.deepEqual(content.stats, [{ value: '1', ar: '', en: 'one' }])
   // Missing fields of a list item are empty, never borrowed from a default entry.
-  assert.deepEqual(content.experience, [{ company: 'C', current: false, url: '',
-    ar: { role: '', about: '', points: [] }, en: { role: 'R', about: '', points: [] } }])
+  assert.deepEqual(content.experience, [{ company: 'C', current: false, url: '', logo: '',
+    ar: { type: '', role: '', about: '', points: [] }, en: { type: '', role: 'R', about: '', points: [] } }])
   assert.deepEqual(content.hero, portfolio.hero)
   assert.equal('unknown' in content, false)
   assert.deepEqual(content.projects, [{ id: ID, image: 'u', stack: [], icon: '', cover: '', links: [],
@@ -127,21 +127,41 @@ test('skills keep both item forms; project links are always safe to render', () 
   assert.equal(content.projects[0].cover, '')
 })
 
-test('services, process and the new project fields are shaped safely', () => {
+test('education and the new project fields are shaped safely', () => {
   const content = lib.mergeContent(
-    { services: [{ en: { title: 'S', tags: ['a', 3] } }, 'junk'], process: [{ ar: { title: 'P' } }],
+    { education: [{ en: { degree: 'D', years: 2020 } }, 'junk'], services: [{ en: { title: 'S' } }],
       projectsText: { showSamples: false } },
     [{ id: ID, data: { concept: 'yes', screens: ['https://x/1.png', 7, null], demo: 4 } },
       { id: 'b', data: { concept: true, slug: 's', accent: '#112233' } }])
-  assert.deepEqual(content.services,
-    [{ icon: '', ar: { title: '', text: '', tags: [] }, en: { title: 'S', text: '', tags: ['a'] } }])
-  assert.deepEqual(content.process, [{ ar: { title: 'P', text: '' }, en: { title: '', text: '' } }])
+  const blank = { degree: '', school: '', years: '', note: '' }
+  assert.deepEqual(content.education, [{ example: false, ar: blank, en: { ...blank, degree: 'D' } }])
+  // Rows saved for the removed services and process sections are ignored.
+  assert.equal(content.services, undefined)
   assert.equal(content.projectsText.showSamples, false)
   assert.equal(content.projectsText.en.concept, portfolio.projectsText.en.concept)
   const [bad, good] = content.projects
   assert.deepEqual([bad.concept, bad.screens, bad.demo], [false, ['https://x/1.png'], ''])
   assert.deepEqual([good.concept, good.slug, good.accent], [true, 's', '#112233'])
-  for (const key of ['services', 'servicesText', 'process', 'processText']) assert.ok(lib.SECTION_KEYS.includes(key))
+  for (const key of ['education', 'educationText']) assert.ok(lib.SECTION_KEYS.includes(key))
+  for (const key of ['services', 'servicesText', 'process', 'processText']) assert.ok(!lib.SECTION_KEYS.includes(key))
+})
+
+test('an emptied education list stays empty; placeholders are marked', () => {
+  assert.deepEqual(lib.mergeContent({ education: [] }).education, [])
+  for (const study of portfolio.education) {
+    assert.equal(study.example, true)
+    assert.match(study.en.degree, /^Example/)
+    assert.match(study.ar.degree, /^مثال/)
+  }
+})
+
+test('content saved before the new fields existed still loads', () => {
+  const content = lib.mergeContent({
+    experience: [{ company: 'X', ar: { role: 'r' }, en: { role: 'r' } }],
+    contact: { en: { title: 'T' } },
+  })
+  assert.deepEqual([content.experience[0].logo, content.experience[0].en.type], ['', ''])
+  assert.equal(content.contact.en.availability, '')
 })
 
 test('sample projects are labelled concepts with unique slugs and both languages', () => {
