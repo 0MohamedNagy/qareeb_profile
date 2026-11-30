@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>اتجاه ٤ — زجاج سائل</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.glass{background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -1px 1px rgba(255,255,255,.18),inset 0 0 28px rgba(255,255,255,.07),0 24px 50px -22px rgba(0,0,0,.6)}
+.lift{transition:transform .5s cubic-bezier(.2,1.6,.4,1),background .3s}
+.lift:hover{transform:translateY(-8px) scale(1.02);background:rgba(255,255,255,.15)}
+.press{transition:transform .35s cubic-bezier(.2,1.8,.4,1)}
+.press:hover{transform:scale(1.04)}
+.press:active{transform:scale(.93,.96)}
+@keyframes drift{0%,100%{translate:0 0;scale:1}33%{translate:70px -50px;scale:1.15}66%{translate:-50px 40px;scale:.9}}
+@keyframes morph{0%,100%{border-radius:62% 38% 55% 45%/50% 60% 40% 50%}50%{border-radius:40% 60% 38% 62%/60% 42% 58% 40%}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.orb{position:absolute;pointer-events:none;animation:drift 16s ease-in-out infinite,morph 11s ease-in-out infinite}
+.bob{animation:bob 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.orb,.bob{animation:none}}
+@media (prefers-reduced-transparency:reduce){.glass{background:#1D2257;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<div dir="rtl" onPointerMove="{{ move }}" style="position:relative; overflow:hidden; min-height:2000px; background:#0D1033; color:#FFFFFF; font-family:'Readex Pro', sans-serif">
+<div aria-hidden="true" class="orb" style="width:520px; height:520px; background:#5B3DF5; top:-80px; right:-60px"></div>
+<div aria-hidden="true" class="orb" style="width:380px; height:380px; background:#FF5C7A; top:420px; left:120px; animation-delay:-5s"></div>
+<div aria-hidden="true" class="orb" style="width:230px; height:230px; background:#FFB02E; top:230px; left:430px; animation-delay:-9s"></div>
+<div aria-hidden="true" class="orb" style="width:420px; height:420px; background:#0FB89A; top:1030px; right:80px; animation-delay:-3s"></div>
+<div aria-hidden="true" class="orb" style="width:400px; height:400px; background:#5B3DF5; top:1560px; left:40px; animation-delay:-7s"></div>
+<svg aria-hidden="true" viewBox="0 0 1280 2000" preserveAspectRatio="xMidYMin slice" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none"><g fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"><path d="M-40 640C260 480 330 860 640 720S1040 380 1330 560"/><path d="M220-40C300 300 80 520 360 900S380 1400 120 1700"/><path d="M1320 1100C960 980 880 1380 560 1320S220 1560-40 1500"/></g></svg>
+<div aria-hidden="true" class="glass" style="position:absolute; width:130px; height:130px; border-radius:50%; pointer-events:none; z-index:5; background:rgba(255,255,255,.03); -webkit-backdrop-filter:blur(1px) saturate(240%) brightness(1.25); backdrop-filter:blur(1px) saturate(240%) brightness(1.25); {{ lens }}"></div>
+<div style="position:relative; box-sizing:border-box; max-width:1180px; margin:0 auto; padding:24px 28px 56px; display:flex; flex-direction:column; gap:88px">
+<div style="display:flex; flex-direction:column; gap:56px">
+<header class="glass" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; border-radius:999px; padding:12px 14px 12px 12px">
+<strong style="font-size:28px; padding-right:14px">قريب</strong>
+<nav style="display:flex; gap:26px; flex-wrap:wrap; font-size:16px"><a href="#how" style="color:#FFFFFF; text-decoration:none; padding:12px 0">إزاي تنضم</a><a href="#join" style="color:#FFFFFF; text-decoration:none; padding:12px 0">ضيف نشاطك</a></nav>
+<button type="button" class="press" style="min-height:48px; padding:0 26px; border:0; border-radius:999px; background:#FFFFFF; color:#0D1033; font-family:inherit; font-size:16px; font-weight:700; cursor:pointer">سجّل دلوقتي</button>
+</header>
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:56px">
+<div style="flex:1 1 460px; display:flex; flex-direction:column; gap:26px; align-items:flex-start">
+<h1 style="margin:0; font-size:72px; line-height:1.35; font-weight:700">اللي محتاجه<br>أقرب مما تتخيل</h1>
+<p style="margin:0; font-size:21px; line-height:1.9; max-width:520px">عيادات ومطاعم وفنيين ومشاوير، كلهم حواليك في مكان واحد، وكل خدمة بخطواتها.</p>
+<div class="glass" role="group" aria-label="المجالات" style="display:flex; flex-wrap:wrap; gap:4px; padding:8px; border-radius:34px; max-width:540px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button type="button" class="press" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height:48px; padding:0 20px; border:0; border-radius:999px; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; background:{{ c.bg }}; color:{{ c.fg }}; box-shadow:{{ c.glow }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div style="flex:1 1 340px; display:flex; justify-content:center">
+<div class="glass bob" style="width:330px; height:650px; box-sizing:border-box; border-radius:58px; padding:12px">
+<div style="height:100%; box-sizing:border-box; border-radius:46px; background:rgba(9,11,40,.55); border:1px solid rgba(255,255,255,.2); padding:18px; display:flex; flex-direction:column; gap:14px">
+<div aria-hidden="true" style="width:96px; height:26px; border-radius:99px; background:#05061A; align-self:center"></div>
+<div class="glass" style="border-radius:30px; padding:22px; display:flex; flex-direction:column; gap:6px"><span style="display:flex; align-items:center; gap:8px; font-size:13px"><span aria-hidden="true" style="width:12px; height:12px; border-radius:50%; background:{{ cur.color }}"></span>مثال من التطبيق</span><strong style="font-size:28px; line-height:1.5">{{ cur.head }}</strong><span style="font-size:15px">{{ cur.sub }}</span></div>
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="3"><button type="button" class="glass press" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="display:flex; align-items:center; justify-content:space-between; min-height:62px; padding:0 20px; border-radius:24px; font-family:inherit; font-size:17px; font-weight:600; color:#FFFFFF; cursor:pointer"><span>{{ o.label }}</span><span aria-hidden="true" style="width:22px; height:22px; box-sizing:border-box; border-radius:50%; border:2px solid #FFFFFF; background:{{ o.dot }}; transition:background .3s"></span></button></sc-for>
+<button type="button" class="press" style="margin-top:auto; min-height:60px; border:0; border-radius:999px; background:{{ cur.color }}; color:#0D1033; font-family:inherit; font-size:18px; font-weight:700; cursor:pointer; transition:background .4s">{{ cur.cta }}</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="how" style="display:flex; flex-direction:column; gap:28px">
+<h2 style="margin:0; font-size:44px; line-height:1.5">ثلاث خطوات ونشاطك معانا</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px"><article class="glass lift" style="border-radius:34px; padding:32px; display:flex; flex-direction:column; gap:12px"><span class="glass" style="width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700">١</span><h3 style="margin:0; font-size:24px">ابعت طلبك</h3><p style="margin:0; font-size:17px; line-height:1.8">اكتب بيانات نشاطك، وخد رقم طلب تحتفظ بيه.</p></article><article class="glass lift" style="border-radius:34px; padding:32px; display:flex; flex-direction:column; gap:12px"><span class="glass" style="width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700">٢</span><h3 style="margin:0; font-size:24px">نراجع ونتواصل</h3><p style="margin:0; font-size:17px; line-height:1.8">فريق قريب يراجع البيانات ويأكد معاك التفاصيل.</p></article><article class="glass lift" style="border-radius:34px; padding:32px; display:flex; flex-direction:column; gap:12px"><span class="glass" style="width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700">٣</span><h3 style="margin:0; font-size:24px">نشاطك يتفعّل</h3><p style="margin:0; font-size:17px; line-height:1.8">بعد الموافقة، يبقى نشاطك جاهز يظهر للقريبين منه.</p></article></div>
+</section>
+<section id="join" class="glass" style="border-radius:48px; padding:56px 32px; display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center">
+<h2 style="margin:0; font-size:44px; line-height:1.5">خلّي جيرانك يلاقوك</h2>
+<p style="margin:0; font-size:19px; line-height:1.9">ابعت بيانات نشاطك، وإحنا نكمل معاك.</p>
+<button type="button" class="press" style="min-height:60px; padding:0 40px; border:0; border-radius:999px; background:#FFFFFF; color:#0D1033; font-family:inherit; font-size:19px; font-weight:700; cursor:pointer">ضيف نشاطك على قريب</button>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+state = { s: 0, o: 0, x: -300, y: -300 }
+renderVals() {
+const list = [{"label": "العيادات", "head": "احجز موعدك", "sub": "اختار اليوم المناسب", "opts": ["النهارده", "بكرة", "يوم تاني"], "cta": "تأكيد الحجز", "color": "#7CF0C5"},
+{"label": "المطاعم", "head": "اطلب أكلتك", "sub": "ضيف اللي نفسك فيه", "opts": ["وجبة رئيسية", "مقبلات", "مشروبات"], "cta": "إتمام الطلب", "color": "#FFB45E"},
+{"label": "الصيانة", "head": "اطلب فني", "sub": "محتاج مساعدة في إيه؟", "opts": ["كهرباء", "سباكة", "تكييف"], "cta": "إرسال الطلب", "color": "#8FD0FF"},
+{"label": "النقل", "head": "رايح فين؟", "sub": "حدد نوع المشوار", "opts": ["مشوار قريب", "نقل عفش", "توصيل طرد"], "cta": "نشر الطلب", "color": "#FFE16B"},
+{"label": "القاعات", "head": "احجز مناسبتك", "sub": "نوع المناسبة", "opts": ["فرح", "خطوبة", "عيد ميلاد"], "cta": "طلب الحجز", "color": "#FF9AC2"}];
+const cur = list[this.state.s];
+const chips = list.map((c, i) => { const on = i === this.state.s; return { label: c.label, on: on, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#0D1033' : '#FFFFFF', glow: on ? '0 6px 24px ' + c.color : 'none', pick: () => this.setState({ s: i, o: 0 }) }; });
+const options = cur.opts.map((label, i) => { const on = i === this.state.o; return { label: label, on: on, dot: on ? cur.color : 'transparent', pick: () => this.setState({ o: i }) }; });
+const move = (e) => { const r = e.currentTarget.getBoundingClientRect(); const k = r.width ? e.currentTarget.offsetWidth / r.width : 1; this.setState({ x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k }); };
+return { cur: cur, chips: chips, options: options, move: move, lens: 'left:' + (this.state.x - 65) + 'px; top:' + (this.state.y - 65) + 'px' };
+}
+}
+</script>
+</body>
+</html>
