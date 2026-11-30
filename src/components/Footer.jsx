@@ -8,7 +8,7 @@ import Icon from './Icon.jsx'
 
 export default function Footer({ lang, home }) {
   const content = useContent()
-  const { contact, profile, projectsText, ui } = content
+  const { contact, profile, ui } = content
   const t = ui[lang]
   const to = (id) => (home ? `#${id}` : `/#${id}`)
   const elsewhere = [
@@ -30,17 +30,18 @@ export default function Footer({ lang, home }) {
             {shownSections(content).map((id) => <li key={id}><a href={to(id)}><Icon name={NAV_ICONS[id]} />{t.nav[id]}</a></li>)}
           </ul>
         </nav>
-        <div>
-          <p className="eyebrow"><span>{elsewhere.length ? contact[lang].label : projectsText[lang].label}</span></p>
-          <ul>
-            {elsewhere.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">{link.icon}{link.label}</a>
-              </li>
-            ))}
-            <li><a href="/projects"><Icon name="grid" />{projectsText[lang].viewAll}</a></li>
-          </ul>
-        </div>
+        {elsewhere.length > 0 && (
+          <div>
+            <p className="eyebrow"><span>{contact[lang].label}</span></p>
+            <ul>
+              {elsewhere.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">{link.icon}{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p className="footer__year">© {new Date().getFullYear()} {profile.name[lang]}</p>
       </div>
     </footer>

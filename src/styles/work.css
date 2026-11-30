@@ -7,7 +7,7 @@
 .cards {
   display: grid;
   gap: 1.25rem;
-  width: min(100% - 1.375rem, 28rem);
+  width: min(100%, 28rem);
   margin-inline: auto;
 }
 
@@ -33,7 +33,6 @@
 @media (min-width: 60rem) {
   .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: min(100%, max(56rem, 80.3vw));
   }
 
   .cards > li:last-child:nth-child(odd) {
@@ -225,7 +224,7 @@
   color: #dfe3f5;
   font-size: var(--step-small);
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
 
 .work .card__body p {
@@ -848,8 +847,20 @@
   margin-inline: auto;
 }
 
-.case:has(.system) {
+/* Room before the next section, inside the page's own colour. Nothing is added under the last section. */
+.system {
   padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+/* Wide screens: the web side gets the width and height its pages were drawn for. */
+@media (min-width: 85rem) {
+  .system__view {
+    width: min(100%, 68rem);
+  }
+
+  .system__view .wb {
+    height: clamp(500px, calc(100svh - 128px), 660px);
+  }
 }
 
 /* ---------- The featured app, the filter and the two web sides ---------- */
@@ -1119,7 +1130,7 @@
 .slider__dots button {
   display: grid;
   place-items: center;
-  min-width: 1.75rem;
+  min-width: 2.75rem;
   height: 2.75rem;
   padding: 0 0.25rem;
   border: 0;

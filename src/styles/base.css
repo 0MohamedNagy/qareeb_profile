@@ -78,6 +78,21 @@ svg {
   outline-offset: 3px;
 }
 
+/* A demo's own lists hand the scroll on to the page at their ends (lenis.css would hold it there).
+   Only drawers and sheets, which cover what is behind them, keep it. */
+html.lenis [data-lenis-prevent] {
+  overscroll-behavior: auto;
+}
+
+html.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior-y: auto;
+}
+
+html.lenis .hw-sheet__body[data-lenis-prevent],
+html.lenis .st-drawer__body[data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 main:focus {
   outline: none;
 }

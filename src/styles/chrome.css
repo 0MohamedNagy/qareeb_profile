@@ -437,6 +437,15 @@
   transition-delay: 0s;
 }
 
+/* Smaller screens: both step aside from demos and buttons (ContactDock.jsx marks them). */
+.to-top[data-covering],
+.dock[data-covering] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0s, 0s, 0s;
+}
+
 @media (min-width: 52rem) {
   .dock {
     display: none;
