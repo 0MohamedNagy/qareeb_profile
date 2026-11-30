@@ -5,21 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>404 | محمد ناجي</title>
+    <!-- The saved language and theme; a file of its own, because the policy allows no inline script. -->
+    <script src="/prefs.js"></script>
     <style>
       h1 { margin: 0; font-size: 1.25rem; }
+      h1[lang='en'] { font-size: 1rem; font-weight: 400; }
+      :root[lang='en'] h1[lang='en'] { font-size: 1.25rem; font-weight: 700; }
       main { display: grid; justify-items: center; gap: 0.75rem; }
       body { display: grid; place-content: center; justify-items: center; gap: 0.75rem; min-height: 100vh; margin: 0; padding: 2rem; background: #0b1128; color: #f3eee3; font-family: system-ui, sans-serif; text-align: center; }
       strong { color: #ffb224; font-size: 4rem; line-height: 1; }
       p { margin: 0; }
       a { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; border-radius: 99rem; background: #ffb224; color: #0a1230; font-weight: 700; text-decoration: none; }
+      :root[data-theme='light'] body { background: #f6f1e6; color: #0b1430; }
+      :root[data-theme='light'] strong { color: #2442d6; }
+      :root[data-theme='light'] a { background: #2442d6; color: #fff; }
+      /* English: only the English lines. */
+      :root[lang='en'] [lang='ar'] { display: none; }
     </style>
   </head>
   <body>
     <main>
     <strong aria-hidden="true">404</strong>
-    <h1>هذه الصفحة غير موجودة.</h1>
-    <p lang="en" dir="ltr">This page does not exist.</p>
-    <a href="/">العودة إلى الرئيسية · Home</a>
+    <h1 lang="ar">هذه الصفحة غير موجودة.</h1>
+    <h1 lang="en" dir="ltr">This page does not exist.</h1>
+    <a href="/"><span lang="ar">العودة إلى الرئيسية · </span><span lang="en">Home</span></a>
       </main>
   </body>
 </html>

@@ -126,7 +126,6 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: thin;
 }
 
@@ -579,6 +578,7 @@
   display: block;
   color: var(--soft);
   font-size: 11px;
+  line-height: 16px; /* a whole-pixel dock: a half pixel left to scroll would hold the wheel */
 }
 
 /* Orders */

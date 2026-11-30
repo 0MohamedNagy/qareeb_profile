@@ -554,6 +554,19 @@
   }
 }
 
+/* The smallest phones: both buttons still on the first screen. */
+@media (max-width: 22rem) and (max-height: 36rem) {
+  .hero__visual {
+    --w: 13svh;
+  }
+
+  .hero__lead {
+    margin-block: 0.5rem 0.75rem;
+    font-size: var(--step-small);
+    line-height: 1.6;
+  }
+}
+
 /* Short tablets in one column. */
 @media (min-width: 30.001rem) and (max-width: 51.999rem) and (max-height: 50rem) {
   .hero {

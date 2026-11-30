@@ -61,8 +61,11 @@ export default function Services({ lang }) {
           ))}
         </ul>
 
-        <div className="build" data-full={all}>
-          <p className="build__core"><Icon name="layers" />{offer.system}</p>
+        <div className="build" data-full={all} data-picked={chosen.length > 0 || undefined}>
+          <p className="build__core">
+            <Icon name="layers" />{offer.system}
+            {chosen.length > 0 && <b className="build__count" aria-hidden="true">{chosen.length}</b>}
+          </p>
           <div className="build__parts" aria-live="polite">
             {chosen.length === 0
               ? <p>{offer.empty}</p>

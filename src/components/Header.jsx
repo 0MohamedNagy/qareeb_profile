@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
 import { NAV_ICONS } from '../lib/iconFor.js'
+import { listProjects } from '../lib/projects.js'
+import { parsePath } from '../lib/router.js'
 import { onScrollFrame } from '../lib/motion.js'
 import { lockScroll } from '../lib/smooth.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
@@ -20,8 +22,10 @@ export default function Header({ lang, theme, onLang, onTheme, home }) {
   const toggle = useRef(null)
   const unlock = useRef(null)
   const menuOpen = open && !wide
-  // Away from the home page, the projects pages belong to "work".
-  const current = home ? passed : 'work'
+  // Away from the home page, the projects pages belong to "work"; a page that does not exist to nothing.
+  const route = parsePath(window.location.pathname)
+  const known = route.name === 'projects' || (route.name === 'project' && listProjects(content).some((p) => p.slug === route.slug))
+  const current = home ? passed : known ? 'work' : ''
 
   useEffect(
     () =>
