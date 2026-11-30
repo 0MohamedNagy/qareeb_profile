@@ -1,21 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
-import { useReducedMotion } from '../lib/motion.js'
+import { useNear, useReducedMotion } from '../lib/motion.js'
 import { textOf } from '../lib/projects.js'
+import { useSwipe } from '../lib/swipe.js'
 import FeatureCard from './FeatureCard.jsx'
 import Icon from './Icon.jsx'
 
 /**
- * The real apps side by side, one in front and the edge of the next showing. It swipes by hand and
- * moves on by itself: the bar on the current dot is the timer, so pausing it pauses the move.
- * It waits under the mouse, with keyboard focus inside or off screen, stops once the visitor takes
- * over, and never moves by itself under reduced motion.
+ * The real apps side by side, one in front and the edge of the next showing. The row moves with a
+ * single transform (work.css places it from --at), so a slide costs the browser no layout or paint.
+ * It swipes by finger, mouse or trackpad and moves on by itself: the bar on the current dot is the
+ * timer, so pausing it pauses the move. It waits under the mouse, with keyboard focus inside or off
+ * screen, stops once the visitor takes over, and never moves by itself under reduced motion.
  */
 export default function FeatureSlider({ projects, lang }) {
   const { projectsText, ui } = useContent()
   const t = projectsText[lang]
+  const view = useRef(null)
   const track = useRef(null)
   const still = useReducedMotion()
+  const near = useNear(view, '600px')
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [hover, setHover] = useState(false)
@@ -24,52 +28,61 @@ export default function FeatureSlider({ projects, lang }) {
   const count = projects.length
   const current = Math.min(active, count - 1)
 
-  // The slide most in view is the current one, however it got there.
   useEffect(() => {
-    const el = track.current
     if (!('IntersectionObserver' in window)) return undefined
-    const slides = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.intersectionRatio >= 0.6) setActive([...el.children].indexOf(entry.target))
-      },
-      { root: el, threshold: 0.6 },
-    )
-    for (const slide of el.children) slides.observe(slide)
-    const section = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: 0.35 })
-    section.observe(el)
-    return () => {
-      slides.disconnect()
-      section.disconnect()
-    }
-  }, [count])
+    const io = new IntersectionObserver((entries) => setSeen(entries.at(-1).isIntersecting), { threshold: 0.35 })
+    io.observe(view.current)
+    return () => io.disconnect()
+  }, [])
 
-  // Scrolls only the track, never the page; the distance between centres works in both directions.
-  const show = (index) => {
-    const el = track.current
-    const to = el.children[(index + count) % count].getBoundingClientRect()
-    const box = el.getBoundingClientRect()
-    el.scrollBy({ left: to.left + to.width / 2 - (box.left + box.width / 2), behavior: still ? 'auto' : 'smooth' })
-  }
+  const show = (index) => setActive((index + count) % count)
   const take = (index) => {
     setPlaying(false)
     show(index)
   }
+  // 1 where the next slide lies to the left (Arabic), -1 where it lies to the right.
+  const dir = lang === 'ar' ? 1 : -1
+  useSwipe(view, track, {
+    dir,
+    first: current === 0,
+    last: current === count - 1,
+    // A swipe stops at the ends; the buttons go round.
+    onStep: (step) => take(Math.max(0, Math.min(count - 1, current + step))),
+    onGrab: () => setPlaying(false),
+  })
+
+  const keys = (event) => {
+    const step = event.key === 'ArrowLeft' ? dir : event.key === 'ArrowRight' ? -dir : 0
+    if (!step) return
+    event.preventDefault()
+    const index = (current + step + count) % count
+    // Focus follows when it was on a card.
+    if (track.current.contains(event.target)) track.current.children[index].querySelector('a')?.focus({ preventScroll: true })
+    take(index)
+  }
 
   return (
-    <div className="slider" role="group" aria-roledescription="carousel" aria-label={t.featured}
+    <div className="slider" role="group" aria-roledescription="carousel" aria-label={t.featured} onKeyDown={keys}
       onFocus={(event) => setFocus(event.target.matches(':focus-visible'))}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setFocus(false)}>
-      <ul className="slider__track" ref={track}
+      <div className="slider__view" ref={view} data-lenis-prevent-horizontal=""
         onPointerEnter={(event) => event.pointerType === 'mouse' && setHover(true)}
-        onPointerLeave={() => setHover(false)}
-        onPointerDown={() => setPlaying(false)}
-        onWheel={(event) => Math.abs(event.deltaX) > Math.abs(event.deltaY) && setPlaying(false)}>
-        {projects.map((project, index) => (
-          <li key={project.slug} data-active={index === current}>
-            <FeatureCard project={project} lang={lang} />
-          </li>
-        ))}
-      </ul>
+        onPointerLeave={() => setHover(false)}>
+        <ul className="slider__track" ref={track} style={{ '--at': current, '--count': count, '--dir': dir }}>
+          {projects.map((project, index) => (
+            <li key={project.slug} data-active={index === current}
+              onFocus={(event) => event.target.matches(':focus-visible') && show(index)}
+              // The first press on a card at the side brings it forward; the next one opens it.
+              onClickCapture={(event) => {
+                if (index === current) return
+                event.preventDefault()
+                take(index)
+              }}>
+              <FeatureCard project={project} lang={lang} eager={near} />
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="slider__controls">
         <button type="button" className="slider__arrow slider__arrow--back" aria-label={t.previous} onClick={() => take(current - 1)}>
           <Icon name="arrow" />

@@ -167,8 +167,6 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
-  animation: wander 19s ease-in-out infinite alternate;
-  animation-play-state: paused;
 }
 
 .glow--2 {
@@ -176,18 +174,6 @@
   bottom: -25%;
   inset-inline: auto -15%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--amber) 10%, transparent), transparent);
-  animation-duration: 25s;
-  animation-direction: alternate-reverse;
-}
-
-.backdrop__view[data-live='true'] .glow {
-  animation-play-state: running;
-}
-
-@keyframes wander {
-  to {
-    transform: translate3d(14vw, 12vh, 0) scale(1.2);
-  }
 }
 
 /* The spotlight is placed by lib/pointer.js. */

@@ -492,6 +492,10 @@
   height: 1rem;
 }
 
+.hero[data-offscreen='true'] :is(.hero-backdrop, .hero__visual) {
+  visibility: hidden;
+}
+
 .hero:is([data-paused='true'], [data-offscreen='true']) :is(.hero-backdrop > *, .portrait img, .cue i),
 .hero:is([data-paused='true'], [data-offscreen='true']) .portrait::before,
 .hero:is([data-paused='true'], [data-offscreen='true']) .portrait::after {

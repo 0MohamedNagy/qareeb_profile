@@ -91,6 +91,9 @@ Each large one is a separate chunk, requested only where it is used (sizes are g
   leave as the next arrives, sheets and stories that can be pulled closed, swipes and springs. Poppins
   is the app design's own font. Both are in the demo's separate chunk, loaded when that demo opens.
 
+The project slider moves its row with one CSS transform and reads swipes with pointer and wheel
+events (`src/lib/swipe.js`), so it needs no carousel library.
+
 The wireframe solid behind the portrait is drawn on a 2D canvas (`src/lib/polyhedron.js`), "how we
 work" is held with CSS `position: sticky` plus one scroll listener (`src/lib/hold.js`), a project card
 grows into its page with the browser's View Transitions where supported, and section backgrounds and mouse

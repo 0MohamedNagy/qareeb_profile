@@ -5,8 +5,11 @@ import { accentStyle, textOf } from '../lib/projects.js'
 import { imageUrl } from '../lib/url.js'
 import Icon from './Icon.jsx'
 
+// The built-in screens have a copy at the size a card shows them (public/work/*/card/).
+const small = (url) => url.replace(/^(\/work\/(?:amanx-executive|hawaliik)\/)([\w-]+\.webp)$/, '$1card/$2')
+
 /** A real app, shown large: what it is on one side, its screens on the other. */
-export default function FeatureCard({ project, lang }) {
+export default function FeatureCard({ project, lang, eager = false }) {
   const { projectsText } = useContent()
   const t = projectsText[lang]
   const ref = useReveal()
@@ -29,7 +32,9 @@ export default function FeatureCard({ project, lang }) {
         <span className="button button--solid button--lead" aria-hidden="true">{t.open}<i><Icon name="arrow" /></i></span>
       </div>
       <div className="feature__media" data-shared="" aria-hidden="true">
-        {shots.map((url) => <img key={url} src={url} alt="" loading="lazy" decoding="async" />)}
+        {shots.map((url) => (
+          <img key={url} src={small(url)} alt="" width="438" height="915" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        ))}
       </div>
     </article>
   )

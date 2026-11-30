@@ -857,6 +857,12 @@
   position: relative;
 }
 
+/* A small picture's loop plays once, and keeps going only under the mouse or focus: several
+   endless drawings on one screen make scrolling and sliding stutter. */
+.cards .card:not(:hover, :focus-within) * {
+  animation-iteration-count: 1 !important;
+}
+
 /* The heading's link covers the whole card. */
 .card-link h3 a {
   text-decoration: none;
@@ -998,63 +1004,81 @@
 }
 
 /* The real apps side by side: swipe, use the controls, or let them move on. */
-.slider__track {
-  display: grid;
-  grid-auto-columns: 90%;
-  grid-auto-flow: column;
-  gap: clamp(0.75rem, 2vw, 1.5rem);
-  /* Room for the focus ring, which the scroll box would clip. */
+.slider__view {
+  /* Room for the focus ring. `clip`, not `hidden`: focus must never scroll the row by itself. */
   padding: 0.5rem;
   margin-inline: -0.5rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.slider__track::-webkit-scrollbar {
-  display: none;
+/* The slide in front sits in the middle; the first and last rest against their own edge. */
+.slider__track {
+  --gap: clamp(0.75rem, 2vw, 1.5rem);
+  display: flex;
+  gap: var(--gap);
+  transform: translate3d(calc(var(--dir) * clamp(0%, var(--at) * (90% + var(--gap)) - 5%, var(--count) * 90% + (var(--count) - 1) * var(--gap) - 100%) + var(--drag, 0px)), 0, 0);
+  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.slider__view[data-dragging] {
+  cursor: grabbing;
+}
+
+.slider__view[data-dragging] .slider__track {
+  transition: none;
 }
 
 .slider__track > li {
   display: grid;
+  flex: 0 0 90%;
   min-width: 0;
-  scroll-snap-align: center;
 }
 
-/* The first and last slides rest against their own edge. */
-.slider__track > li:first-child {
-  scroll-snap-align: start;
-}
-
-.slider__track > li:last-child {
-  scroll-snap-align: end;
-}
-
-/* The one in front is full size and full colour; its screens step forward as it arrives. */
+/* The one in front is full size and bright; its screens step forward as it arrives. Only
+   transforms and opacity change, so nothing is repainted while the row moves. */
 .slider__track .feature {
-  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease), scale 0.6s var(--ease), filter 0.6s var(--ease);
+  position: relative;
+  isolation: isolate;
+  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease), scale 0.65s var(--ease);
+}
+
+.slider__track .feature::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: #04060e;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease);
 }
 
 .slider__track > li[data-active='false'] .feature {
-  scale: 0.94;
-  filter: brightness(0.7) saturate(0.7);
+  scale: 0.95;
+}
+
+.slider__track > li[data-active='false'] .feature::after {
+  opacity: 0.38;
 }
 
 .slider__track .feature__media img {
-  transition: translate 0.7s var(--ease);
+  transition: translate 0.65s var(--ease);
 }
 
 .slider__track .feature__media img:nth-child(2) {
-  transition-delay: 0.08s;
+  transition-delay: 0.05s;
 }
 
 .slider__track .feature__media img:nth-child(3) {
-  transition-delay: 0.16s;
+  transition-delay: 0.1s;
 }
 
 .slider__track > li[data-active='false'] .feature__media img {
-  translate: 0 45%;
+  translate: 0 22%;
 }
 
 .slider__controls {

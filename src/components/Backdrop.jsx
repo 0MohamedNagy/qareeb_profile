@@ -3,7 +3,7 @@ import { mountBackdrop } from '../lib/backdrop.js'
 import { useReducedMotion } from '../lib/motion.js'
 
 /**
- * Decoration behind a section (which needs the `backdrop-host` class): `light` is two slow
+ * Decoration behind a section (which needs the `backdrop-host` class): `light` is two soft
  * gradient lights; the other kinds are canvas drawings. All carry the mouse spotlight.
  */
 export default function Backdrop({ variant }) {
@@ -12,26 +12,20 @@ export default function Backdrop({ variant }) {
 
   useEffect(() => {
     const view = ref.current
-    if (variant !== 'light') {
-      // A drawing is set up only when its section comes near the screen, to keep the first load light.
-      let stop
-      const near = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return
-        near.disconnect()
-        stop = mountBackdrop(view.querySelector('canvas'), variant, still)
-      }, { rootMargin: '200px' })
-      near.observe(view)
-      return () => {
-        near.disconnect()
-        stop?.()
-      }
+    // The lights are still gradients; only a canvas drawing needs setting up.
+    if (variant === 'light') return undefined
+    // A drawing is set up only when its section comes near the screen, to keep the first load light.
+    let stop
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      near.disconnect()
+      stop = mountBackdrop(view.querySelector('canvas'), variant, still)
+    }, { rootMargin: '200px' })
+    near.observe(view)
+    return () => {
+      near.disconnect()
+      stop?.()
     }
-    // The lights are CSS animations: run them only while on screen.
-    const seen = new IntersectionObserver((entries) => {
-      view.dataset.live = entries.at(-1).isIntersecting
-    })
-    seen.observe(view)
-    return () => seen.disconnect()
   }, [variant, still])
 
   return (
