@@ -19,8 +19,8 @@ export const ui = {
 }
 
 export const hero = {
-  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'فكرتك، جاهزة للإطلاق.', lead: 'نصمّم ونبني تطبيقات الموبايل ومواقع الويب ولوحات التحكم والباك إند، وفق ما يحتاجه عملك ومستخدموه.', primary: 'شاهد أعمالنا', secondary: 'ابدأ مشروعك' },
-  en: { eyebrow: 'Senior Software Engineer', headline: 'Your idea, ready to launch.', lead: 'We design and build mobile apps, websites, dashboards and backends around what your business and its users need.', primary: 'See our work', secondary: 'Start your project' },
+  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'فكرتك، جاهزة للإطلاق.', lead: 'نصمّم ونبني تطبيقات الموبايل والمواقع ولوحات المتابعة، وكل ما يعمل خلفها، بما يناسب عملك وعملاءك.', primary: 'شاهد أعمالنا', secondary: 'ابدأ مشروعك' },
+  en: { eyebrow: 'Senior Software Engineer', headline: 'Your idea, ready to launch.', lead: 'We design and build mobile apps, websites and dashboards, and everything that runs behind them, around your business and your customers.', primary: 'See our work', secondary: 'Start your project' },
 }
 
 // Optional figures under the intro ({ value, ar, en }); none are shown while the list is empty.
@@ -31,13 +31,13 @@ export const about = {
     label: 'كيف نعمل',
     title: ['نفهم.', 'نصمّم.', 'نُنجز.'],
     body: [
-      'الكود عندنا وسيلة لا غاية: نسأل أولًا من سيستخدم الشاشة، وأي قرار يجب أن تسهّله.',
+      'البرمجة عندنا وسيلة لا غاية: نسأل أولًا من سيستخدم الشاشة، وأي قرار يجب أن تسهّله.',
     ],
     points: [
-      { title: 'قيادة تقنية', text: 'خبرة في قيادة فريق تطبيقات الموبايل ومتابعة عمله حتى النشر.' },
+      { title: 'قيادة تقنية', text: 'خبرة في قيادة فريق تطبيقات الموبايل ومتابعة عمله حتى يصل التطبيق إلى المستخدمين.' },
       { title: 'فهم احتياج العمل', text: 'قرارات تقنية تنطلق من احتياج المستخدم وصاحب المشروع.' },
-      { title: 'من التطبيق إلى الخادم', text: 'موبايل وويب ولوحة تحكم وباك إند ضمن تصوّر واحد.' },
-      { title: 'بنية قابلة للنمو', text: 'Clean Architecture وإدارة حالة منظّمة، لتُضاف الميزات بثقة.' },
+      { title: 'من الفكرة إلى التشغيل', text: 'التطبيق والموقع واللوحة وما خلفها، ضمن تصوّر واحد.' },
+      { title: 'يكبر معك', text: 'نبني بطريقة منظّمة، فتُضاف ميزات جديدة لاحقًا دون البدء من جديد.' },
     ],
     facts: [],
     // The interactive example: one screen goes from questions to a sketch to a working app.
@@ -46,8 +46,8 @@ export const about = {
       who: 'من سيستخدمه؟', decision: 'ما القرار الذي تسهّله الشاشة؟', pain: 'ما الذي يعطّله اليوم؟',
       stages: [
         { text: 'قبل أي تصميم نفهم من سيستخدم التطبيق، وما الذي يريد إنجازه.', checks: ['المستخدم وهدفه', 'القرار الأهم في الشاشة', 'العقبة المطلوب إزالتها'] },
-        { text: 'نرتّب الشاشة حول ذلك القرار في رسم مبدئي، ونعدّله قبل كتابة الكود.', checks: ['المحتوى مرتّب حسب أهميته', 'إجراء رئيسي واحد وواضح', 'تعديل سريع قبل البناء'] },
-        { text: 'نبني الشاشة ونربطها بالبيانات ونختبرها. الآن دورك: التطبيق أمامك، تنقّل بين شاشاته وجرّبه.', checks: ['كود منظّم قابل للنمو', 'حالات التحميل والخطأ', 'اختبار ثم نشر'] },
+        { text: 'نرتّب الشاشة حول ذلك القرار في رسم مبدئي، ونعدّله قبل البناء.', checks: ['المحتوى مرتّب حسب أهميته', 'إجراء رئيسي واحد وواضح', 'تعديل سريع قبل البناء'] },
+        { text: 'نبني الشاشة ونربطها ببيانات حقيقية ونجرّبها. الآن دورك: التطبيق أمامك، تنقّل بين شاشاته وجرّبه.', checks: ['بناء منظّم يسهل تطويره', 'شاشات الانتظار والأخطاء', 'تجربة ثم إطلاق'] },
       ],
       ideas: [
         { name: 'متجر', demo: 'wholesale', icon: 'store', user: 'صاحب محل يعيد طلب بضاعته', problem: 'الطلب بالمكالمات ونسيان بعض الأصناف', choice: 'ماذا أطلب اليوم؟' },
@@ -59,11 +59,11 @@ export const about = {
       label: 'الخدمات', title: 'ما الذي نبنيه لك؟', lead: 'اختر ما تحتاجه، وشاهد منظومتك تتكوّن، ثم تُكمل رسالتك وترسلها.', cta: 'ابدأ مشروعك',
       add: 'أضِف', added: 'تمت الإضافة', system: 'مشروعك', empty: 'لم تختر شيئًا بعد.', send: 'تابِع إلى الرسالة', message: 'أحتاج إلى: {list}.',
       items: [
-        { icon: 'phone', title: 'تطبيقات الموبايل', text: 'تطبيقات iOS وAndroid بـ Flutter، من التصميم حتى النشر على المتجرين.' },
-        { icon: 'globe', title: 'مواقع الويب', text: 'مواقع تعريفية ومنصات تعمل بسلاسة على الموبايل والكمبيوتر.' },
-        { icon: 'grid', title: 'لوحات التحكم', text: 'لوحة لإدارة المحتوى والمستخدمين والطلبات، بصلاحيات واضحة.' },
-        { icon: 'database', title: 'الباك إند وواجهات API', text: 'قواعد بيانات وواجهات برمجية تربط أجزاء النظام ببعضها.' },
-        { icon: 'layers', title: 'منظومة متكاملة', text: 'تطبيق وموقع ولوحة تحكم وباك إند، تُصمَّم معًا لتعمل نظامًا واحدًا.' },
+        { icon: 'phone', title: 'تطبيقات الموبايل', text: 'تطبيقات تعمل على آيفون وأندرويد، من الفكرة حتى تصل إلى المتجر.' },
+        { icon: 'globe', title: 'مواقع الويب', text: 'موقع لشركتك أو متجرك، يظهر بشكل جيد ويعمل بسلاسة على الموبايل والكمبيوتر.' },
+        { icon: 'grid', title: 'لوحات المتابعة', text: 'تدير منها طلباتك وعملاءك ومحتوى موقعك من مكان واحد، ويرى كل شخص ما يخصّه فقط.' },
+        { icon: 'database', title: 'نظام البيانات والتشغيل', text: 'النظام الذي يعمل خلف الشاشات: يحفظ بياناتك ويربط أجزاء مشروعك ببعضها.' },
+        { icon: 'layers', title: 'منظومة متكاملة', text: 'تطبيق وموقع ولوحة متابعة وكل ما خلفها، تُصمَّم معًا لتعمل نظامًا واحدًا.' },
       ],
     },
   },
@@ -71,13 +71,13 @@ export const about = {
     label: 'How we work',
     title: ['Understand.', 'Design.', 'Ship.'],
     body: [
-      'Code is a means, not the goal: we first ask who will use the screen and which decision it should make easier.',
+      'Programming is a means, not the goal: we first ask who will use the screen and which decision it should make easier.',
     ],
     points: [
-      { title: 'Technical leadership', text: 'Experience leading a mobile app team through to release.' },
+      { title: 'Technical leadership', text: 'Experience leading a mobile app team until the app reaches its users.' },
       { title: 'Business sense', text: 'Technical decisions driven by what users and owners need.' },
-      { title: 'From app to server', text: 'Mobile, web, dashboard and backend planned as one picture.' },
-      { title: 'Built to grow', text: 'Clean Architecture and organised state management, so new features are added with confidence.' },
+      { title: 'From idea to launch', text: 'The app, the website, the dashboard and what runs behind them, planned as one picture.' },
+      { title: 'Grows with you', text: 'We build in an organised way, so new features can be added later without starting over.' },
     ],
     facts: [],
     journey: {
@@ -85,8 +85,8 @@ export const about = {
       who: 'Who will use it?', decision: 'Which decision should the screen make easy?', pain: 'What gets in the way today?',
       stages: [
         { text: 'Before any design, we find out who will use the app and what they want to get done.', checks: ['The user and the goal', 'The key decision on the screen', 'The obstacle to remove'] },
-        { text: 'We arrange the screen around that decision in a rough sketch, and change it before writing code.', checks: ['Content ordered by importance', 'One clear main action', 'Cheap changes before building'] },
-        { text: 'We build the screen, connect it to data and test it. Your turn: the app is in front of you, move around and try it.', checks: ['Organised code that can grow', 'Loading and error states', 'Test, then publish'] },
+        { text: 'We arrange the screen around that decision in a rough sketch, and change it before building.', checks: ['Content ordered by importance', 'One clear main action', 'Cheap changes before building'] },
+        { text: 'We build the screen, connect it to real data and try it out. Your turn: the app is in front of you, move around and try it.', checks: ['Organised work that is easy to extend', 'Waiting and error screens', 'Try it, then launch'] },
       ],
       ideas: [
         { name: 'Shop', demo: 'wholesale', icon: 'store', user: 'A shop owner restocking', problem: 'Ordering by phone and forgetting items', choice: 'What do I order today?' },
@@ -98,11 +98,11 @@ export const about = {
       label: 'Services', title: 'What can we build for you?', lead: 'Pick what you need, watch your system take shape, then finish your message and send it.', cta: 'Start your project',
       add: 'Add', added: 'Added', system: 'Your project', empty: 'Nothing picked yet.', send: 'Continue to your message', message: 'I need: {list}.',
       items: [
-        { icon: 'phone', title: 'Mobile apps', text: 'iOS and Android apps with Flutter, from design to publishing on both stores.' },
-        { icon: 'globe', title: 'Websites', text: 'Company sites and platforms that work smoothly on phones and computers.' },
-        { icon: 'grid', title: 'Dashboards', text: 'A panel to manage content, users and orders, with clear permissions.' },
-        { icon: 'database', title: 'Backend and APIs', text: 'Databases and APIs that connect the parts of the system.' },
-        { icon: 'layers', title: 'Complete system', text: 'App, website, dashboard and backend, designed together to work as one.' },
+        { icon: 'phone', title: 'Mobile apps', text: 'Apps for iPhone and Android, from the idea until they reach the store.' },
+        { icon: 'globe', title: 'Websites', text: 'A site for your company or shop, that looks good and works smoothly on phones and computers.' },
+        { icon: 'grid', title: 'Dashboards', text: 'Manage your orders, customers and site content from one place, and each person sees only what concerns them.' },
+        { icon: 'database', title: 'Data and systems', text: 'The system behind the screens: it keeps your data and connects the parts of your project.' },
+        { icon: 'layers', title: 'Complete system', text: 'An app, a website, a dashboard and everything behind them, designed together to work as one.' },
       ],
     },
   },
