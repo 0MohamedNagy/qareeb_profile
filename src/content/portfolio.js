@@ -19,8 +19,8 @@ export const ui = {
 }
 
 export const hero = {
-  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'فكرتك، جاهزة للإطلاق.', lead: 'نصمّم ونبني تطبيقات الموبايل والمواقع ولوحات التحكم، وكل ما يعمل خلفها، بما يناسب عملك وعملاءك.', primary: 'شاهد أعمالنا', secondary: 'ابدأ مشروعك' },
-  en: { eyebrow: 'Senior Software Engineer', headline: 'Your idea, ready to launch.', lead: 'We design and build mobile apps, websites and dashboards, and everything that runs behind them, around your business and your customers.', primary: 'See our work', secondary: 'Start your project' },
+  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'تطبيق يليق بعملك.', lead: 'تجربة يحبّها عميلك، وإدارة تريح بالك.', primary: 'استعرض الأعمال', secondary: 'ابدأ مشروعك' },
+  en: { eyebrow: 'Senior Software Engineer', headline: 'An app worthy of your business.', lead: 'An experience your customers love, and management that puts you at ease.', primary: 'View work', secondary: 'Start your project' },
 }
 
 // Optional figures under the intro ({ value, ar, en }); none are shown while the list is empty.

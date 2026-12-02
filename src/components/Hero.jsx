@@ -56,11 +56,7 @@ export default function Hero({ lang }) {
       <HeroBackdrop still={still} />
       <div className="wrap hero__grid">
         <div className="hero__copy">
-          <p className="hero__who enter" style={{ '--d': 0 }}>
-            <strong>{name}</strong>
-            {t.eyebrow && <span>{t.eyebrow}</span>}
-          </p>
-          <h1 id="hero-title" data-settled={switched || undefined}><Words text={heading} accent={t.headline ? 2 : 0} /></h1>
+          <h1 id="hero-title" data-settled={switched || undefined}><Words text={heading} accent={t.headline ? (lang === 'ar' ? 1 : 2) : 0} /></h1>
           {t.lead && <p className="hero__lead enter" style={{ '--d': 2 }}>{t.lead}</p>}
           {shown.length > 0 && (
             <ul className="hero__stats enter" style={{ '--d': 3 }}>

@@ -1,4 +1,4 @@
-/* The first screen: name and promise beside a portrait (portrait first on narrow screens). */
+/* The first screen: the promise beside a portrait (portrait first on narrow screens). */
 .hero {
   position: relative;
   display: flex;
@@ -22,28 +22,7 @@
   min-width: 0;
 }
 
-.hero__who {
-  display: grid;
-  gap: 0.1rem;
-  margin-bottom: clamp(0.75rem, 2svh, 1.25rem);
-  padding-inline-start: 0.875rem;
-  border-inline-start: 3px solid var(--accent);
-  line-height: 1.5;
-}
-
-.hero__who strong {
-  font-family: var(--display);
-  font-size: var(--step-card);
-  font-weight: 800;
-}
-
-.hero__who span {
-  color: var(--muted);
-  font-size: var(--step-small);
-  font-weight: 600;
-}
-
-/* The promise is the biggest line on the page; the name sits above it. */
+/* The promise is the biggest line on the page. */
 .hero h1 {
   --size: clamp(2.25rem, 1.2rem + 4.4vw, 5.5rem);
   max-width: 11em;
@@ -71,8 +50,9 @@
   color: var(--accent);
 }
 
+/* The accented words always take their own line. */
 .hero h1 .words-tail {
-  display: inline-block;
+  display: block;
 }
 
 /* Entrance: each line of the heading rises after the one above it. */
