@@ -2,7 +2,7 @@ import { lazy, useEffect, useRef, useState } from 'react'
 import { useHold } from '../lib/hold.js'
 import { useContent } from '../content/context.js'
 import { jumpTo } from '../lib/smooth.js'
-import { useNear } from '../lib/motion.js'
+import { onScrollFrame, useNear } from '../lib/motion.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
 import { accentOf, listProjects, textOf } from '../lib/projects.js'
 import { DemoBoundary } from './ErrorBoundary.jsx'
@@ -40,6 +40,41 @@ export default function Journey({ journey, words, lang }) {
     refocus.current = false
     primary.current?.querySelector('[data-on="true"] :is(a, button)')?.focus({ preventScroll: true })
   }, [stage])
+  // Phones and tablets: the phone and the stage names stay put while the text of each stage scrolls past,
+  // and the stage follows the text. Wide screens hold the whole block instead (useHold).
+  const scrolly = !wide
+  const aim = useRef(-1)
+  useEffect(() => {
+    if (!scrolly) return undefined
+    const root = ref.current
+    const texts = [...root.querySelectorAll('.journey__detail > div')]
+    const fixed = root.querySelector('.journey__sticky')
+    if (!fixed || texts.length === 0) return undefined
+    let shown = -1
+    const own = () => { aim.current = -1 }
+    window.addEventListener('touchstart', own, { passive: true })
+    window.addEventListener('wheel', own, { passive: true })
+    const stop = onScrollFrame(() => {
+      const bottom = fixed.getBoundingClientRect().bottom
+      const line = bottom + Math.max(0, window.innerHeight - bottom) * 0.45
+      let at = 0
+      texts.forEach((text, index) => { if (text.getBoundingClientRect().top <= line) at = index })
+      if (aim.current >= 0) {
+        if (at !== aim.current) return
+        aim.current = -1
+      }
+      if (at !== shown) {
+        shown = at
+        setStage(at)
+      }
+    })
+    return () => {
+      stop()
+      window.removeEventListener('touchstart', own)
+      window.removeEventListener('wheel', own)
+    }
+  }, [scrolly, stages.length]) // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!idea || !step) return null
 
   const last = stage === stages.length - 1
@@ -61,8 +96,17 @@ export default function Journey({ journey, words, lang }) {
     // The pressed button may be the one that is about to be swapped out.
     refocus.current = Boolean(primary.current?.contains(document.activeElement))
     setSaid({ lang, text: stages[index]?.text ?? '' })
+    if (scrolly) {
+      // Scroll the stage's text under the phone; the scroll then shows the stage.
+      const text = ref.current.querySelectorAll('.journey__detail > div')[index]
+      const bottom = ref.current.querySelector('.journey__sticky').getBoundingClientRect().bottom
+      aim.current = index
+      setStage(index)
+      jumpTo(window.scrollY + text.getBoundingClientRect().top - bottom - 8, true)
+      return
+    }
     go(index)
-    // Not held (phones): bring the stage names and the phone back on screen if they scrolled away.
+    // Not held: bring the stage names and the phone back on screen if they scrolled away.
     const list = ref.current.querySelector('.journey__stages')
     if (!pinned && list.getBoundingClientRect().top < 72) jumpTo(list, true)
   }
@@ -81,7 +125,7 @@ export default function Journey({ journey, words, lang }) {
     detail: (
         <div key="detail" className="journey__detail" onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
           {stages.map((item, index) => (
-            <div key={index} data-on={index === stage} inert={index !== stage}>
+            <div key={index} data-on={index === stage} inert={!scrolly && index !== stage}>
               <p>{item.text}</p>
               <h4 className="journey__gets">{journey.gets}</h4>
               <ul>
@@ -96,7 +140,7 @@ export default function Journey({ journey, words, lang }) {
     ),
     actions: (
         <div key="actions" className="journey__actions" ref={primary}>
-          <div className="actions actions--steps" data-on={!last} inert={last}>
+          <div className="actions actions--steps" data-on={!last && !scrolly} inert={last || scrolly}>
             {stage > 0 && (
               <button type="button" className="button button--back" onClick={() => choose(stage - 1)} aria-label={`${journey.back}: ${word(stage - 1)}`}>
                 <Icon name="arrow" />
@@ -106,7 +150,7 @@ export default function Journey({ journey, words, lang }) {
               {journey.next}: {word(Math.min(stage + 1, stages.length - 1))}<i aria-hidden="true"><Icon name="arrow" /></i>
             </button>
           </div>
-          <div className="actions actions--end" data-on={last} inert={!last}>
+          <div className="actions actions--end" data-on={last || scrolly} inert={!last && !scrolly}>
             <a className="button button--solid button--lead" href="#contact">
               {journey.cta}<i aria-hidden="true"><Icon name="arrow" /></i>
             </a>
@@ -144,6 +188,19 @@ export default function Journey({ journey, words, lang }) {
     ),
   }
 
+  const stepper = (
+    <ol className="journey__stages" style={{ '--done': (stage + 1) / stages.length, '--count': stages.length }}>
+      {stages.map((_, index) => (
+        <li key={index} style={{ '--i': index }}>
+          <button type="button" aria-current={index === stage ? 'step' : undefined} data-done={index < stage || undefined} onClick={() => choose(index)}>
+            <i className="journey__dot" aria-hidden="true"><Icon name={index < stage ? 'check' : (stages[index].icon || 'bulb')} /></i>
+            <span>{word(index)}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  )
+
   return (
     <div className="journey-track" data-pinned={pinned || undefined} style={{ ...style, '--steps': stages.length }}>
     <div className="journey" data-stage={stage} ref={ref}>
@@ -158,20 +215,18 @@ export default function Journey({ journey, words, lang }) {
         </div>
       </div>
 
-      <ol className="journey__stages" style={{ '--done': (stage + 1) / stages.length, '--count': stages.length }}>
-        {stages.map((_, index) => (
-          <li key={index} style={{ '--i': index }}>
-            <button type="button" aria-current={index === stage ? 'step' : undefined} data-done={index < stage || undefined} onClick={() => choose(index)}>
-              <i className="journey__dot" aria-hidden="true"><Icon name={index < stage ? 'check' : (stages[index].icon || 'bulb')} /></i>
-              <span>{word(index)}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      {wide && stepper}
+
+      {!wide && (
+        <div className="journey__sticky">
+          {stepper}
+          {parts.demo}
+        </div>
+      )}
 
       {/* Source order follows what is seen, so the Tab key does too: beside the phone on wide
           screens, under it on narrow ones. Keys keep the app running when the order changes. */}
-      {(wide ? ['detail', 'actions', 'demo'] : ['demo', 'detail', 'actions']).map((part) => parts[part])}
+      {(wide ? ['detail', 'actions', 'demo'] : ['detail', 'actions']).map((part) => parts[part])}
     </div>
     </div>
   )

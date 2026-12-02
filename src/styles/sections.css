@@ -221,7 +221,7 @@
 .journey__live {
   position: absolute;
   z-index: 40;
-  inset-block-start: -1.1rem;
+  inset-block: auto -1.1rem;
   inset-inline: 0;
   justify-self: center;
   display: inline-flex;
@@ -262,17 +262,6 @@
   .journey {
     display: flex;
     flex-direction: column;
-  }
-
-  .journey__stages {
-    position: sticky;
-    z-index: 6;
-    top: 4.75rem;
-    margin-inline: -0.5rem;
-    padding: 0.5rem 0.5rem 0.25rem;
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
-    backdrop-filter: blur(10px);
   }
 
   .journey__stages span:not(.journey__dot) {
@@ -1395,4 +1384,104 @@
 
 .journey__stages {
   scroll-margin-top: 5rem;
+}
+
+/* ---------- How an idea becomes an app, on phones and tablets ----------
+   The stage names and the phone stay at the top; the text of each stage scrolls up under them and
+   the stage follows it. Nothing needs pressing. */
+@media (max-width: 59.999rem) {
+  .journey__sticky {
+    position: sticky;
+    z-index: 6;
+    top: 4.5rem;
+    display: grid;
+    gap: 0.25rem;
+    margin-inline: -0.5rem;
+    padding: 0.25rem 0.5rem 0.5rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .journey__sticky > * {
+    grid-area: auto;
+  }
+
+  .journey__sticky .journey__stages button {
+    gap: 0.25rem;
+    padding-top: 0.6rem;
+  }
+
+  .journey__sticky .journey__dot {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .journey__sticky .journey__stages span:not(.journey__dot) {
+    font-size: 0.8125rem;
+  }
+
+  .journey__sticky .journey__demo {
+    zoom: 0.72;
+  }
+
+  .journey__detail {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Each stage's text has room to scroll through, dimmed until it is the one shown. */
+  .journey__detail > div {
+    min-height: 58svh;
+    opacity: 0.3;
+    translate: none;
+    visibility: visible;
+    transition: opacity var(--dur-base) var(--ease);
+  }
+
+  .journey__detail > div[data-on='true'] {
+    opacity: 1;
+    transition: opacity var(--dur-base) var(--ease);
+  }
+
+  .journey__detail > div:last-of-type {
+    min-height: 0;
+  }
+
+  /* Smaller buttons here: they are for choosing, not for shouting. */
+  .journey .button {
+    min-height: 2.5rem;
+    padding: 0.3rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .journey .button--lead {
+    padding-inline-end: 0.3rem;
+  }
+
+  .journey .button--lead i {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .journey .button--back {
+    width: 2.5rem;
+    padding: 0;
+  }
+}
+
+/* A short screen: the phone is smaller still and each stage keeps to its first line. */
+@media (max-width: 59.999rem) and (max-height: 46rem) {
+  .journey__sticky .journey__demo {
+    zoom: 0.58;
+  }
+
+  .journey__detail h4,
+  .journey__detail ul {
+    display: none;
+  }
+
+  .journey__detail > div {
+    min-height: 45svh;
+  }
 }
