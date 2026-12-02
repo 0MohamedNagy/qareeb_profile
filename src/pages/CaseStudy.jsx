@@ -48,10 +48,10 @@ export default function CaseStudy({ project, list, lang }) {
   const stack = project.stack?.filter(Boolean) ?? []
   const links = (project.links ?? []).filter((link) => webUrl(link.url))
   const full = FULL.includes(project.demo)
-  const shots = full ? [] : project.screens?.filter((url) => imageUrl(url)) ?? []
-  const demo = !shots.length && DEMOS.includes(project.demo)
-  const others = related(list, project)
   const live = embedUrl(project.embed)
+  const shots = full || live ? [] : project.screens?.filter((url) => imageUrl(url)) ?? []
+  const demo = !live && !shots.length && DEMOS.includes(project.demo)
+  const others = related(list, project)
   // A demo of a real app is a tour of its designs, not something of ours to try.
   const tour = full && demo
   const tryTitle = tour ? t.screensTitle : t.tryIt
@@ -88,15 +88,15 @@ export default function CaseStudy({ project, list, lang }) {
         </div>
       </header>
 
-        <section className="case__demo" aria-label={shots.length ? t.screens : demo ? tryTitle : title}>
+        <section className="case__demo" aria-label={shots.length ? t.screens : live ? title : demo ? tryTitle : title}>
           <div className="case__stage">
-            {live ? <LiveDemo key={project.slug} url={live} title={title} lang={lang}>{gallery}</LiveDemo> : gallery}
+            {live ? <LiveDemo key={project.slug} url={live} title={title} lang={lang} /> : gallery}
             {demo && (
               <DemoBoundary key={project.slug} lang={lang} fallback={<div className="case__wait" />}>
                 <Prototype demo={project.demo} lang={lang} accent={project.accent} name={title} />
               </DemoBoundary>
             )}
-            {!shots.length && !demo && (imageUrl(project.cover)
+            {!live && !shots.length && !demo && (imageUrl(project.cover)
               ? <Picture className="case__cover" src={project.cover} />
               : <ProjectArt seed={String(project.id)} />)}
           </div>
