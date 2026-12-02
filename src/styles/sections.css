@@ -251,6 +251,12 @@
   transition: opacity var(--dur-base) var(--ease) 0.7s, translate var(--dur-slow) var(--ease) 0.7s, visibility 0s 0.7s;
 }
 
+/* The buttons keep their own height: the stage with three of them shares this cell, and must not stretch the others. */
+.journey__actions > div {
+  align-self: start;
+  align-items: center;
+}
+
 /* Phones and tablets: the stages stay in view while the phone and the text are read. */
 @media (max-width: 59.999rem) {
   .journey {
