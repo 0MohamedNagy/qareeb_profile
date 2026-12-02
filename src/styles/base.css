@@ -42,6 +42,11 @@ ol {
   list-style: none;
 }
 
+p,
+li {
+  text-wrap: pretty;
+}
+
 h1,
 h2,
 h3 {
