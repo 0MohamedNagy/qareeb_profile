@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useContent } from '../content/context.js'
 import { contact as defaults } from '../content/portfolio.js'
-import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
 import { PREFILL } from '../lib/prefill.js'
 import { useReveal } from '../lib/motion.js'
@@ -213,7 +212,7 @@ export default function Contact({ lang }) {
       <Backdrop variant="network" />
       <div className="wrap contact__grid">
         <div className="contact__intro fit rise-head" ref={intro}>
-          <Eyebrow number={sectionNumber(content, 'contact')}>{t.label}</Eyebrow>
+          <Eyebrow>{t.label}</Eyebrow>
           <h2 id="contact-title" style={fit(t.title, t.accent)}>
             <Words text={t.title} /><span className="contact__accent"><Words text={t.accent} /></span>
           </h2>
@@ -231,11 +230,11 @@ export default function Contact({ lang }) {
           {steps.length > 0 && (
             <div className="contact__next">
               {t.next.title && <h3>{t.next.title}</h3>}
-              <ol>
-                {steps.map(([key, text], index) => (
-                  <li key={key}><bdi aria-hidden="true">{index + 1}</bdi><span>{text}</span></li>
+              <ul>
+                {steps.map(([key, text]) => (
+                  <li key={key}><bdi aria-hidden="true"><Icon name="check" /></bdi><span>{text}</span></li>
                 ))}
-              </ol>
+              </ul>
             </div>
           )}
           {(profile.email || linkedin) && (

@@ -161,12 +161,6 @@
   color: var(--fg);
 }
 
-.journey__stages bdi {
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: var(--step-micro);
-}
-
 .journey__stages span {
   font-family: var(--display);
   font-size: var(--step-title);
@@ -623,82 +617,101 @@
   overflow: clip;
 }
 
-.skillsets {
-  position: relative;
+/* Two rows of every skill, drifting in opposite directions. Names are Latin, so the rows run left to right
+   in both languages and the loop is seamless: the second half is a copy of the first. */
+.skillrows {
   display: grid;
-  gap: 1.25rem;
+  gap: 0.875rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  direction: ltr;
 }
 
-.skilltabs {
+.skillrow {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.skillrow ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  width: max-content;
+  animation: skill-run calc(var(--n) * 2.8s) linear infinite;
 }
 
-.skilltabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.35rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 99rem;
-  background: transparent;
-  font-size: var(--step-small);
-  font-weight: 700;
-  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+.skillrow[data-back] ul {
+  animation-direction: reverse;
 }
 
-.skilltabs button:hover {
-  border-color: var(--accent);
+@keyframes skill-run {
+  to { transform: translateX(-50%); }
 }
 
-.skilltabs button[aria-selected='true'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+/* Tapping a skill, or resting on a row, lets it be read. */
+.skillrows[data-open] ul,
+.skillrow:focus-within ul {
+  animation-play-state: paused;
 }
 
-.skilltabs bdi {
-  font-family: var(--mono);
-  font-size: var(--step-micro);
+@media (hover: hover) {
+  .skillrow:hover ul {
+    animation-play-state: paused;
+  }
 }
 
-.skillset {
-  min-width: 0;
-  padding: clamp(1rem, 2.2vw, 1.75rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-l);
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-}
-
-/* The skills of the tab just opened arrive one after another. */
-.skillset ul {
+.skillrow li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-}
-
-.skillset li {
-  animation: rise 0.35s var(--ease) calc(var(--i) * 40ms) both;
-}
-
-.skillset li {
-  display: flex;
-  min-width: 0;
-  max-width: 100%;
+  margin-right: 0.75rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--bg);
-  font-size: var(--step-small);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  font-size: var(--step-body);
   font-weight: 700;
   line-height: 1.4;
-  overflow-wrap: anywhere;
-  transition: border-color 0.18s;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
 }
 
-.skillset li:hover {
+.skillrow li:hover,
+.skillrow li[data-on] {
   border-color: var(--accent);
+}
+
+.skillrow li[data-on] {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+
+.skillrow li > * {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skillrow {
+    mask-image: none;
+  }
+
+  .skillrow ul {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: auto;
+    justify-content: center;
+    padding-inline: var(--gutter);
+  }
+
+  .skillrow li {
+    margin: 0;
+  }
+
+  .skillrow li[aria-hidden] {
+    display: none;
+  }
 }
 
 .tile {
@@ -716,27 +729,6 @@
   padding: 0.35rem;
   background: #fff;
   object-fit: contain;
-}
-
-/* Wide screens: the tiles share the panel's whole width. */
-@media (min-width: 52rem) {
-  .skillset ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 0.875rem;
-  }
-
-  .skillset li > * {
-    flex: 1;
-    gap: 0.875rem;
-    padding: 0.875rem;
-    font-size: var(--step-body);
-  }
-
-  .skillset .tile {
-    width: 3.25rem;
-    height: 3.25rem;
-  }
 }
 
 /* ---------- Contact ---------- */
@@ -915,16 +907,53 @@
     gap: 0.75rem;
   }
 
+  /* One compact row each: icon, name and line, and a round add / added mark at the end. */
   .offers li {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: none;
-    gap: 0.4rem 0.875rem;
-    padding: 1rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 0.15rem 0.875rem;
+    padding: 0.875rem 1rem;
   }
-}
 
-.journey__stages bdi {
-  justify-self: start;
+  .offers__icon {
+    grid-row: 1 / 3;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+  }
+
+  .offers li :is(h3, p) {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .offers h3 {
+    font-size: var(--step-lead);
+  }
+
+  .offers p {
+    font-size: var(--step-small);
+    line-height: 1.6;
+  }
+
+  .offers li > button {
+    grid-area: 1 / 3 / 3 / 4;
+    justify-self: end;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .offers__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* Phones: the three ideas share one row. */
@@ -937,28 +966,8 @@
   }
 }
 
-.skillset li > * {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-width: 0;
-  padding: 0.5rem;
-  padding-inline-end: 1rem;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-}
-
-.skillset li:has([aria-expanded='true']) {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
-}
-
 .skillset__use:not(:empty) {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
@@ -1087,22 +1096,6 @@
 }
 
 @media (max-width: 39.99rem) {
-  .offers li > button {
-    grid-column: 2;
-  }
-
-  .offers__icon {
-    grid-row: span 3;
-    align-self: start;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin: 0;
-  }
-
-  .offers p {
-    line-height: 1.6;
-  }
-
   .build .button {
     width: 100%;
   }

@@ -111,14 +111,6 @@
   padding: 1rem 1.25rem;
 }
 
-.card__num {
-  color: var(--on-hue);
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.2rem;
-}
-
 .mockup {
   position: absolute;
   inset: 0;
@@ -462,16 +454,6 @@
   transform: none;
 }
 
-.case__num {
-  color: var(--muted);
-  font-size: var(--step-small);
-}
-
-.case__num strong {
-  color: var(--accent);
-  font-size: 1.5rem;
-}
-
 .case__title {
   position: relative;
   padding-block: 0.25rem;
@@ -599,15 +581,17 @@
   gap: 1.25rem;
   padding-block: 1rem;
   border-top: 1px solid var(--line);
-  counter-increment: feature;
   font-size: var(--step-lead);
 }
 
 .features li::before {
-  content: counter(feature, decimal-leading-zero);
-  color: var(--accent);
-  font-size: 1.5rem;
-  font-weight: 700;
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+  translate: 0 -0.1em;
 }
 
 @media (min-width: 52rem) {
@@ -1222,6 +1206,44 @@
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
+}
+
+/* Phones: the three kinds are one even control, not three loose pills. */
+@media (max-width: 39.99rem) {
+  .work__kinds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1.75rem;
+  }
+
+  .work__kinds button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 3.5rem;
+    padding: 0.4rem 0.25rem;
+    border-color: transparent;
+    border-radius: 1.5rem;
+    font-size: var(--step-small);
+  }
+
+  /* The title sits on a calmer shade so it does not fight the screen behind it. */
+  .card::after {
+    inset: 40% 0 0;
+    background: linear-gradient(transparent, rgb(4 7 20 / 0.92) 50%);
+  }
+
+  .card__body {
+    padding: 1rem;
+  }
+
+  .card__go {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 /* Phones: the designs share one row to swipe through. */

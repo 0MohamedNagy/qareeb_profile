@@ -10,7 +10,6 @@ import Icon from './Icon.jsx'
 
 const Prototype = lazy(() => import('../prototypes/index.jsx'))
 
-const number = (n) => String(n).padStart(2, '0')
 
 /**
  * Understand, design, ship: the visitor picks an idea and moves one phone through the three stages:
@@ -136,7 +135,6 @@ export default function Journey({ journey, words, lang }) {
         {stages.map((_, index) => (
           <li key={index} style={{ '--i': index }}>
             <button type="button" aria-current={index === stage ? 'step' : undefined} onClick={() => choose(index)}>
-              <bdi dir="ltr" aria-hidden="true">{number(index + 1)}</bdi>
               <span>{word(index)}</span>
             </button>
           </li>

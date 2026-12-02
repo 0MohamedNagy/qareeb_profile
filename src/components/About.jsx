@@ -1,6 +1,5 @@
 import { useContent } from '../content/context.js'
 import { useState } from 'react'
-import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
 import { useReveal } from '../lib/motion.js'
 import { pointIcon } from '../lib/iconFor.js'
@@ -20,7 +19,8 @@ export default function About({ lang }) {
   const more = useReveal()
   const [open, setOpen] = useState(0)
   const title = t.title.filter(Boolean)
-  useLines(intro, title.join(' '))
+  const heading = (t.headline ?? t.title).filter(Boolean)
+  useLines(intro, heading.join(' '))
   const [lead, ...rest] = t.body.filter(Boolean)
   const facts = (t.facts ?? []).filter((fact) => fact.value)
   const points = t.points.filter((p) => p.title || p.text || p.icon)
@@ -31,9 +31,9 @@ export default function About({ lang }) {
       <Backdrop variant="shapes" />
       <div className="wrap">
         <div className="about__intro rise-head" ref={intro}>
-          <Eyebrow number={sectionNumber(content, 'about')}>{t.label}</Eyebrow>
-          <h2 id="about-title" style={fit(...title)}>
-            {title.map((word, index) => <span key={index}><span className="word">{word}</span> </span>)}
+          <Eyebrow>{t.label}</Eyebrow>
+          <h2 id="about-title" style={fit(...heading)}>
+            {heading.map((word, index) => <span key={index}><span className="word">{word}</span> </span>)}
           </h2>
           <div className="about__body">
             {lead && <p>{lead}</p>}

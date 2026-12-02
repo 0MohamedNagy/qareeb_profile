@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { studyIcon } from '../lib/iconFor.js'
 import { useContent } from '../content/context.js'
-import { sectionNumber } from '../lib/sections.js'
 import { fit } from '../lib/fit.js'
 import { clamp, onScrollFrame } from '../lib/motion.js'
 import { imageUrl, shortUrl, webUrl } from '../lib/url.js'
@@ -53,7 +52,7 @@ export default function Experience({ lang }) {
       <div className="wrap experience__grid">
         <div className="experience__side fit">
           <div className="rise-head" ref={head}>
-            <Eyebrow number={sectionNumber(content, 'experience')}>{t.label}</Eyebrow>
+            <Eyebrow>{t.label}</Eyebrow>
             <h2 id="experience-title" style={fit(t.title)}><Words text={t.title} /></h2>
           </div>
           {education.length > 0 && (

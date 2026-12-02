@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useContent } from '../content/context.js'
 import { useReveal } from '../lib/motion.js'
 import { prefillTicket } from '../lib/prefill.js'
-import { sectionNumber } from '../lib/sections.js'
 import { jumpTo } from '../lib/smooth.js'
 import Backdrop from './Backdrop.jsx'
 import Icon from './Icon.jsx'
@@ -45,7 +44,7 @@ export default function Services({ lang }) {
     <section className="section services tone-a backdrop-host" id="services" aria-labelledby="services-title">
       <Backdrop variant="light" />
       <div className="wrap">
-        <SectionHead id="services-title" number={sectionNumber(content, 'services')} label={offer.label} title={offer.title} lead={offer.lead} />
+        <SectionHead id="services-title" label={offer.label} title={offer.title} lead={offer.lead} />
         <ul className="offers reveal" ref={list}>
           {items.map((item, index) => (
             <li data-tilt="" data-on={has(index)} key={index} style={{ '--i': index }}>
@@ -54,7 +53,7 @@ export default function Services({ lang }) {
               <p>{item.text}</p>
               <button type="button" aria-pressed={has(index)} onClick={() => toggle(index)}>
                 <Icon name={has(index) ? 'check' : 'plus'} />
-                {has(index) ? offer.added : offer.add}
+                <span className="offers__label">{has(index) ? offer.added : offer.add}</span>
                 <span className="sr-only">: {item.title}</span>
               </button>
             </li>

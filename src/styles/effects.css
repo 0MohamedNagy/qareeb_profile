@@ -252,11 +252,11 @@
     background: radial-gradient(closest-side, rgb(255 255 255 / 0.09), transparent);
   }
 
-  .skillset li .tile {
+  .skillrow li .tile {
     transition: scale var(--dur-base) var(--ease);
   }
 
-  .skillset li:hover .tile {
+  .skillrow li:hover .tile {
     scale: 1.06;
   }
 }

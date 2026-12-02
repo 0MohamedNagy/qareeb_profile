@@ -30,13 +30,13 @@ export const about = {
   ar: {
     label: 'كيف نعمل',
     title: ['نفهم.', 'نصمّم.', 'نُنجز.'],
+    // The heading above the steps; `title` above is the name of each step.
+    headline: ['كيف تتحوّل فكرتك', 'إلى تطبيق؟'],
     body: [
       'البرمجة عندنا وسيلة لا غاية: نسأل أولًا من سيستخدم الشاشة، وأي قرار يجب أن تسهّله.',
     ],
     points: [
       { title: 'قيادة فريق الموبايل', text: 'نقود فريق التطبيقات ونتابع العمل حتى يصل التطبيق إلى مستخدميه.' },
-      { title: 'فهم احتياج العمل', text: 'قرارات تقنية تنطلق من احتياج المستخدم وصاحب المشروع.' },
-      { title: 'من الفكرة إلى التشغيل', text: 'التطبيق والموقع واللوحة وما خلفها، ضمن تصوّر واحد.' },
       { title: 'يكبر معك', text: 'نبني بطريقة منظّمة، فتُضاف ميزات جديدة لاحقًا دون البدء من جديد.' },
     ],
     facts: [],
@@ -70,13 +70,12 @@ export const about = {
   en: {
     label: 'How we work',
     title: ['Understand.', 'Design.', 'Ship.'],
+    headline: ['How an idea', 'becomes an app.'],
     body: [
       'Programming is a means, not the goal: we first ask who will use the screen and which decision it should make easier.',
     ],
     points: [
       { title: 'Mobile team leadership', text: 'We lead the app team and follow the work until the app reaches its users.' },
-      { title: 'Business sense', text: 'Technical decisions driven by what users and owners need.' },
-      { title: 'From idea to launch', text: 'The app, the website, the dashboard and what runs behind them, planned as one picture.' },
       { title: 'Grows with you', text: 'We build in an organised way, so new features can be added later without starting over.' },
     ],
     facts: [],

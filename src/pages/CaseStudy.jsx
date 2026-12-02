@@ -65,7 +65,6 @@ export default function CaseStudy({ project, list, lang }) {
       <header className="case__head">
         <div className="case__top">
           <a className="back" href="/projects"><Icon name="arrow" />{t.back}</a>
-          <p className="case__num" dir="ltr"><strong>{project.number}</strong> / {String(list.length).padStart(2, '0')}</p>
         </div>
         <div className="case__title">
           <span aria-hidden="true">{title}</span>

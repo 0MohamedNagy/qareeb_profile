@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useContent } from '../content/context.js'
 import { useReveal } from '../lib/motion.js'
 import { listProjects } from '../lib/projects.js'
-import { sectionNumber } from '../lib/sections.js'
 import { imageUrl } from '../lib/url.js'
 import { DEMOS, SYSTEMS } from '../prototypes/ids.js'
 import Backdrop from './Backdrop.jsx'
@@ -44,7 +43,7 @@ export default function Work({ lang }) {
     <section className="section work tone-b backdrop-host" id="work" aria-labelledby="work-title">
       <Backdrop variant="light" />
       <div className="wrap">
-        <SectionHead id="work-title" number={sectionNumber(content, 'work')} label={t.label} title={t.title}
+        <SectionHead id="work-title" label={t.label} title={t.title}
           lead={list.some((project) => project.concept) ? t.conceptNote : ''} />
         {list.length === 0 ? (
           <Empty lang={lang} />
