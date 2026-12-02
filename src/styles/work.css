@@ -313,6 +313,7 @@
 /* ---------- Pages ---------- */
 .page {
   padding-top: 5.75rem;
+  overflow-x: clip;
   background: var(--bg);
 }
 
