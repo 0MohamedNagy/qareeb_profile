@@ -9,7 +9,7 @@ import Picture from './Picture.jsx'
 
 export default function ProjectCard({ project, lang, index = 0, level: Heading = 'h3' }) {
   const { projectsText } = useContent()
-  const ref = useReveal()
+  const ref = useReveal(index % 2 ? 'end' : 'start')
   // A bundled project that is not one of our designs is an app the owner worked on.
   const mine = project.builtin && !project.concept && projectsText[lang].mine
   const category = textOf(project, lang, 'category')

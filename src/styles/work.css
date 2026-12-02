@@ -1246,21 +1246,11 @@
   }
 }
 
-/* Phones: the designs share one row to swipe through. */
+/* Phones: the designs stack, full width and in turn, with no sideways scrolling; the first three are shown
+   and the rest are one tap away under "all projects". */
 @media (max-width: 39.99rem) {
-  .cards.cards--row {
-    grid-auto-columns: min(78%, 20rem);
-    grid-auto-flow: column;
-    width: 100%;
-    margin: 0;
-    padding: 0.375rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-  }
-
-  .cards--row > li {
-    scroll-snap-align: center;
+  .cards.cards--row > li:nth-child(n + 4) {
+    display: none;
   }
 }
 

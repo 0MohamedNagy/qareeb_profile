@@ -20,7 +20,7 @@ function Window({ project, view, lang }) {
 export function WebCard({ project, view, lang, index }) {
   const { projectsText } = useContent()
   const t = projectsText[lang]
-  const ref = useReveal()
+  const ref = useReveal(index % 2 ? 'end' : 'start')
   return (
     <li className="reveal" ref={ref} style={{ '--i': index }}>
       <article className="webcard card-link" style={accentStyle(project)}>

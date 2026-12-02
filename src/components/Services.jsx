@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useContent } from '../content/context.js'
-import { useReveal } from '../lib/motion.js'
+import { useRevealEach } from '../lib/motion.js'
 import { prefillTicket } from '../lib/prefill.js'
 import { jumpTo } from '../lib/smooth.js'
 import Backdrop from './Backdrop.jsx'
@@ -16,7 +16,7 @@ export default function Services({ lang }) {
   const content = useContent()
   const offer = content.about[lang].offer
   const items = (offer?.items ?? []).filter((item) => item.title || item.text)
-  const list = useReveal()
+  const list = useRevealEach()
   // Positions, so the selection survives a language switch.
   const [picked, setPicked] = useState([])
   if (items.length === 0) return null
@@ -45,7 +45,7 @@ export default function Services({ lang }) {
       <Backdrop variant="light" />
       <div className="wrap">
         <SectionHead id="services-title" label={offer.label} title={offer.title} lead={offer.lead} />
-        <ul className="offers reveal" ref={list}>
+        <ul className="offers" ref={list}>
           {items.map((item, index) => (
             <li data-tilt="" data-on={has(index)} key={index} style={{ '--i': index }}>
               <span className="offers__icon"><Icon name={item.icon} /></span>

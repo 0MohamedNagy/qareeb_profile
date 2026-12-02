@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useContent } from '../content/context.js'
 import { brandOf } from '../lib/brands.js'
 import { skillIcon } from '../lib/iconFor.js'
-import { useReveal } from '../lib/motion.js'
+import { useRevealEach } from '../lib/motion.js'
 import { imageUrl } from '../lib/url.js'
 import Backdrop from './Backdrop.jsx'
 import BrandIcon from './BrandIcon.jsx'
@@ -51,7 +51,7 @@ export default function Skills({ lang }) {
   const t = skillsText[lang]
   const uses = t.uses ?? {}
   const [open, setOpen] = useState('')
-  const ref = useReveal()
+  const ref = useRevealEach()
   const all = skills.flatMap((set) => set.items.map(skill).filter((item) => item.name))
   const half = Math.ceil(all.length / 2)
   const rows = [all.slice(0, half), all.slice(half)].filter((row) => row.length > 0)
@@ -63,7 +63,7 @@ export default function Skills({ lang }) {
       <div className="wrap">
         <SectionHead id="skills-title" label={t.label} title={t.title} lead={t.lead} />
       </div>
-      <div className="skillrows reveal" ref={ref} data-open={open ? '' : undefined}>
+      <div className="skillrows" ref={ref} data-open={open ? '' : undefined}>
         {rows.map((row, r) => (
           <div className="skillrow" key={r} data-back={r % 2 ? '' : undefined} style={{ '--n': row.length }}>
             <ul>

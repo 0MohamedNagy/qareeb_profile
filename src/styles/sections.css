@@ -628,6 +628,7 @@
 
 .skillrow {
   overflow: hidden;
+  transition: opacity var(--dur-slow) var(--ease), translate var(--dur-slow) var(--ease);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
@@ -825,7 +826,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
-  transition: border-color 0.3s;
+  transition: border-color 0.3s, opacity var(--dur-slow) var(--ease), translate var(--dur-slow) var(--ease);
 }
 
 /* From tablets: two, then four, to a row, and the whole system across the foot. */

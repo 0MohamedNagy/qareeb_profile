@@ -115,6 +115,7 @@ main:focus {
 
 .section {
   position: relative;
+  overflow-x: clip;
   padding-block: var(--section);
   background: var(--bg);
   transition: background-color 0.35s, color 0.35s;
@@ -302,6 +303,23 @@ main:focus {
 .reveal[data-reveal='pending'] {
   opacity: 0;
   translate: 0 1.5rem;
+}
+
+/* Some things arrive from the side: the reading start (right in Arabic) or the end. */
+.reveal[data-from='start'][data-reveal='pending'] {
+  translate: -2.5rem 0;
+}
+
+.reveal[data-from='end'][data-reveal='pending'] {
+  translate: 2.5rem 0;
+}
+
+[dir='rtl'] .reveal[data-from='start'][data-reveal='pending'] {
+  translate: 2.5rem 0;
+}
+
+[dir='rtl'] .reveal[data-from='end'][data-reveal='pending'] {
+  translate: -2.5rem 0;
 }
 
 /* Section headings arrive once, line by line (see components/Words.jsx). */

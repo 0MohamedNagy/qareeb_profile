@@ -4,7 +4,7 @@ import { useContent } from '../content/context.js'
 import { jumpTo } from '../lib/smooth.js'
 import { useNear } from '../lib/motion.js'
 import { useMediaQuery } from '../lib/useMediaQuery.js'
-import { accentOf, textOf } from '../lib/projects.js'
+import { accentOf, listProjects, textOf } from '../lib/projects.js'
 import { DemoBoundary } from './ErrorBoundary.jsx'
 import Icon from './Icon.jsx'
 
@@ -17,7 +17,8 @@ const Prototype = lazy(() => import('../prototypes/index.jsx'))
  * for it the scroll moves through the stages too.
  */
 export default function Journey({ journey, words, lang }) {
-  const { projects } = useContent()
+  const content = useContent()
+  const projects = listProjects(content)
   const ref = useRef(null)
   const near = useNear(ref)
   const [pick, setPick] = useState(0)
@@ -87,6 +88,9 @@ export default function Journey({ journey, words, lang }) {
             <a className="button button--solid button--lead" href="#contact">
               {journey.cta}<i aria-hidden="true"><Icon name="arrow" /></i>
             </a>
+            {project?.slug && journey.open && (
+              <a className="button" href={`/projects/${encodeURIComponent(project.slug)}`}>{journey.open}</a>
+            )}
             <button type="button" className="button" onClick={() => choose(0)}>{journey.again}</button>
           </div>
         </div>

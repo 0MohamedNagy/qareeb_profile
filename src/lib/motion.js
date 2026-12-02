@@ -32,7 +32,7 @@ export function onScrollFrame(fn) {
 }
 
 /** Reveals the element when it scrolls into view. */
-export function useReveal() {
+export function useReveal(from) {
   const ref = useRef(null)
 
   useLayoutEffect(() => {
@@ -41,6 +41,7 @@ export function useReveal() {
     if (el.getBoundingClientRect().top < window.innerHeight) return undefined
 
     el.dataset.reveal = 'pending'
+    if (from) el.dataset.from = from
     // Several records can arrive at once (a jump straight to this element), so check them all.
     const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && show(), {
       rootMargin: '0px 0px -8% 0px',
@@ -55,8 +56,59 @@ export function useReveal() {
     return () => {
       io.disconnect()
       delete el.dataset.reveal
+      delete el.dataset.from
       el.removeEventListener('focusin', show)
       window.removeEventListener('beforeprint', show)
+    }
+  }, [from])
+
+  return ref
+}
+
+/**
+ * Reveals each child of the element on its own as it scrolls in, alternating the side it arrives from
+ * (the reading start first, then the end), so a list or a pair of rows reads as moving in turn.
+ */
+export function useRevealEach() {
+  const ref = useRef(null)
+
+  useLayoutEffect(() => {
+    const parent = ref.current
+    if (!parent || reduced() || !('IntersectionObserver' in window)) return undefined
+    const items = [...parent.children].filter((el) => el.getBoundingClientRect().top >= window.innerHeight)
+    if (items.length === 0) return undefined
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.dataset.reveal = 'in'
+        io.unobserve(entry.target)
+      })
+    }, { rootMargin: '0px 0px -8% 0px' })
+    const show = (event) => {
+      const el = items.find((item) => item.contains(event.target))
+      if (el) el.dataset.reveal = 'in'
+    }
+    items.forEach((el, index) => {
+      el.classList.add('reveal')
+      el.dataset.from = index % 2 ? 'end' : 'start'
+      el.style.setProperty('--i', index % 3)
+      el.dataset.reveal = 'pending'
+      io.observe(el)
+    })
+    parent.addEventListener('focusin', show)
+    const print = () => items.forEach((el) => { el.dataset.reveal = 'in' })
+    window.addEventListener('beforeprint', print)
+    return () => {
+      io.disconnect()
+      parent.removeEventListener('focusin', show)
+      window.removeEventListener('beforeprint', print)
+      items.forEach((el) => {
+        el.classList.remove('reveal')
+        delete el.dataset.reveal
+        delete el.dataset.from
+        el.style.removeProperty('--i')
+      })
     }
   }, [])
 

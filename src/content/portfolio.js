@@ -42,7 +42,7 @@ export const about = {
     facts: [],
     // The interactive example: one screen goes from questions to a sketch to a working app.
     journey: {
-      pick: 'اختر فكرة، وشاهد كيف نحوّلها إلى تطبيق', next: 'المرحلة التالية', again: 'ابدأ من جديد', cta: 'ابدأ مشروعك',
+      pick: 'اختر فكرة، وشاهد كيف نحوّلها إلى تطبيق', next: 'المرحلة التالية', again: 'ابدأ من جديد', cta: 'ابدأ مشروعك', open: 'شاهد المشروع كاملًا',
       who: 'من سيستخدمه؟', decision: 'ما القرار الذي تسهّله الشاشة؟', pain: 'ما الذي يعطّله اليوم؟',
       stages: [
         { text: 'قبل أي تصميم نفهم من سيستخدم التطبيق، وما الذي يريد إنجازه.', checks: ['المستخدم وهدفه', 'القرار الأهم في الشاشة', 'العقبة المطلوب إزالتها'] },
@@ -80,7 +80,7 @@ export const about = {
     ],
     facts: [],
     journey: {
-      pick: 'Pick an idea and watch us turn it into an app', next: 'Next stage', again: 'Start over', cta: 'Start your project',
+      pick: 'Pick an idea and watch us turn it into an app', next: 'Next stage', again: 'Start over', cta: 'Start your project', open: 'See the full project',
       who: 'Who will use it?', decision: 'Which decision should the screen make easy?', pain: 'What gets in the way today?',
       stages: [
         { text: 'Before any design, we find out who will use the app and what they want to get done.', checks: ['The user and the goal', 'The key decision on the screen', 'The obstacle to remove'] },
