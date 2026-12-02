@@ -75,7 +75,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  transition: scale 0.7s var(--ease);
+  transition: scale var(--dur-slow) var(--ease);
 }
 
 /* Layered shapes behind the phone, in the project's own colour. */
@@ -1047,7 +1047,7 @@
   display: flex;
   gap: var(--gap);
   transform: translate3d(calc(var(--dir) * clamp(0%, var(--at) * (90% + var(--gap)) - 5%, var(--count) * 90% + (var(--count) - 1) * var(--gap) - 100%) + var(--drag, 0px)), 0, 0);
-  transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform var(--dur-slow) var(--ease);
   will-change: transform;
 }
 
@@ -1070,7 +1070,7 @@
 .slider__track .feature {
   position: relative;
   isolation: isolate;
-  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease), scale 0.65s var(--ease);
+  transition: opacity 0.5s var(--ease), translate 0.5s var(--ease), scale var(--dur-slow) var(--ease);
 }
 
 .slider__track .feature::after {
@@ -1081,7 +1081,7 @@
   content: '';
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.65s var(--ease);
+  transition: opacity var(--dur-slow) var(--ease);
 }
 
 .slider__track > li[data-active='false'] .feature {
@@ -1093,7 +1093,7 @@
 }
 
 .slider__track .feature__media img {
-  transition: translate 0.65s var(--ease);
+  transition: translate var(--dur-slow) var(--ease);
 }
 
 .slider__track .feature__media img:nth-child(2) {
@@ -1278,8 +1278,10 @@
   transition: translate 0.25s var(--ease);
 }
 
-.webcard:hover .window {
-  translate: 0 -4px;
+@media (hover: hover) {
+  .webcard:hover .window {
+    translate: 0 -4px;
+  }
 }
 
 .webcard h3 {

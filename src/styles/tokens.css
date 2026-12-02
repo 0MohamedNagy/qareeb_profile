@@ -29,6 +29,10 @@
   --radius: 1rem;
   --radius-l: 1.5rem;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* One motion scale: press and colour, state change, reveal and entrance. */
+  --dur-fast: 0.18s;
+  --dur-base: 0.3s;
+  --dur-slow: 0.5s;
   color-scheme: light;
 }
 

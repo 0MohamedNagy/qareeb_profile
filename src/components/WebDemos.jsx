@@ -4,7 +4,7 @@ import { DemoBoundary } from './ErrorBoundary.jsx'
 import Icon from './Icon.jsx'
 
 const Web = lazy(() => import('../prototypes/web/index.jsx'))
-const VIEWS = [['site', 'globe'], ['dashboard', 'grid']]
+const VIEWS = [['site', 'globe'], ['dashboard', 'chart']]
 
 /** The rest of a demo system: the storefront and the dashboard that go with the app. */
 export default function WebDemos({ project, lang, title }) {

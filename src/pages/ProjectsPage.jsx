@@ -14,7 +14,7 @@ export default function ProjectsPage({ lang }) {
   const [picked, setPicked] = useState('all')
   const filter = split ? picked : 'all'
   const shown = filter === 'all' ? list : list.filter((project) => Boolean(project.concept) === (filter === 'ours'))
-  const filters = [['all', t.all, 'grid'], ['mine', t.mine, 'check'], ['ours', t.ours, 'layers']]
+  const filters = [['all', t.all, 'grid'], ['mine', t.mine, 'check'], ['ours', t.ours, 'bulb']]
 
   return (
     <section className="page catalogue tone-a backdrop-host" aria-labelledby="page-title">

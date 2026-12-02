@@ -8,7 +8,7 @@ import Icon from './Icon.jsx'
 
 export default function Footer({ lang, home }) {
   const content = useContent()
-  const { contact, profile, ui } = content
+  const { contact, hero, profile, ui } = content
   const t = ui[lang]
   const to = (id) => (home ? `#${id}` : `/#${id}`)
   const elsewhere = [
@@ -22,7 +22,8 @@ export default function Footer({ lang, home }) {
       <div className="wrap footer__grid">
         <div className="footer__about">
           <a className="brand" href={home ? '#top' : '/'}><Avatar /><span>{profile.name[lang]}</span></a>
-          <p>{profile.title[lang]}</p>
+          <p>{hero[lang].lead}</p>
+          <a className="button button--solid" href={to('contact')}>{hero[lang].secondary}</a>
         </div>
         <nav aria-label={profile.name[lang]}>
           <p className="eyebrow" aria-hidden="true"><span>{t.menu}</span></p>

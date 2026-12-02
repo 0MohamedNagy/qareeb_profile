@@ -253,11 +253,10 @@
   }
 
   .skillset li .tile {
-    transition: scale 0.3s var(--ease), rotate 0.3s var(--ease);
+    transition: scale var(--dur-base) var(--ease);
   }
 
   .skillset li:hover .tile {
-    scale: 1.12;
-    rotate: -6deg;
+    scale: 1.06;
   }
 }

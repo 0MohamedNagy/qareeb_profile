@@ -26,7 +26,7 @@ export function WebCard({ project, view, lang, index }) {
       <article className="webcard card-link" style={accentStyle(project)}>
         <div data-shared=""><Window project={project} view={view} lang={lang} /></div>
         <h3><a href={page(project, view)}>{t[view]}: {textOf(project, lang, 'title')}</a></h3>
-        {project.concept && <span className="card__ours"><Icon name="layers" />{t.ours}</span>}
+        {project.concept && <span className="card__ours"><Icon name="bulb" />{t.ours}</span>}
       </article>
     </li>
   )
@@ -42,7 +42,7 @@ export function SystemCard({ project, lang }) {
       <div className="whole__body">
         <h3><a href={page(project)}>{textOf(project, lang, 'title')}</a></h3>
         <p>{t.wholeNote}</p>
-        {project.concept && <span className="card__ours"><Icon name="layers" />{t.ours}</span>}
+        {project.concept && <span className="card__ours"><Icon name="bulb" />{t.ours}</span>}
         <span className="button button--solid button--lead" aria-hidden="true">{t.open}<i><Icon name="arrow" /></i></span>
       </div>
       <div className="whole__media" data-shared="" aria-hidden="true">

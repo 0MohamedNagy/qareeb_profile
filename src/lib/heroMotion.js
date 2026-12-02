@@ -56,7 +56,9 @@ export function useHeroMotion(ref, still) {
       button.style.translate = `${(x * REACH).toFixed(1)}px ${(y * REACH).toFixed(1)}px`
     }
     const settle = (event) => { event.currentTarget.style.translate = '' }
-    const scroll = () => el.style.setProperty('--away', clamp(window.scrollY / (el.offsetHeight || 1)).toFixed(3))
+    // The hero drifts away as you scroll only on wide screens; on a one-column phone it would only cost frames.
+    const wide = window.matchMedia('(min-width: 60rem)')
+    const scroll = () => el.style.setProperty('--away', wide.matches ? clamp(window.scrollY / (el.offsetHeight || 1)).toFixed(3) : '0')
 
     const buttons = [...el.querySelectorAll('.actions .button')]
     buttons.forEach((b) => {

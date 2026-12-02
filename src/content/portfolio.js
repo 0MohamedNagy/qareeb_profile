@@ -19,7 +19,7 @@ export const ui = {
 }
 
 export const hero = {
-  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'فكرتك، جاهزة للإطلاق.', lead: 'نصمّم ونبني تطبيقات الموبايل والمواقع ولوحات المتابعة، وكل ما يعمل خلفها، بما يناسب عملك وعملاءك.', primary: 'شاهد أعمالنا', secondary: 'ابدأ مشروعك' },
+  ar: { eyebrow: 'مهندس برمجيات أول', headline: 'فكرتك، جاهزة للإطلاق.', lead: 'نصمّم ونبني تطبيقات الموبايل والمواقع ولوحات التحكم، وكل ما يعمل خلفها، بما يناسب عملك وعملاءك.', primary: 'شاهد أعمالنا', secondary: 'ابدأ مشروعك' },
   en: { eyebrow: 'Senior Software Engineer', headline: 'Your idea, ready to launch.', lead: 'We design and build mobile apps, websites and dashboards, and everything that runs behind them, around your business and your customers.', primary: 'See our work', secondary: 'Start your project' },
 }
 
@@ -34,7 +34,7 @@ export const about = {
       'البرمجة عندنا وسيلة لا غاية: نسأل أولًا من سيستخدم الشاشة، وأي قرار يجب أن تسهّله.',
     ],
     points: [
-      { title: 'قيادة تقنية', text: 'خبرة في قيادة فريق تطبيقات الموبايل ومتابعة عمله حتى يصل التطبيق إلى المستخدمين.' },
+      { title: 'قيادة فريق الموبايل', text: 'نقود فريق التطبيقات ونتابع العمل حتى يصل التطبيق إلى مستخدميه.' },
       { title: 'فهم احتياج العمل', text: 'قرارات تقنية تنطلق من احتياج المستخدم وصاحب المشروع.' },
       { title: 'من الفكرة إلى التشغيل', text: 'التطبيق والموقع واللوحة وما خلفها، ضمن تصوّر واحد.' },
       { title: 'يكبر معك', text: 'نبني بطريقة منظّمة، فتُضاف ميزات جديدة لاحقًا دون البدء من جديد.' },
@@ -57,13 +57,13 @@ export const about = {
     },
     offer: {
       label: 'الخدمات', title: 'ما الذي نبنيه لك؟', lead: 'اختر ما تحتاجه، وشاهد منظومتك تتكوّن، ثم تُكمل رسالتك وترسلها.', cta: 'ابدأ مشروعك',
-      add: 'أضِف', added: 'تمت الإضافة', system: 'مشروعك', empty: 'لم تختر شيئًا بعد.', send: 'تابِع إلى الرسالة', message: 'أحتاج إلى: {list}.',
+      add: 'أضِف', added: 'تمت الإضافة', system: 'منظومتك', empty: 'لم تختر شيئًا بعد.', send: 'تابِع إلى الرسالة', message: 'أحتاج إلى: {list}.',
       items: [
         { icon: 'phone', title: 'تطبيقات الموبايل', text: 'تطبيقات تعمل على آيفون وأندرويد، من الفكرة حتى تصل إلى المتجر.' },
-        { icon: 'globe', title: 'مواقع الويب', text: 'موقع لشركتك أو متجرك، يظهر بشكل جيد ويعمل بسلاسة على الموبايل والكمبيوتر.' },
-        { icon: 'grid', title: 'لوحات المتابعة', text: 'تدير منها طلباتك وعملاءك ومحتوى موقعك من مكان واحد، ويرى كل شخص ما يخصّه فقط.' },
-        { icon: 'database', title: 'نظام البيانات والتشغيل', text: 'النظام الذي يعمل خلف الشاشات: يحفظ بياناتك ويربط أجزاء مشروعك ببعضها.' },
-        { icon: 'layers', title: 'منظومة متكاملة', text: 'تطبيق وموقع ولوحة متابعة وكل ما خلفها، تُصمَّم معًا لتعمل نظامًا واحدًا.' },
+        { icon: 'globe', title: 'المواقع', text: 'موقع لشركتك أو متجرك بتصميم جذاب، يعمل بسلاسة على الموبايل والكمبيوتر.' },
+        { icon: 'chart', title: 'لوحات التحكم', text: 'تدير منها طلباتك وعملاءك ومحتوى موقعك من مكان واحد، ويرى كل شخص ما يخصّه فقط.' },
+        { icon: 'database', title: 'ما وراء الشاشات', text: 'يحفظ بياناتك ويربط أجزاء مشروعك ببعضها.' },
+        { icon: 'layers', title: 'منظومة متكاملة', text: 'تطبيق وموقع ولوحة تحكم وكل ما خلفها، تُصمَّم معًا لتعمل كمنظومة واحدة.' },
       ],
     },
   },
@@ -74,7 +74,7 @@ export const about = {
       'Programming is a means, not the goal: we first ask who will use the screen and which decision it should make easier.',
     ],
     points: [
-      { title: 'Technical leadership', text: 'Experience leading a mobile app team until the app reaches its users.' },
+      { title: 'Mobile team leadership', text: 'We lead the app team and follow the work until the app reaches its users.' },
       { title: 'Business sense', text: 'Technical decisions driven by what users and owners need.' },
       { title: 'From idea to launch', text: 'The app, the website, the dashboard and what runs behind them, planned as one picture.' },
       { title: 'Grows with you', text: 'We build in an organised way, so new features can be added later without starting over.' },
@@ -96,12 +96,12 @@ export const about = {
     },
     offer: {
       label: 'Services', title: 'What can we build for you?', lead: 'Pick what you need, watch your system take shape, then finish your message and send it.', cta: 'Start your project',
-      add: 'Add', added: 'Added', system: 'Your project', empty: 'Nothing picked yet.', send: 'Continue to your message', message: 'I need: {list}.',
+      add: 'Add', added: 'Added', system: 'Your system', empty: 'Nothing picked yet.', send: 'Continue to your message', message: 'I need: {list}.',
       items: [
         { icon: 'phone', title: 'Mobile apps', text: 'Apps for iPhone and Android, from the idea until they reach the store.' },
-        { icon: 'globe', title: 'Websites', text: 'A site for your company or shop, that looks good and works smoothly on phones and computers.' },
-        { icon: 'grid', title: 'Dashboards', text: 'Manage your orders, customers and site content from one place, and each person sees only what concerns them.' },
-        { icon: 'database', title: 'Data and systems', text: 'The system behind the screens: it keeps your data and connects the parts of your project.' },
+        { icon: 'globe', title: 'Websites', text: 'A site for your company or shop that looks good and works smoothly on phones and computers.' },
+        { icon: 'chart', title: 'Dashboards', text: 'Manage your orders, customers and site content from one place, and each person sees only what concerns them.' },
+        { icon: 'database', title: 'Behind the screens', text: 'It keeps your data and connects the parts of your project.' },
         { icon: 'layers', title: 'Complete system', text: 'An app, a website, a dashboard and everything behind them, designed together to work as one.' },
       ],
     },
@@ -117,7 +117,7 @@ export const education = [
 
 export const educationText = {
   ar: { label: 'التعليم', title: 'مسيرة التعلّم', lead: 'الدراسة وراء الخبرة العملية.', example: 'مثال' },
-  en: { label: 'Education', title: 'Where I learned', lead: 'The study behind the work.', example: 'Example' },
+  en: { label: 'Education', title: 'Education', lead: 'The study behind the work.', example: 'Example' },
 }
 
 export const experience = [
@@ -188,14 +188,14 @@ export const projectsText = {
   showSamples: true,
   ar: {
     label: 'المشاريع', title: 'شاهد وجرّب', empty: 'المشاريع قيد التجهيز.', features: 'أبرز المزايا', stack: 'التقنيات',
-    concept: 'نموذج تصوّري', conceptNote: 'تطبيقات بنيناها، وتصاميم تفاعلية من إعدادنا. افتح أيًّا منها واستكشفه.', mine: 'من تنفيذنا', featured: 'تطبيقات بنيناها', open: 'افتح المشروع', kinds: 'نوع العمل', mobile: 'موبايل', web: 'ويب', whole: 'منظومة', wholeNote: 'تطبيق وموقع متجر ولوحة تحكم، صُمّمت معًا.', live: 'جرّبه هنا', liveClose: 'إغلاق', system: 'المنظومة كاملة', systemHint: 'مع التطبيق: موقع للمتجر ولوحة تحكم للإدارة. جرّبهما.', site: 'موقع المتجر', dashboard: 'لوحة التحكم', loading: 'جارٍ تحميل التطبيق…', suggested: 'تقنيات مقترحة',
+    concept: 'نموذج تصوّري', conceptNote: 'تطبيقات بنيناها، وتصاميم تفاعلية من إعدادنا. افتح أيًّا منها واستكشفه.', mine: 'من تنفيذنا', featured: 'تطبيقات بنيناها', open: 'افتح المشروع', kinds: 'نوع العمل', mobile: 'موبايل', web: 'ويب', whole: 'منظومة', wholeNote: 'تطبيق وموقع متجر ولوحة تحكم، صُمّمت معًا.', live: 'جرّبه هنا', liveClose: 'إغلاق', system: 'المنظومة كاملة', systemHint: 'مع التطبيق: موقع للمتجر ولوحة تحكم للإدارة. جرّبهما.', site: 'موقع المتجر', dashboard: 'لوحة التحكم', loading: 'جارٍ تحميل التطبيق…', suggested: 'بُني بـ',
     viewAll: 'كل المشاريع', allTitle: 'كل المشاريع', count: 'عدد المشاريع', filter: 'تصفية حسب التصنيف', all: 'الكل', back: 'العودة إلى المشاريع',
     role: 'الدور', category: 'التصنيف', tryIt: 'جرّب التطبيق', tryHint: 'اضغط على الشاشة وتنقّل بين التبويبات.', screens: 'شاشات التطبيق', screen: 'شاشة', previous: 'السابق', next: 'التالي',
     related: 'مشاريع أخرى', ours: 'من تصميمنا', oursNote: 'تصميم تفاعلي من إعدادنا.', invite: 'لديك فكرة مشابهة؟ أرسل تفاصيلها.', start: 'ابدأ مشروعك', screensTitle: 'تصفّح شاشات التطبيق', screensNote: 'نسخة تفاعلية مبنية على تصاميم التطبيق، وبياناتها من التصميم.', show: 'عرض المشاريع', links: 'روابط', progress: 'تقدّم القراءة',
   },
   en: {
     label: 'Work', title: 'See it and try it', empty: 'Projects are being prepared.', features: 'Key features', stack: 'Stack',
-    concept: 'Concept', conceptNote: 'Apps we built, alongside interactive designs of our own. Open one and explore it.', mine: 'Built by us', featured: 'Apps we built', open: 'Open the project', kinds: 'Kind of work', mobile: 'Mobile', web: 'Web', whole: 'System', wholeNote: 'An app, a storefront and a dashboard, designed together.', live: 'Try it here', liveClose: 'Close', system: 'The whole system', systemHint: 'Alongside the app: a storefront and a management dashboard. Try them.', site: 'Storefront', dashboard: 'Dashboard', loading: 'Loading the app…', suggested: 'Suggested stack',
+    concept: 'Concept', conceptNote: 'Apps we built, alongside interactive designs of our own. Open one and explore it.', mine: 'Built by us', featured: 'Apps we built', open: 'Open the project', kinds: 'Kind of work', mobile: 'Mobile', web: 'Web', whole: 'System', wholeNote: 'An app, a storefront and a dashboard, designed together.', live: 'Try it here', liveClose: 'Close', system: 'The whole system', systemHint: 'Alongside the app: a storefront and a management dashboard. Try them.', site: 'Storefront', dashboard: 'Dashboard', loading: 'Loading the app…', suggested: 'Built with',
     viewAll: 'View all projects', allTitle: 'All projects', count: 'Projects', filter: 'Filter by category', all: 'All', back: 'Back to projects',
     role: 'Role', category: 'Category', tryIt: 'Try the app', tryHint: 'Tap the screen and move between the tabs.', screens: 'App screens', screen: 'Screen', previous: 'Previous', next: 'Next',
     related: 'More projects', ours: 'Our design', oursNote: 'An interactive design of our own.', invite: 'Have a similar idea? Send the details.', start: 'Start your project', screensTitle: 'Browse the app’s screens', screensNote: 'An interactive version built from the app’s designs; its data comes from them.', show: 'Show projects', links: 'Links', progress: 'Reading progress',
@@ -292,7 +292,7 @@ export const experienceText = {
 // `availability` shows as a badge only when filled in. In `form`, {min} and {max} are filled in by the page.
 export const contact = {
   ar: {
-    label: 'تواصل', title: 'لنبنِ معًا', accent: 'مشروعك.', availability: '', note: 'لديك فكرة تطبيق أو موقع أو نظام، أو فرصة عمل؟ أرسل التفاصيل.', email: 'البريد', linkedin: 'LinkedIn',
+    label: 'تواصل', title: 'لنبنِ معًا', accent: 'مشروعك.', availability: '', note: 'لديك فكرة تطبيق أو موقع أو منظومة، أو فرصة عمل؟ أرسل التفاصيل.', email: 'البريد', linkedin: 'LinkedIn',
     next: { title: 'ماذا تكتب في رسالتك؟', one: 'لمشروع جديد: ما تريد بناءه ومن سيستخدمه.', two: 'لفرصة عمل: تفاصيل الوظيفة وطبيعة الفريق.', three: 'وفي الحالتين: بريدًا إلكترونيًا صحيحًا لنتمكّن من الرد عليك.' },
     form: {
       title: 'أرسل رسالة', name: 'الاسم', email: 'البريد الإلكتروني', topic: 'الموضوع',

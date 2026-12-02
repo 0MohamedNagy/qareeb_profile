@@ -82,7 +82,7 @@
   border: 1px solid transparent;
   border-radius: 99rem;
   pointer-events: auto;
-  transition: max-width 0.5s var(--ease), padding 0.5s var(--ease), background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition: max-width var(--dur-base) var(--ease), padding var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
 
 .header[data-floating='true'] .header__bar {
@@ -297,8 +297,8 @@
 }
 
 .footer__about p {
-  max-width: 22rem;
-  margin-top: 0.75rem;
+  max-width: 24rem;
+  margin-block: 0.75rem 1.25rem;
   font-size: var(--text);
 }
 
@@ -341,9 +341,12 @@
   }
 
   .footer nav ul {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     column-gap: 1rem;
+    columns: 2;
+  }
+
+  .footer nav li {
+    break-inside: avoid;
   }
 }
 

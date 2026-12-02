@@ -62,4 +62,4 @@ export const studyIcon = pick([
   ['book', /train|program|bootcamp|تدريب|برنامج/],
 ], 'cap')
 
-export const NAV_ICONS = { about: 'user', services: 'layers', work: 'grid', education: 'cap', experience: 'briefcase', skills: 'code', contact: 'mail' }
+export const NAV_ICONS = { about: 'loop', services: 'layers', work: 'grid', education: 'cap', experience: 'briefcase', skills: 'code', contact: 'chat' }

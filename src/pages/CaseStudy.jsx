@@ -76,7 +76,7 @@ export default function CaseStudy({ project, list, lang }) {
         </div>
         {project.concept && (
           <div className="case__ours">
-            <span className="card__ours"><Icon name="layers" />{t.ours}</span>
+            <span className="card__ours"><Icon name="bulb" />{t.ours}</span>
             {demo && <p>{t.oursNote}</p>}
           </div>
         )}

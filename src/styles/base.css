@@ -214,10 +214,12 @@ main:focus {
   scale: 0.96;
 }
 
-.button:hover {
-  transform: translateY(-2px);
-  background: var(--fg);
-  color: var(--bg);
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+    background: var(--fg);
+    color: var(--bg);
+  }
 }
 
 .button--solid {
