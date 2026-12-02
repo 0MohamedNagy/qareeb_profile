@@ -29,7 +29,7 @@ export const stats = []
 export const about = {
   ar: {
     label: 'كيف نعمل',
-    title: ['نفهم.', 'نصمّم.', 'نُنجز.'],
+    title: ['نفهم.', 'نرسم.', 'نبني.', 'نُطلق.'],
     // The heading above the steps; `title` above is the name of each step.
     headline: ['كيف تتحوّل فكرتك', 'إلى تطبيق؟'],
     body: [
@@ -42,12 +42,13 @@ export const about = {
     facts: [],
     // The interactive example: one screen goes from questions to a sketch to a working app.
     journey: {
-      pick: 'اختر فكرة، وشاهد كيف نحوّلها إلى تطبيق', next: 'المرحلة التالية', again: 'ابدأ من جديد', cta: 'ابدأ مشروعك', open: 'شاهد المشروع كاملًا',
+      pick: 'اختر فكرة، وشاهد كيف نحوّلها إلى تطبيق', next: 'المرحلة التالية', again: 'ابدأ من جديد', cta: 'ابدأ مشروعك', open: 'شاهد المشروع كاملًا', gets: 'ما تخرج به في هذه المرحلة', back: 'المرحلة السابقة', live: 'تم الإطلاق',
       who: 'من سيستخدمه؟', decision: 'ما القرار الذي تسهّله الشاشة؟', pain: 'ما الذي يعطّله اليوم؟',
       stages: [
-        { text: 'قبل أي تصميم نفهم من سيستخدم التطبيق، وما الذي يريد إنجازه.', checks: ['المستخدم وهدفه', 'القرار الأهم في الشاشة', 'العقبة المطلوب إزالتها'] },
-        { text: 'نرتّب الشاشة حول ذلك القرار في رسم مبدئي، ونعدّله قبل البناء.', checks: ['المحتوى مرتّب حسب أهميته', 'إجراء رئيسي واحد وواضح', 'تعديل سريع قبل البناء'] },
-        { text: 'نبني الشاشة ونربطها ببيانات حقيقية ونجرّبها. الآن دورك: التطبيق أمامك، تنقّل بين شاشاته وجرّبه.', checks: ['بناء منظّم يسهل تطويره', 'شاشات الانتظار والأخطاء', 'تجربة ثم إطلاق'] },
+        { icon: 'bulb', text: 'قبل أي تصميم نفهم من سيستخدم التطبيق، وما الذي يريد إنجازه.', checks: ['المستخدم وهدفه', 'القرار الأهم في الشاشة', 'العقبة المطلوب إزالتها'] },
+        { icon: 'blocks', text: 'نرتّب الشاشة حول ذلك القرار في رسم مبدئي، ونعدّله معك قبل البناء.', checks: ['المحتوى مرتّب حسب أهميته', 'إجراء رئيسي واحد وواضح', 'تعديل سريع قبل البناء'] },
+        { icon: 'phone', text: 'نبني الشاشة ونربطها ببيانات حقيقية. الآن دورك: التطبيق أمامك، تنقّل بين شاشاته وجرّبه.', checks: ['بناء منظّم يسهل تطويره', 'شاشات الانتظار والأخطاء', 'تطبيق تجرّبه بنفسك'] },
+        { icon: 'rocket', text: 'نختبر كل شيء ثم ننشر التطبيق، فتكتمل الصورة: تطبيق ولوحة تحكم وبيانات تعمل معًا.', checks: ['نشر التطبيق للمستخدمين', 'لوحة تحكم تديره منها', 'ميزات جديدة لاحقًا دون البدء من جديد'] },
       ],
       ideas: [
         { name: 'متجر', demo: 'wholesale', icon: 'store', user: 'صاحب محل يعيد طلب بضاعته', problem: 'الطلب بالمكالمات ونسيان بعض الأصناف', choice: 'ماذا أطلب اليوم؟' },
@@ -69,7 +70,7 @@ export const about = {
   },
   en: {
     label: 'How we work',
-    title: ['Understand.', 'Design.', 'Ship.'],
+    title: ['Discover.', 'Sketch.', 'Build.', 'Launch.'],
     headline: ['How an idea', 'becomes an app.'],
     body: [
       'Programming is a means, not the goal: we first ask who will use the screen and which decision it should make easier.',
@@ -80,12 +81,13 @@ export const about = {
     ],
     facts: [],
     journey: {
-      pick: 'Pick an idea and watch us turn it into an app', next: 'Next stage', again: 'Start over', cta: 'Start your project', open: 'See the full project',
+      pick: 'Pick an idea and watch us turn it into an app', next: 'Next stage', again: 'Start over', cta: 'Start your project', open: 'See the full project', gets: 'What you leave this stage with', back: 'Previous stage', live: 'Launched',
       who: 'Who will use it?', decision: 'Which decision should the screen make easy?', pain: 'What gets in the way today?',
       stages: [
-        { text: 'Before any design, we find out who will use the app and what they want to get done.', checks: ['The user and the goal', 'The key decision on the screen', 'The obstacle to remove'] },
-        { text: 'We arrange the screen around that decision in a rough sketch, and change it before building.', checks: ['Content ordered by importance', 'One clear main action', 'Cheap changes before building'] },
-        { text: 'We build the screen, connect it to real data and try it out. Your turn: the app is in front of you, move around and try it.', checks: ['Organised work that is easy to extend', 'Waiting and error screens', 'Try it, then launch'] },
+        { icon: 'bulb', text: 'Before any design, we find out who will use the app and what they want to get done.', checks: ['The user and the goal', 'The key decision on the screen', 'The obstacle to remove'] },
+        { icon: 'blocks', text: 'We arrange the screen around that decision in a rough sketch, and change it with you before building.', checks: ['Content ordered by importance', 'One clear main action', 'Cheap changes before building'] },
+        { icon: 'phone', text: 'We build the screen and connect it to real data. Your turn: the app is in front of you, move around and try it.', checks: ['Organised work that is easy to extend', 'Waiting and error screens', 'An app you can try yourself'] },
+        { icon: 'rocket', text: 'We test everything, then publish the app, and the picture is complete: an app, a dashboard and data working together.', checks: ['The app published to its users', 'A dashboard to run it from', 'New features later without starting over'] },
       ],
       ideas: [
         { name: 'Shop', demo: 'wholesale', icon: 'store', user: 'A shop owner restocking', problem: 'Ordering by phone and forgetting items', choice: 'What do I order today?' },
