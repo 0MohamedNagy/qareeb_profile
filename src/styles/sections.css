@@ -902,9 +902,11 @@
 }
 
 .offers p {
+  margin-bottom: 0.6rem;
   color: var(--muted);
   font-size: var(--step-body);
   line-height: 1.75;
+  text-wrap: pretty;
 }
 
 /* Phones: compact cards, with the icon beside the text. */
@@ -1148,6 +1150,15 @@
 
   .build[data-picked] .button {
     width: auto;
+  }
+}
+
+/* The smallest phones: a slimmer bar. */
+@media (max-width: 22rem) {
+  .build[data-picked] .button {
+    flex: 1 1 100%;
+    min-height: 2.5rem;
+    padding-block: 0.2rem;
   }
 }
 
